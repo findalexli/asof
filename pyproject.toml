@@ -1,0 +1,60 @@
+[project]
+name = "asof"
+version = "0.1.0"
+description = "Point-in-time web search and fetch: search and read the web as it was at any past instant"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["search", "web-archive", "point-in-time", "backtesting", "common-crawl", "forecasting", "leakage"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Framework :: FastAPI",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "httpx[http2]>=0.27",
+  "warcio>=1.7",
+  "trafilatura>=2.0",
+  "htmldate>=1.9",
+  "tantivy>=0.22",
+  "zstandard>=0.23",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "prometheus-client>=0.20",
+  "surt>=0.3",
+  "ddgs>=9.0",
+  "orjson>=3.10",
+  "dateparser>=1.2",
+  "mwparserfromhell>=0.6",
+]
+
+[project.optional-dependencies]
+rerank = ["sentence-transformers>=3.0"]                      # cross-encoder reranking (GPU recommended)
+ingest = ["pyarrow>=17", "huggingface_hub>=0.25"]           # CC-NEWS text from Hugging Face
+dates = ["pyarrow>=17", "huggingface_hub>=0.25", "duckdb>=1.1"]  # publication dates by URL join
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
+
+[project.scripts]
+asof = "asof.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/asof"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501", "E731", "E741", "B905", "UP031"]  # long strings, short names, zip(strict) and %-format are fine here

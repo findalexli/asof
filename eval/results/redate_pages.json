@@ -1,0 +1,90 @@
+{
+ "polymarket_index_asof_n100_s1_full_norerank.json": {
+  "pages": 1000,
+  "with_date_before_pct": 63.3,
+  "with_date_after_pct": 86.1,
+  "after_ci95": [
+   83.82,
+   88.11
+  ],
+  "pages_not_found_in_store": 0,
+  "by_archive_after_pct": {
+   "ccnews-atl": {
+    "pages": 964,
+    "pct": 85.6
+   },
+   "ccnews-hf": {
+    "pages": 36,
+    "pct": 100.0
+   }
+  }
+ },
+ "polymarket_index_asof_n100_s1_full_rerank.json": {
+  "pages": 925,
+  "with_date_before_pct": 57.08,
+  "with_date_after_pct": 81.3,
+  "after_ci95": [
+   78.66,
+   83.68
+  ],
+  "pages_not_found_in_store": 0,
+  "by_archive_after_pct": {
+   "ccnews-hf": {
+    "pages": 28,
+    "pct": 100.0
+   },
+   "ccnews-atl": {
+    "pages": 897,
+    "pct": 80.7
+   }
+  }
+ },
+ "polymarket_hybrid_asof_n100_s1_full.json": {
+  "pages": 976,
+  "with_date_before_pct": 59.22,
+  "with_date_after_pct": 81.45,
+  "after_ci95": [
+   78.89,
+   83.77
+  ],
+  "pages_not_found_in_store": 70,
+  "by_archive_after_pct": {
+   "ccnews-hf": {
+    "pages": 28,
+    "pct": 100.0
+   },
+   "ccnews-atl": {
+    "pages": 878,
+    "pct": 80.6
+   },
+   "keenable": {
+    "pages": 70,
+    "pct": 84.3
+   }
+  }
+ },
+ "news_hybrid_asof_n100_s1_full.json": {
+  "pages": 867,
+  "with_date_before_pct": 65.51,
+  "with_date_after_pct": 85.24,
+  "after_ci95": [
+   82.72,
+   87.44
+  ],
+  "pages_not_found_in_store": 115,
+  "by_archive_after_pct": {
+   "keenable": {
+    "pages": 115,
+    "pct": 72.2
+   },
+   "ccnews-atl": {
+    "pages": 745,
+    "pct": 87.1
+   },
+   "ccnews-hf": {
+    "pages": 7,
+    "pct": 100.0
+   }
+  }
+ }
+}

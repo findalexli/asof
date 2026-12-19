@@ -1,0 +1,50 @@
+{
+ "args": {
+  "window": "2018-05-03,2018-05-28",
+  "sources": "stanford,cdl,hotchpotch_en,vblagoje",
+  "n": 1000,
+  "seed": 0,
+  "db": "$ASOF_DATA_DIR/asof.db",
+  "blobs": "$ASOF_DATA_DIR/blobs",
+  "footers": "eval/data/stanford_footers.json"
+ },
+ "n": 1000,
+ "files": {
+  "stanford": 3,
+  "cdl": 103,
+  "hotchpotch_en": 11,
+  "vblagoje": 5
+ },
+ "urls_loaded": {
+  "stanford": 2999206,
+  "cdl": 15703192,
+  "hotchpotch_en": 1653096,
+  "vblagoje": 625930
+ },
+ "joined_pct": {
+  "stanford": 48.5,
+  "cdl": 0.0,
+  "hotchpotch_en": 0.0,
+  "vblagoje": 0.0
+ },
+ "union_joined_pct": 48.5,
+ "any_date_pct_join_then_url_then_head": 77.7,
+ "vs_url_date_within_1d": {
+  "stanford": {
+   "n": 89,
+   "pct": 100.0
+  },
+  "cdl": {
+   "n": 0,
+   "pct": 0.0
+  },
+  "hotchpotch_en": {
+   "n": 0,
+   "pct": 0.0
+  },
+  "vblagoje": {
+   "n": 0,
+   "pct": 0.0
+  }
+ }
+}

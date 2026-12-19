@@ -1,0 +1,1442 @@
+{
+ "summary": {
+  "tag": "public",
+  "api": "<public tunnel URL>",
+  "passed": 82,
+  "total": 82,
+  "search_ms": [
+   14955,
+   30238,
+   32287,
+   33570,
+   34316,
+   50196,
+   51557,
+   55831
+  ],
+  "results_per_query": [
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "verified_per_query": [
+   7,
+   5,
+   6,
+   7,
+   6,
+   5,
+   8,
+   5
+  ],
+  "with_archive_copy_per_query": [
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ "checks": [
+  {
+   "check": "healthz",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "metrics",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "auth: no key -> 401",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "auth: wrong key -> 401",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "stats",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "cutoff without timezone -> 400",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "check": "future cutoff -> 400",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "check": "fetch >20 urls -> 400",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "check": "SSRF: metadata address not fetched live",
+   "ok": true,
+   "detail": "{\"snapshot_as_of\":null,\"results\":[{\"url\":\"http://169.254.169.254/latest/meta-data/\",\"status\":\"error\",\"final_url\":null,\"archive\":null,\"capture_time\":null,\"title\":null,\"date\":null,\"redirects\":[],\"leak_s"
+  },
+  {
+   "check": "search 200: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": {
+    "query": "Brazil election runoff polls",
+    "cutoff": "2026-10-03T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 14955,
+    "n": 8,
+    "verified": 7,
+    "with_copy": 8,
+    "sites": [
+     "breitbart.com",
+     "devdiscourse.com",
+     "moneycontrol.com",
+     "timesofindia.indiatimes.com",
+     "towleroad.com",
+     "yahoo.com"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 131,
+    "fetch": [
+     {
+      "url": "https://timesofindia.indiatimes.com/world/rest-of-world/brazil-election-lula-flavio-bolsonaro-hold-o",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-10-01T13:32:59Z",
+      "chars": 2897
+     },
+     {
+      "url": "https://yahoo.com/news/articles/brazils-lula-flavio-bolsonaro-remain-103223304.html",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-09-25T11:54:04Z",
+      "chars": 1230
+     },
+     {
+      "url": "https://www.devdiscourse.com/article/international/3980185-lula-and-bolsonaro-statistically-tied-in-",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-09-25T22:14:18Z",
+      "chars": 521
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://timesofindia.indiatimes.com/world/rest-of-world/brazil-election-lula-flavio-bolsonaro-hold-o",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-10-01T13:32:59Z",
+     "chars": 2897
+    },
+    {
+     "url": "https://yahoo.com/news/articles/brazils-lula-flavio-bolsonaro-remain-103223304.html",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-25T11:54:04Z",
+     "chars": 1230
+    },
+    {
+     "url": "https://www.devdiscourse.com/article/international/3980185-lula-and-bolsonaro-statistically-tied-in-",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-25T22:14:18Z",
+     "chars": 521
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: Brazil election runoff polls @ 2026-10-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": {
+    "query": "Ballon d'Or 2026 favourites",
+    "cutoff": "2026-09-20T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 30238,
+    "n": 8,
+    "verified": 5,
+    "with_copy": 8,
+    "sites": [
+     "independent.co.uk",
+     "legit.ng",
+     "lequipe.fr",
+     "rfi.fr",
+     "sportsmole.co.uk",
+     "tuko.co.ke",
+     "yen.com.gh"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 1224,
+    "fetch": [
+     {
+      "url": "https://yen.com.gh/sports/football/311693-joao-cancelo-names-lamine-yamal-favourite-win-ballon-d-202",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-09-11T20:28:02Z",
+      "chars": 3639
+     },
+     {
+      "url": "https://www.legit.ng/sports/football/1729561-ousmane-dembele-names-top-3-2026-ballon-d-favourites-no",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-09-08T16:06:29Z",
+      "chars": 2776
+     },
+     {
+      "url": "https://yen.com.gh/sports/football/310942-ballon-d-2026-guardiola-names-favourite-lamine-yamal-kylia",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-09-01T10:13:26Z",
+      "chars": 3529
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://yen.com.gh/sports/football/311693-joao-cancelo-names-lamine-yamal-favourite-win-ballon-d-202",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-11T20:28:02Z",
+     "chars": 3639
+    },
+    {
+     "url": "https://www.legit.ng/sports/football/1729561-ousmane-dembele-names-top-3-2026-ballon-d-favourites-no",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-08T16:06:29Z",
+     "chars": 2776
+    },
+    {
+     "url": "https://yen.com.gh/sports/football/310942-ballon-d-2026-guardiola-names-favourite-lamine-yamal-kylia",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-01T10:13:26Z",
+     "chars": 3529
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: Ballon d'Or 2026 favourites @ 2026-09-20",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": {
+    "query": "Federal Reserve interest rate decision",
+    "cutoff": "2026-09-10T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 32287,
+    "n": 8,
+    "verified": 6,
+    "with_copy": 8,
+    "sites": [
+     "btpm.org",
+     "cbsnews.com",
+     "finance.yahoo.com",
+     "forbes.com",
+     "foxbusiness.com",
+     "kasu.org",
+     "livemint.com",
+     "stl.news"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 351,
+    "fetch": [
+     {
+      "url": "https://www.livemint.com/market/stock-market-news/us-federal-reserve-holds-rates-steady-for-fifth-co",
+      "status": "ok",
+      "archive": "cc",
+      "capture_time": "2026-08-12T02:28:25Z",
+      "chars": 6520
+     },
+     {
+      "url": "https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-march-18-2026",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-06-17T23:37:07Z",
+      "chars": 7720
+     },
+     {
+      "url": "https://forbes.com/sites/tylerroush/2026/06/17/fed-holds-interest-rates-unchanged-in-kevin-warshs-fi",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2026-08-26T01:57:14Z",
+      "chars": 4628
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://www.livemint.com/market/stock-market-news/us-federal-reserve-holds-rates-steady-for-fifth-co",
+     "status": "ok",
+     "archive": "cc",
+     "capture_time": "2026-08-12T02:28:25Z",
+     "chars": 6520
+    },
+    {
+     "url": "https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-march-18-2026",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-06-17T23:37:07Z",
+     "chars": 7720
+    },
+    {
+     "url": "https://forbes.com/sites/tylerroush/2026/06/17/fed-holds-interest-rates-unchanged-in-kevin-warshs-fi",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-08-26T01:57:14Z",
+     "chars": 4628
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: Federal Reserve interest rate decision @ 2026-09-10",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": {
+    "query": "iPhone 17 review",
+    "cutoff": "2025-09-25T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 50196,
+    "n": 8,
+    "verified": 7,
+    "with_copy": 8,
+    "sites": [
+     "hindustantimes.com",
+     "livemint.com",
+     "macrumors.com",
+     "phonearena.com",
+     "pockettactics.com",
+     "the-independent.com",
+     "theshortcut.com"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 346,
+    "fetch": [
+     {
+      "url": "https://www.hindustantimes.com/technology/iphone-17-review-subtle-yet-striking-flagship-from-apple-1",
+      "status": "ok",
+      "archive": "ccnews-hf",
+      "capture_time": "2025-09-19T10:10:25Z",
+      "chars": 7244
+     },
+     {
+      "url": "https://www.pockettactics.com/iphone-17-review-round-up",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2025-09-20T05:17:47Z",
+      "chars": 4259
+     },
+     {
+      "url": "https://www.phonearena.com/reviews/iphone-17-pro-review_id7672",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2025-09-23T15:14:50Z",
+      "chars": 25704
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://www.hindustantimes.com/technology/iphone-17-review-subtle-yet-striking-flagship-from-apple-1",
+     "status": "ok",
+     "archive": "ccnews-hf",
+     "capture_time": "2025-09-19T10:10:25Z",
+     "chars": 7244
+    },
+    {
+     "url": "https://www.pockettactics.com/iphone-17-review-round-up",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2025-09-20T05:17:47Z",
+     "chars": 4259
+    },
+    {
+     "url": "https://www.phonearena.com/reviews/iphone-17-pro-review_id7672",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2025-09-23T15:14:50Z",
+     "chars": 25704
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: iPhone 17 review @ 2025-09-25",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": {
+    "query": "Paris Olympics opening ceremony",
+    "cutoff": "2024-07-27T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 34316,
+    "n": 8,
+    "verified": 6,
+    "with_copy": 8,
+    "sites": [
+     "citizen.co.za",
+     "dw.com",
+     "khaleejtimes.com",
+     "newsbytesapp.com",
+     "tag24.com",
+     "thehindu.com",
+     "tsn.ca"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 116,
+    "fetch": [
+     {
+      "url": "https://www.citizen.co.za/sport/watch-scenes-from-the-paris-olympics-opening-ceremony/",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2024-07-26T21:03:24Z",
+      "chars": 5517
+     },
+     {
+      "url": "https://tsn.ca/paris-olympics-begin-with-unique-opening-ceremony-1.2153844",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2024-07-26T22:37:12Z",
+      "chars": 8197
+     },
+     {
+      "url": "https://www.newsbytesapp.com/news/sports/key-details-about-2024-paris-olympics-opening-ceremony/stor",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2024-07-26T07:01:04Z",
+      "chars": 3993
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://www.citizen.co.za/sport/watch-scenes-from-the-paris-olympics-opening-ceremony/",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2024-07-26T21:03:24Z",
+     "chars": 5517
+    },
+    {
+     "url": "https://tsn.ca/paris-olympics-begin-with-unique-opening-ceremony-1.2153844",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2024-07-26T22:37:12Z",
+     "chars": 8197
+    },
+    {
+     "url": "https://www.newsbytesapp.com/news/sports/key-details-about-2024-paris-olympics-opening-ceremony/stor",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2024-07-26T07:01:04Z",
+     "chars": 3993
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: Paris Olympics opening ceremony @ 2024-07-27",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": {
+    "query": "ChatGPT launch OpenAI chatbot",
+    "cutoff": "2022-12-05T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 33570,
+    "n": 8,
+    "verified": 5,
+    "with_copy": 8,
+    "sites": [
+     "exbulletin.com",
+     "financialexpress.com",
+     "hindustantimes.com",
+     "producthunt.com",
+     "slate.com",
+     "telecom.economictimes.indiatimes.com",
+     "thealgorithmicbridge.substack.com",
+     "thehindu.com"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 362,
+    "fetch": [
+     {
+      "url": "https://www.producthunt.com/posts/chatgpt",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2022-12-04T08:19:46Z",
+      "chars": 2022
+     },
+     {
+      "url": "https://exbulletin.com/tech/1940814/",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2022-12-03T09:45:39Z",
+      "chars": 8451
+     },
+     {
+      "url": "https://thealgorithmicbridge.substack.com/p/chatgpt-is-the-worlds-best-chatbot",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2022-12-04T12:04:53Z",
+      "chars": 17329
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://www.producthunt.com/posts/chatgpt",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2022-12-04T08:19:46Z",
+     "chars": 2022
+    },
+    {
+     "url": "https://exbulletin.com/tech/1940814/",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2022-12-03T09:45:39Z",
+     "chars": 8451
+    },
+    {
+     "url": "https://thealgorithmicbridge.substack.com/p/chatgpt-is-the-worlds-best-chatbot",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2022-12-04T12:04:53Z",
+     "chars": 17329
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: ChatGPT launch OpenAI chatbot @ 2022-12-05",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": {
+    "query": "FDA emergency authorization COVID vaccine",
+    "cutoff": "2020-12-12T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 51557,
+    "n": 8,
+    "verified": 8,
+    "with_copy": 8,
+    "sites": [
+     "abc13.com",
+     "fox40.com",
+     "mediaite.com",
+     "nasdaq.com",
+     "shape.com",
+     "theguardian.com",
+     "upmatters.com",
+     "wrbl.com"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 15463,
+    "fetch": [
+     {
+      "url": "https://fox40.com/news/coronavirus/fda-working-to-quickly-issue-emergency-authorization-for-pfizer-v",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2020-12-11T17:56:03Z",
+      "chars": 4061
+     },
+     {
+      "url": "https://www.nasdaq.com/articles/fda-advisory-committee-recommends-emergency-authorization-for-pfizer",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2020-12-11T00:17:25Z",
+      "chars": 3486
+     },
+     {
+      "url": "https://www.shape.com/lifestyle/mind-and-body/pfizer-covid-19-vaccine-fda-emergency-use-authorizatio",
+      "status": "ok",
+      "archive": "ccnews-atl",
+      "capture_time": "2020-12-11T23:17:05Z",
+      "chars": 4119
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://fox40.com/news/coronavirus/fda-working-to-quickly-issue-emergency-authorization-for-pfizer-v",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2020-12-11T17:56:03Z",
+     "chars": 4061
+    },
+    {
+     "url": "https://www.nasdaq.com/articles/fda-advisory-committee-recommends-emergency-authorization-for-pfizer",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2020-12-11T00:17:25Z",
+     "chars": 3486
+    },
+    {
+     "url": "https://www.shape.com/lifestyle/mind-and-body/pfizer-covid-19-vaccine-fda-emergency-use-authorizatio",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2020-12-11T23:17:05Z",
+     "chars": 4119
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: FDA emergency authorization COVID vaccine @ 2020-12-12",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search 200: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "search has results: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": {
+    "query": "UK general election result",
+    "cutoff": "2024-07-03T00:00:00Z",
+    "search_status": 200,
+    "search_ms": 55831,
+    "n": 8,
+    "verified": 5,
+    "with_copy": 8,
+    "sites": [
+     "election.news.sky.com",
+     "jamaicaobserver.com",
+     "nme.com",
+     "republicworld.com",
+     "theguardian.com",
+     "thehindu.com",
+     "thesun.co.uk",
+     "thetimes.co.uk"
+    ],
+    "late_capture": [],
+    "late_date": [],
+    "fetch_status": 200,
+    "fetch_ms": 9654,
+    "fetch": [
+     {
+      "url": "https://www.thetimes.co.uk/article/uk-general-election-results-2019-maps-charts-k6xx25xx9",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2023-05-13T03:20:28Z",
+      "chars": 1195
+     },
+     {
+      "url": "https://thesun.co.uk/news/10527247/election-2019-time-winner",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2023-06-09T21:48:39Z",
+      "chars": 4194
+     },
+     {
+      "url": "https://www.jamaicaobserver.com/news/results-from-critical-uk-general-election-expected-within-hours",
+      "status": "ok",
+      "archive": "wayback",
+      "capture_time": "2022-05-21T09:58:49Z",
+      "chars": 2086
+     }
+    ],
+    "fetch_late": [],
+    "fetch_bad_archive": []
+   }
+  },
+  {
+   "check": "search capture_time <= cutoff: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "search date <= cutoff: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch 200: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "check": "fetch top-3 >=1 ok: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": [
+    {
+     "url": "https://www.thetimes.co.uk/article/uk-general-election-results-2019-maps-charts-k6xx25xx9",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2023-05-13T03:20:28Z",
+     "chars": 1195
+    },
+    {
+     "url": "https://thesun.co.uk/news/10527247/election-2019-time-winner",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2023-06-09T21:48:39Z",
+     "chars": 4194
+    },
+    {
+     "url": "https://www.jamaicaobserver.com/news/results-from-critical-uk-general-election-expected-within-hours",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2022-05-21T09:58:49Z",
+     "chars": 2086
+    }
+   ]
+  },
+  {
+   "check": "fetch capture_time <= cutoff: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch served from an archive: UK general election result @ 2024-07-03",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "fetch redirect re-resolved against the cutoff: http://apnews.com/",
+   "ok": true,
+   "detail": {
+    "status": "ok",
+    "archive": "wayback",
+    "capture_time": "2026-10-05T21:47:09Z",
+    "final_url": "https://apnews.com/",
+    "error": null,
+    "ms": 6179
+   }
+  },
+  {
+   "check": "fetch Wayback-excluded site (Arquivo/CC): https://www.theguardian.com/international",
+   "ok": true,
+   "detail": {
+    "status": "ok",
+    "archive": "arquivo",
+    "capture_time": "2024-03-17T17:46:46Z",
+    "final_url": "https://www.theguardian.com/international",
+    "error": null,
+    "ms": 647
+   }
+  },
+  {
+   "check": "fetch Wikipedia revision: https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+   "ok": true,
+   "detail": {
+    "status": "ok",
+    "archive": "wikipedia",
+    "capture_time": "2026-05-31T22:44:52Z",
+    "final_url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+    "error": null,
+    "ms": 393
+   }
+  },
+  {
+   "check": "fetch older capture: https://www.bbc.com/news",
+   "ok": true,
+   "detail": {
+    "status": "ok",
+    "archive": "wayback",
+    "capture_time": "2023-01-14T23:57:57Z",
+    "final_url": "https://www.bbc.com/news",
+    "error": null,
+    "ms": 64
+   }
+  },
+  {
+   "check": "fetch format=html returns html",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "check": "captures: some archive has a copy, none after cutoff",
+   "ok": true,
+   "detail": {
+    "cc": {
+     "url": "http://www.bbc.com/news",
+     "capture_time": "2022-12-08T19:08:00Z",
+     "status": 302,
+     "mime": "text/plain"
+    },
+    "wayback": {
+     "url": "https://www.bbc.com/news",
+     "capture_time": "2023-01-14T23:57:57Z",
+     "status": 200,
+     "mime": "text/html"
+    },
+    "arquivo": {
+     "url": "https://www.bbc.com/news",
+     "capture_time": "2023-01-14T19:30:26Z",
+     "status": 200,
+     "mime": "text/html"
+    }
+   }
+  },
+  {
+   "check": "strict: only verified, unsuspicious results",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "check": "live search (no cutoff) has results",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "ms": 6039
+   }
+  },
+  {
+   "check": "live fetch (no cutoff)",
+   "ok": true,
+   "detail": {
+    "status": "ok",
+    "archive": "live",
+    "error": null
+   }
+  }
+ ],
+ "flows": [
+  {
+   "query": "Brazil election runoff polls",
+   "cutoff": "2026-10-03T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 14955,
+   "n": 8,
+   "verified": 7,
+   "with_copy": 8,
+   "sites": [
+    "breitbart.com",
+    "devdiscourse.com",
+    "moneycontrol.com",
+    "timesofindia.indiatimes.com",
+    "towleroad.com",
+    "yahoo.com"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 131,
+   "fetch": [
+    {
+     "url": "https://timesofindia.indiatimes.com/world/rest-of-world/brazil-election-lula-flavio-bolsonaro-hold-o",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-10-01T13:32:59Z",
+     "chars": 2897
+    },
+    {
+     "url": "https://yahoo.com/news/articles/brazils-lula-flavio-bolsonaro-remain-103223304.html",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-25T11:54:04Z",
+     "chars": 1230
+    },
+    {
+     "url": "https://www.devdiscourse.com/article/international/3980185-lula-and-bolsonaro-statistically-tied-in-",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-25T22:14:18Z",
+     "chars": 521
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "Ballon d'Or 2026 favourites",
+   "cutoff": "2026-09-20T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 30238,
+   "n": 8,
+   "verified": 5,
+   "with_copy": 8,
+   "sites": [
+    "independent.co.uk",
+    "legit.ng",
+    "lequipe.fr",
+    "rfi.fr",
+    "sportsmole.co.uk",
+    "tuko.co.ke",
+    "yen.com.gh"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 1224,
+   "fetch": [
+    {
+     "url": "https://yen.com.gh/sports/football/311693-joao-cancelo-names-lamine-yamal-favourite-win-ballon-d-202",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-11T20:28:02Z",
+     "chars": 3639
+    },
+    {
+     "url": "https://www.legit.ng/sports/football/1729561-ousmane-dembele-names-top-3-2026-ballon-d-favourites-no",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-08T16:06:29Z",
+     "chars": 2776
+    },
+    {
+     "url": "https://yen.com.gh/sports/football/310942-ballon-d-2026-guardiola-names-favourite-lamine-yamal-kylia",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-09-01T10:13:26Z",
+     "chars": 3529
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "Federal Reserve interest rate decision",
+   "cutoff": "2026-09-10T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 32287,
+   "n": 8,
+   "verified": 6,
+   "with_copy": 8,
+   "sites": [
+    "btpm.org",
+    "cbsnews.com",
+    "finance.yahoo.com",
+    "forbes.com",
+    "foxbusiness.com",
+    "kasu.org",
+    "livemint.com",
+    "stl.news"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 351,
+   "fetch": [
+    {
+     "url": "https://www.livemint.com/market/stock-market-news/us-federal-reserve-holds-rates-steady-for-fifth-co",
+     "status": "ok",
+     "archive": "cc",
+     "capture_time": "2026-08-12T02:28:25Z",
+     "chars": 6520
+    },
+    {
+     "url": "https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-march-18-2026",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-06-17T23:37:07Z",
+     "chars": 7720
+    },
+    {
+     "url": "https://forbes.com/sites/tylerroush/2026/06/17/fed-holds-interest-rates-unchanged-in-kevin-warshs-fi",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2026-08-26T01:57:14Z",
+     "chars": 4628
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "iPhone 17 review",
+   "cutoff": "2025-09-25T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 50196,
+   "n": 8,
+   "verified": 7,
+   "with_copy": 8,
+   "sites": [
+    "hindustantimes.com",
+    "livemint.com",
+    "macrumors.com",
+    "phonearena.com",
+    "pockettactics.com",
+    "the-independent.com",
+    "theshortcut.com"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 346,
+   "fetch": [
+    {
+     "url": "https://www.hindustantimes.com/technology/iphone-17-review-subtle-yet-striking-flagship-from-apple-1",
+     "status": "ok",
+     "archive": "ccnews-hf",
+     "capture_time": "2025-09-19T10:10:25Z",
+     "chars": 7244
+    },
+    {
+     "url": "https://www.pockettactics.com/iphone-17-review-round-up",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2025-09-20T05:17:47Z",
+     "chars": 4259
+    },
+    {
+     "url": "https://www.phonearena.com/reviews/iphone-17-pro-review_id7672",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2025-09-23T15:14:50Z",
+     "chars": 25704
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "Paris Olympics opening ceremony",
+   "cutoff": "2024-07-27T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 34316,
+   "n": 8,
+   "verified": 6,
+   "with_copy": 8,
+   "sites": [
+    "citizen.co.za",
+    "dw.com",
+    "khaleejtimes.com",
+    "newsbytesapp.com",
+    "tag24.com",
+    "thehindu.com",
+    "tsn.ca"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 116,
+   "fetch": [
+    {
+     "url": "https://www.citizen.co.za/sport/watch-scenes-from-the-paris-olympics-opening-ceremony/",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2024-07-26T21:03:24Z",
+     "chars": 5517
+    },
+    {
+     "url": "https://tsn.ca/paris-olympics-begin-with-unique-opening-ceremony-1.2153844",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2024-07-26T22:37:12Z",
+     "chars": 8197
+    },
+    {
+     "url": "https://www.newsbytesapp.com/news/sports/key-details-about-2024-paris-olympics-opening-ceremony/stor",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2024-07-26T07:01:04Z",
+     "chars": 3993
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "ChatGPT launch OpenAI chatbot",
+   "cutoff": "2022-12-05T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 33570,
+   "n": 8,
+   "verified": 5,
+   "with_copy": 8,
+   "sites": [
+    "exbulletin.com",
+    "financialexpress.com",
+    "hindustantimes.com",
+    "producthunt.com",
+    "slate.com",
+    "telecom.economictimes.indiatimes.com",
+    "thealgorithmicbridge.substack.com",
+    "thehindu.com"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 362,
+   "fetch": [
+    {
+     "url": "https://www.producthunt.com/posts/chatgpt",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2022-12-04T08:19:46Z",
+     "chars": 2022
+    },
+    {
+     "url": "https://exbulletin.com/tech/1940814/",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2022-12-03T09:45:39Z",
+     "chars": 8451
+    },
+    {
+     "url": "https://thealgorithmicbridge.substack.com/p/chatgpt-is-the-worlds-best-chatbot",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2022-12-04T12:04:53Z",
+     "chars": 17329
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "FDA emergency authorization COVID vaccine",
+   "cutoff": "2020-12-12T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 51557,
+   "n": 8,
+   "verified": 8,
+   "with_copy": 8,
+   "sites": [
+    "abc13.com",
+    "fox40.com",
+    "mediaite.com",
+    "nasdaq.com",
+    "shape.com",
+    "theguardian.com",
+    "upmatters.com",
+    "wrbl.com"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 15463,
+   "fetch": [
+    {
+     "url": "https://fox40.com/news/coronavirus/fda-working-to-quickly-issue-emergency-authorization-for-pfizer-v",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2020-12-11T17:56:03Z",
+     "chars": 4061
+    },
+    {
+     "url": "https://www.nasdaq.com/articles/fda-advisory-committee-recommends-emergency-authorization-for-pfizer",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2020-12-11T00:17:25Z",
+     "chars": 3486
+    },
+    {
+     "url": "https://www.shape.com/lifestyle/mind-and-body/pfizer-covid-19-vaccine-fda-emergency-use-authorizatio",
+     "status": "ok",
+     "archive": "ccnews-atl",
+     "capture_time": "2020-12-11T23:17:05Z",
+     "chars": 4119
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  },
+  {
+   "query": "UK general election result",
+   "cutoff": "2024-07-03T00:00:00Z",
+   "search_status": 200,
+   "search_ms": 55831,
+   "n": 8,
+   "verified": 5,
+   "with_copy": 8,
+   "sites": [
+    "election.news.sky.com",
+    "jamaicaobserver.com",
+    "nme.com",
+    "republicworld.com",
+    "theguardian.com",
+    "thehindu.com",
+    "thesun.co.uk",
+    "thetimes.co.uk"
+   ],
+   "late_capture": [],
+   "late_date": [],
+   "fetch_status": 200,
+   "fetch_ms": 9654,
+   "fetch": [
+    {
+     "url": "https://www.thetimes.co.uk/article/uk-general-election-results-2019-maps-charts-k6xx25xx9",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2023-05-13T03:20:28Z",
+     "chars": 1195
+    },
+    {
+     "url": "https://thesun.co.uk/news/10527247/election-2019-time-winner",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2023-06-09T21:48:39Z",
+     "chars": 4194
+    },
+    {
+     "url": "https://www.jamaicaobserver.com/news/results-from-critical-uk-general-election-expected-within-hours",
+     "status": "ok",
+     "archive": "wayback",
+     "capture_time": "2022-05-21T09:58:49Z",
+     "chars": 2086
+    }
+   ],
+   "fetch_late": [],
+   "fetch_bad_archive": []
+  }
+ ]
+}

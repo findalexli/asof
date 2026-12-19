@@ -1,0 +1,3814 @@
+{
+ "metrics": {
+  "errors": 0,
+  "distinct_sites": 172,
+  "pct_wikipedia": 4.3,
+  "top_sites": [
+   [
+    "wikipedia.org",
+    13
+   ],
+   [
+    "newsbreak.com",
+    9
+   ],
+   [
+    "si.com",
+    9
+   ],
+   [
+    "cnn.com",
+    8
+   ],
+   [
+    "yahoo.com",
+    7
+   ],
+   [
+    "u.today",
+    6
+   ],
+   [
+    "sportskeeda.com",
+    6
+   ],
+   [
+    "theguardian.com",
+    6
+   ]
+  ],
+  "by_archive": {
+   "ccnews-atl": {
+    "pages": 167,
+    "pct_with_date": 64.7,
+    "flagged": 82
+   },
+   "ccnews-hf": {
+    "pages": 15,
+    "pct_with_date": 100.0,
+    "flagged": 11
+   },
+   "keenable": {
+    "pages": 2,
+    "pct_with_date": 50.0,
+    "flagged": 1
+   },
+   "live": {
+    "pages": 115,
+    "pct_with_date": 99.1,
+    "flagged": 70
+   }
+  },
+  "queries": 30,
+  "queries_with_results": 30,
+  "pages": 299,
+  "pct_pages_with_date": 79.6,
+  "pct_pages_with_date_ci95": [
+   74.67,
+   83.78
+  ],
+  "pct_pages_with_verified_capture_time": 99.33,
+  "pct_pages_flagged_ci95": [
+   49.18,
+   60.39
+  ],
+  "pct_queries_with_flag_ci95": [
+   70.32,
+   94.69
+  ],
+  "mean_relevant_per_query": 7.43,
+  "pct_queries_with_relevant": 93.3,
+  "pct_pages_flagged": 54.85,
+  "pct_queries_with_flag": 86.67,
+  "mean_results_per_query": 9.97,
+  "mean_verified_per_query": 9.9,
+  "search_ms_p50": 5800,
+  "search_ms_p90": 58964
+ },
+ "args": {
+  "set": "polymarket",
+  "n": 30,
+  "seed": 1,
+  "mode": "hybrid",
+  "control": true,
+  "api": "http://localhost:8090",
+  "key": null,
+  "db": "$ASOF_DATA_DIR/asof.db",
+  "workers": 4,
+  "tag": "_full",
+  "key_file": null,
+  "end_min": "2021-01-01T00:00:00Z",
+  "end_max": "2026-10-31T00:00:00Z"
+ },
+ "rows": [
+  {
+   "query": "Will Ron DeSantis win the 2024 US Presidential Election?",
+   "cutoff": "2024-10-29T12:00:00Z",
+   "meta": {
+    "end": "2024-11-05T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 72.6,
+   "search_ms": 59118,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://transcripts.cnn.com/show/cnc/date/2026-11-30/segment/10",
+     "title": "Transcripts",
+     "date": "2026-11-30T00:00:00Z",
+     "capture_time": "2026-12-07T10:36:22Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.businesstoday.in/technology/news/story/twitter-crashes-as-florida-governor-ron-desantis-launches-2024-us-presidential-bid-382682-2023-05-25",
+     "title": "Twitter crashes as Florida Governor Ron DeSantis launches 2024 US presidential bid",
+     "date": "2023-05-25T00:00:00Z",
+     "capture_time": "2025-03-29T13:04:13Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wduv.com/news/trending/ron-desantis-suspends-2024-presidential-campaign/X45NQVHBQRHUTM7EYYUGSS25O4/",
+     "title": "Ron DeSantis suspends his 2024 presidential campaign",
+     "date": "2024-01-17T00:00:00Z",
+     "capture_time": "2024-01-21T23:18:07Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wionews.com/world/ron-desantis-withdraws-from-2024-us-presidential-race-who-is-he-682504",
+     "title": "Ron DeSantis withdraws from 2024 US presidential race. Who is he?",
+     "date": "2024-01-22T00:00:00Z",
+     "capture_time": "2024-01-22T12:37:02Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.97xonline.com/news/trending/ron-desantis-suspends-2024-presidential-campaign/X45NQVHBQRHUTM7EYYUGSS25O4/",
+     "title": "Ron DeSantis suspends his 2024 presidential campaign",
+     "date": "2024-01-17T00:00:00Z",
+     "capture_time": "2024-01-21T21:21:53Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.scotsman.com/news/world/donald-trump-us-election-how-ron-desantis-departure-leaves-donald-trumps-path-to-the-presidential-election-clear-4487819",
+     "title": "Donald Trump US election: How Ron DeSantis' departure leaves Donald Trump's path to the presidential election clear",
+     "date": "2024-01-22T00:00:00Z",
+     "capture_time": "2024-01-22T15:27:58Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://floridapolitics.com/archives/625531-ron-desantis-odds-of-winning-2024-presidential-election-slip-to-5/",
+     "title": "Ron DeSantis\u2019 odds of winning 2024 presidential election slip to 5%",
+     "date": null,
+     "capture_time": "2023-07-27T16:43:23Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.thenationalnews.com/world/us-news/2023/05/24/ron-desantis-poised-to-challenge-donald-trump-in-2024-us-presidential-race/",
+     "title": "Ron DeSantis poised to challenge Donald Trump in 2024 US presidential race",
+     "date": "2023-05-24T00:00:00Z",
+     "capture_time": "2023-05-24T12:32:23Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://pledgetimes.com/ron-desantis-presents-his-candidacy-for-the-2024-us-presidential-election/",
+     "title": "Ron DeSantis presents his candidacy for the 2024 US presidential election.",
+     "date": "2023-05-25T00:00:00Z",
+     "capture_time": "2023-05-25T01:38:37Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://shepherdgazette.com/desantis-privately-says-trump-cant-win-the-2024-presidential-election/",
+     "title": "DeSantis privately says Trump can\u2019t win the 2024 presidential election",
+     "date": null,
+     "capture_time": "2023-05-20T08:06:30Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Negative GDP growth in 2025?",
+   "cutoff": "2026-01-23T12:00:00Z",
+   "meta": {
+    "end": "2026-01-30T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 71.0,
+   "search_ms": 58964,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.businesslive.co.za/bd/economy/2025-01-27-gdp-growth-looking-bright-in-2025/",
+     "title": "GDP growth looking bright in 2025",
+     "date": "2025-01-27T00:00:00Z",
+     "capture_time": "2025-01-27T12:49:11Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.marketwatch.com/story/s-pgr-lowers-france-s-gdp-growth-forecast-revises-outlook-to-negative-271670018421",
+     "title": "S&PGR Lowers France's GDP Growth Forecast, Revises Outlook To Negative",
+     "date": null,
+     "capture_time": "2022-12-04T00:22:38Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.marketscreener.com/news/latest/S-PGR-Lowers-France-s-GDP-Growth-Forecast-Revises-Outlook-To-Negative--42465935/?utm_medium=RSS&utm_content=20221202",
+     "title": "S&PGR Lowers France's GDP Growth Forecast, Revises Outlook To Negative",
+     "date": null,
+     "capture_time": "2022-12-02T22:38:47Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.taranganews.com/news/gdp-growth-will-slow-likely-to-be-negative/",
+     "title": "GDP growth will slow \u2013 likely to be negative",
+     "date": "2023-10-28T00:00:00Z",
+     "capture_time": "2023-10-29T05:39:11Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.nasdaq.com/articles/will-strong-gdp-growth-drive-value-etfs-2025",
+     "title": "Will Strong GDP Growth Drive Value ETFs in 2025?",
+     "date": "2024-12-06T00:00:00Z",
+     "capture_time": "2024-12-06T20:05:50Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.outlookindia.com/website/story/india-news-gdp-growth-in-negative-zone-or-near-zero-in-current-fiscal-finance-minister/363053",
+     "title": "GDP Growth In Negative Zone Or Near Zero In Current Fiscal: Finance Minister",
+     "date": "2020-10-27T00:00:00Z",
+     "capture_time": "2020-10-27T16:56:40Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.brecorder.com/news/40221363/tarin-sees-negative-gdp-growth-in-lsm-agri-other-sectors",
+     "title": "Tarin sees negative GDP growth in LSM, agri, other sectors",
+     "date": "2023-01-20T00:00:00Z",
+     "capture_time": "2023-01-20T02:21:14Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.thehindu.com/business/Economy/gdp-growth-in-2020-21-likely-to-go-negative-says-rbi-governor/article31647785.ece",
+     "title": "GDP growth in 2020-21 likely to go negative, says RBI Governor",
+     "date": "2020-05-22T00:00:00Z",
+     "capture_time": "2020-05-22T07:18:04Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.business-standard.com/article/economy-policy/fm-sitharaman-sees-gdp-growth-in-negative-zone-or-near-zero-this-fiscal-120102700914_1.html",
+     "title": "FM Sitharaman sees GDP growth in negative zone or near zero this fiscal",
+     "date": null,
+     "capture_time": "2020-10-27T12:13:08Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "http://www.signalng.com/imf-projects-negative-gdp-growth-for-nigeria-in-2020/",
+     "title": "IMF Projects Negative GDP Growth for Nigeria in 2020",
+     "date": null,
+     "capture_time": "2020-04-14T19:11:57Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Will $ETH be above $3,000 on May 1, 2022?",
+   "cutoff": "2022-04-24T00:00:00Z",
+   "meta": {
+    "end": "2022-05-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 72.4,
+   "search_ms": 59243,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://u.today/3-reasons-why-ethereum-eth-moving-to-3000",
+     "title": "3 Reasons Why Ethereum (ETH) Moving to $3,000",
+     "date": null,
+     "capture_time": "2025-05-11T10:31:06Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://techbullion.com/ethereum-price-outlook-will-eth-break-3000-or-drop-toward-1500/",
+     "title": "Ethereum Price Outlook: Will ETH Break $3,000 or Drop Toward $1,500?",
+     "date": "2026-04-06T00:00:00Z",
+     "capture_time": "2026-04-06T17:09:20Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://theweal.com/news/ethereum-news-today-eth-holds-above-3000-amid-btc-slump/251/",
+     "title": "Ethereum News Today: ETH Holds Above $3,000 Amid BTC Slump",
+     "date": null,
+     "capture_time": "2025-07-17T12:39:19Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://techreport.com/crypto-news/ethereum-eth-trades-above-3000-price-mark-whats-next/",
+     "title": "Ethereum (ETH) Trades Above $3,000 Price Mark, What\u2019s Next?",
+     "date": null,
+     "capture_time": "2024-05-18T04:59:45Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-prediction-eth-targets-3-000-202202041325",
+     "title": "Ethereum Price Prediction: ETH targets $3,000",
+     "date": null,
+     "capture_time": "2022-02-04T14:23:25Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-prediction-eth-to-consolidate-after-setting-up-record-levels-above-3-000-202105041014",
+     "title": "Ethereum Price Prediction: ETH to consolidate after setting up record levels above $3,000",
+     "date": null,
+     "capture_time": "2021-05-04T11:19:06Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://u.today/shiba-inu-shib-250-needed-to-reach-ath-will-ethereum-eth-hold-above-3000-solana-sol-might-enter",
+     "title": "Shiba Inu (SHIB): 250% Needed to Reach ATH, Will Ethereum (ETH) Hold Above $3,000? Solana (SOL) Might Enter Price Correction",
+     "date": null,
+     "capture_time": "2024-11-12T04:50:19Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.recentlyheard.com/will-eth-break-above-3200/",
+     "title": "Will ETH Break Above $3,200?",
+     "date": null,
+     "capture_time": "2024-07-12T12:53:29Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://recentlyheard.com/2022/08/27/ethereum-eth-price-prediction-will-eth-hit-2500-soon/",
+     "title": "Ethereum (ETH) Price Prediction \u2014 Will ETH Hit $2500 Soon?",
+     "date": "2022-08-27T00:00:00Z",
+     "capture_time": "2022-08-27T13:50:08Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://todayheadline.co/developer-hails-eth-burning-will-ethereum-break-3000/",
+     "title": "Developer Hails ETH Burning, Will Ethereum Break $3,000?",
+     "date": "2024-01-17T00:00:00Z",
+     "capture_time": "2024-01-18T19:09:03Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "(In-game Trading) Who will win the Celtics v. Knicks game on October 20th?",
+   "cutoff": "2021-10-13T00:00:00Z",
+   "meta": {
+    "end": "2021-10-20T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 72.5,
+   "search_ms": 59374,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.sportskeeda.com/basketball/boston-celtics-vs-new-york-knicks-prediction-match-preview-october-20th-2021-nba-season-2021-22",
+     "title": "Boston Celtics vs New York Knicks Prediction & Match Preview - October 20th, 2021 | NBA Season 2021-22",
+     "date": "2021-10-18T00:00:00Z",
+     "capture_time": "2021-10-18T13:32:00Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2409266406871/game-thread-knicks-vs-celtics-10-20-21",
+     "title": "Game Thread: Knicks vs. Celtics- 10/20/21",
+     "date": "2021-10-13T00:00:00Z",
+     "capture_time": "2021-10-27T03:14:34Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2480507289091/knicks-vs-celtics-prediction-and-odds-knicks-to-win-again-over-celtics",
+     "title": "Knicks vs. Celtics Prediction and Odds: Knicks To Win Again Over Celtics",
+     "date": "2022-01-09T00:00:00Z",
+     "capture_time": "2022-01-10T12:11:17Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.si.com/betting/knicks-vs-celtics-game-1-opening-odds-will-celtics-cover-as-massive-favorites",
+     "title": "Knicks vs. Celtics Game 1 Opening Odds (Will Celtics Cover as Massive Favorites?)",
+     "date": null,
+     "capture_time": "2025-05-03T22:24:43Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.sportskeeda.com/basketball/boston-celtics-vs-new-york-knicks-injury-report-predicted-lineups-starting-5s-october-20th-2021-nba-season-2021-22",
+     "title": "Boston Celtics vs New York Knicks: Injury Report, Predicted Lineups and Starting 5s - October 20th, 2021 | NBA Season 2021-22",
+     "date": "2021-10-20T00:00:00Z",
+     "capture_time": "2021-10-20T03:09:06Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.startribune.com/knicks-try-to-secure-series-win-over-the-celtics/601355047",
+     "title": "Knicks try to secure series win over the Celtics",
+     "date": "2025-05-16T00:00:00Z",
+     "capture_time": "2025-05-16T06:49:37Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://abcnews.go.com/WNT/video/celtics-win-game-3-knicks-121677405",
+     "title": "Celtics win Game 3 against Knicks",
+     "date": "2025-05-10T00:00:00Z",
+     "capture_time": "2025-05-11T03:57:05Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://ca.sports.yahoo.com/video/celtics-vs-knicks-game-highlights-050736234.html",
+     "title": "Celtics vs Knicks Game Highlights",
+     "date": null,
+     "capture_time": "2025-02-09T06:59:53Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://sportslens.com/news/the-cheapest-tickets-for-celtics-vs-knicks-game-6-on-friday-night-start-at-855/",
+     "title": "The cheapest tickets for Celtics vs. Knicks Game 6 on Friday night start at $855",
+     "date": "2025-05-15T00:00:00Z",
+     "capture_time": "2025-05-15T16:53:45Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://thesportsdaily.com/news/nba-betting-sites-of-the-day-get-6000-in-bonuses-for-kings-v-magic-celtics-v-knicks/",
+     "title": "NBA Betting Sites Of The Day: Get $6,000 in Bonuses For Kings v Magic & Celtics v Knicks",
+     "date": "2022-11-05T00:00:00Z",
+     "capture_time": "2022-11-05T08:41:10Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Will Joe pardon Hunter Biden?",
+   "cutoff": "2025-01-13T12:00:00Z",
+   "meta": {
+    "end": "2025-01-20T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 16.9,
+   "search_ms": 3431,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.cnn.com/2024/06/06/politics/biden-will-not-pardon-hunter-biden",
+     "title": "Biden says he won\u2019t pardon son if he\u2019s convicted at trial",
+     "date": "2024-06-06T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:33Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.nbcnews.com/politics/joe-biden/biden-says-will-not-pardon-son-hunter-biden-convicted-gun-related-char-rcna155920",
+     "title": "President Joe Biden says he will not pardon his son Hunter Biden if he's convicted on gun-related charges",
+     "date": "2024-06-06T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:33Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://abcnews.com/Politics/biden-not-pardon-son-hunter-biden/story?id=115620314",
+     "title": "President Biden has no plans of pardoning son Hunter Biden, White House says",
+     "date": "2024-11-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:33Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://edition.cnn.com/2024/12/01/politics/hunter-biden-joe-biden-pardon",
+     "title": "President Biden pardons his son Hunter Biden",
+     "date": "2024-12-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:33Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.bbc.com/news/articles/ceql5v5v0xlo",
+     "title": "What has Joe Biden said about pardoning his son Hunter Biden?",
+     "date": "2024-12-02T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:33Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hunter_Biden",
+     "title": "Hunter Biden",
+     "date": "2008-08-25T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:32Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://abcnews.com/US/president-joe-biden-pardons-son-hunter-biden/story?id=116358693",
+     "title": "President Joe Biden issues pardon for son Hunter Biden",
+     "date": "2024-12-02T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:32Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.krgv.com/news/biden-pardons-his-son-hunter-despite-previous-pledges-not-to",
+     "title": "Biden pardons his son Hunter despite previous pledges not to",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:34Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wbrz.com/news/hunter-biden-convicted-on-all-charges-in-gun-trial",
+     "title": "Hunter Biden convicted on all charges in gun trial",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:34Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.ms.now/opinion/msnbc-opinion/hunter-biden-pardon-joe-biden-conviction-rcna156597",
+     "title": "Joe Biden is right not to pardon Hunter Biden",
+     "date": "2024-06-12T00:00:00Z",
+     "capture_time": "2025-12-22T15:27:28Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Emmanuel Macron win the 2022 French presidential election?",
+   "cutoff": "2022-04-18T00:00:00Z",
+   "meta": {
+    "end": "2022-04-25T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 18.8,
+   "search_ms": 5031,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://abcnews.com/International/french-election-2022-macron-faces-rival-le-pen/story?id=84243569",
+     "title": "French election 2022: Macron projected to beat far-right rival Le Pen",
+     "date": "2022-04-25T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:34Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.theguardian.com/world/ng-interactive/2022/apr/24/french-election-2022-live-results-projection-second-round-emmanuel-macron-marine-le-pen",
+     "title": "French election 2022: full second round results",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.nbcnews.com/news/world/french-presidential-election-results-2022-macron-wins-rcna25555",
+     "title": "Macron wins re-election in France, holding off far-right challenge",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:35Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://theconversation.com/french-president-emmanuel-macron-wins-re-election-a-victory-with-deep-challenges-181843",
+     "title": "French president Emmanuel Macron wins re-election: a victory with deep challenges",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:34Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.lemonde.fr/en/politics/article/2022/04/24/macron-wins-french-presidential-election_5981506_5.html",
+     "title": "Macron wins French presidential election",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://edition.cnn.com/europe/live-news/macron-le-pen-french-election-results-04-24-22-intl",
+     "title": "Emmanuel Macron projected to win French presidential election: Live Updates",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:34Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.theguardian.com/world/2022/apr/09/french-presidential-election-could-see-historically-low-turn-out-pollsters-say",
+     "title": "French presidential election could see historically low turnout, pollsters say",
+     "date": "2022-04-09T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:37Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.lemonde.fr/en/politics/article/2022/04/11/french-presidential-election-the-winners-and-the-losers-of-the-first-round_5980244_5.html",
+     "title": "French presidential election: The winners and losers of the first round",
+     "date": "2022-04-11T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cnbc.com/2022/04/24/france-election-2022-result-emmanuel-macron-vs-marine-le-pen.html",
+     "title": "Macron beats far-right rival Le Pen in French presidential election",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:37Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.dw.com/en/emmanuel-macron-wins-french-presidential-election-as-it-happened/a-61571736?maca=en-rss-en-eu-2092-xml-atom",
+     "title": "Emmanuel Macron wins French presidential election",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2024-08-09T09:27:20Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Putin remain President of Russia through 2023?",
+   "cutoff": "2023-12-24T00:00:00Z",
+   "meta": {
+    "end": "2023-12-31T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 19.8,
+   "search_ms": 5635,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://carnegieendowment.org/russia-eurasia/politika/2022/12/russia-faces-three-pivotal-moments-in-2023",
+     "title": "Russia Faces Three Pivotal Moments in 2023",
+     "date": "2023-01-09T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:35Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.bbc.com/news/world-europe-67660745",
+     "title": "Putin to stand for fifth term as Russian president",
+     "date": "2023-12-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:35Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.npr.org/2020/07/01/886440694/referendum-in-russia-passes-allowing-putin-to-remain-president-until-2036",
+     "title": "Referendum In Russia Passes, Allowing Putin To Remain President Until 2036",
+     "date": "2020-07-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:37Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cnbc.com/2023/12/08/russias-putin-says-he-will-run-for-president-in-2024-state-media.html",
+     "title": "Russia's Vladimir Putin says he will run for president in 2024 elections: State media",
+     "date": "2023-12-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.rfi.fr/en/international-news/20231217-putin-vows-to-make-russia-self-sufficent-in-fifth-kremlin-term",
+     "title": "Putin vows to make Russia 'self-sufficent' in fifth Kremlin term",
+     "date": "2023-12-17T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cbsnews.com/news/vladimir-putin-president-russia-signs-law-allowing-2-more-presidential-terms/",
+     "title": "Putin signs law allowing him to serve 2 more terms as Russia's president",
+     "date": "2021-04-05T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:37Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.lemonde.fr/en/international/article/2023/12/08/putin-i-will-run-for-the-office-of-president-of-the-russian-federation_6324341_4.html",
+     "title": "Putin announces he will run for fifth term in 2024 presidential election",
+     "date": "2023-12-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:37Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.dailystar.co.uk/news/world-news/putin-will-remain-president-vote-30641445",
+     "title": "'Putin will remain president with 90% of vote \u2013 it's not really democracy,' says Peskov",
+     "date": null,
+     "capture_time": "2023-08-06T18:30:58Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://pledgetimes.com/russia-putin-signed-a-law-that-will-allow-him-to-remain-president-until-2036/",
+     "title": "Russia Putin signed a law that will allow him to remain president until 2036",
+     "date": "2021-04-05T00:00:00Z",
+     "capture_time": "2021-04-05T15:35:51Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.freepressjournal.in/world/vladimir-putin-to-remain-president-of-russia-till-2036",
+     "title": "Vladimir Putin to remain President of Russia till 2036",
+     "date": null,
+     "capture_time": "2020-07-02T07:51:42Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Russian Coup: Putin vs Wagner",
+   "cutoff": "2023-08-24T00:00:00Z",
+   "meta": {
+    "end": "2023-08-31T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 17.9,
+   "search_ms": 3816,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.independent.co.uk/news/world/europe/putin-paralyzed-wagner-coup-prigozhin-b2381672.html",
+     "title": "Putin \u2018looked paralyzed and unable to act\u2019 as Wagner coup unfolded",
+     "date": "2023-07-25T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2023_russian_coup_d%27%C3%A9tat",
+     "title": "Wagner Group rebellion",
+     "date": "2023-06-23T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:35Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://abcnews.com/International/wagner-groups-rebellion-putin-unfolded/story?id=100373557",
+     "title": "Russian rebellion timeline: How the Wagner uprising against Putin unfolded and where Prigozhin is now",
+     "date": "2023-07-10T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:35Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.bbc.com/news/world-europe-66006880",
+     "title": "Wagner chief's 24 hours of chaos in Russia",
+     "date": "2023-06-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.theguardian.com/global/commentisfree/2023/jun/28/russian-coup-vladimir-putin-wagner-ukraine-war",
+     "title": "The Russian coup-that-wasn\u2019t fell flat. The next one might not",
+     "date": "2023-06-28T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.smh.com.au/world/europe/russian-generals-accuse-wagner-chief-of-mounting-coup-against-putin-20230624-p5dj4d.html",
+     "title": "Russian generals accuse Wagner chief of mounting coup against Putin",
+     "date": null,
+     "capture_time": "2023-06-23T23:51:30Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://zeenews.india.com/video/news/coup-failed-in-russia-agreement-between-putin-and-wagner-group-2626568.html",
+     "title": "Coup failed in Russia, agreement between Putin and Wagner Group",
+     "date": "2023-06-25T00:00:00Z",
+     "capture_time": "2023-06-25T05:36:20Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.firstpost.com/opinion/vladimir-putin-pulled-coup-strings-wagner-boss-yevgeny-prigozhin-danced-to-fool-west-12821442.html",
+     "title": "Vladimir Putin pulled coup strings, Wagner boss Yevgeny Prigozhin danced to fool West",
+     "date": "2023-07-04T00:00:00Z",
+     "capture_time": "2023-07-04T07:53:00Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsweek.com/wagner-group-prigozhin-bakhmut-ukraine-girkin-coup-russia-putin-1803321",
+     "title": "Wagner Boss Denies Plotting Coup Against Putin",
+     "date": "2016-06-16T00:00:00Z",
+     "capture_time": "2023-05-30T14:17:56Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.vanguardngr.com/2023/06/russia-coup-putin-wagner-boss-make-deal/",
+     "title": "Russia \u2018coup\u2019: Putin, Wagner boss make deal",
+     "date": "2023-06-25T00:00:00Z",
+     "capture_time": "2023-06-25T20:01:24Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Bitcoin ($BTC) be above $55k on April 1, 2021?",
+   "cutoff": "2021-03-25T00:00:00Z",
+   "meta": {
+    "end": "2021-04-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 23.3,
+   "search_ms": 6628,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://cointelegraph.com/markets/bitcoin-price-nears-55k-as-fund-manager-still-sees-100k-in-2021",
+     "title": "Bitcoin price nears $55K as fund manager \u2018still sees $100K\u2019 in 2021",
+     "date": "2021-04-27T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:50Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2445605499460/bitcoin-offers-black-friday-deal-with-sub-55k-btc-price-just-like-2020",
+     "title": "Bitcoin offers \u2018Black Friday deal\u2019 with sub-$55K BTC price \u2014 Just like 2020",
+     "date": "2021-11-26T00:00:00Z",
+     "capture_time": "2021-12-01T17:46:23Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2395639211537/bitcoin-market-cap-returns-to-1-trillion-as-btc-price-surges-above-55k",
+     "title": "Bitcoin Market Cap Returns To $1 Trillion As BTC Price Surges Above 55K",
+     "date": "2021-10-07T00:00:00Z",
+     "capture_time": "2021-10-13T22:33:14Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://forextv.com/bitcoin-news/is-bitcoin-price-heading-to-55k-new-whales-emerge-as-short-term-holders-offload-btc/",
+     "title": "Is Bitcoin Price Heading to $55K? New Whales Emerge as Short-Term Holders Offload BTC",
+     "date": "2024-05-12T00:00:00Z",
+     "capture_time": "2024-05-12T20:15:42Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.cryptopolitan.com/bitcoin-price-prediction-2021-04-27-2/",
+     "title": "Bitcoin price prediction: Gradual grind higher takes BTC/USD above $55K",
+     "date": "2021-04-27T00:00:00Z",
+     "capture_time": "2021-04-28T01:56:25Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://upnewsinfo.com/bitcoin-price-approaching-55k-will-it-reach-100k-soon-by-coinquora/",
+     "title": "Bitcoin Price Approaching 55k \u2014 Will It Reach 100k Soon? By CoinQuora",
+     "date": null,
+     "capture_time": "2021-10-07T01:43:23Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.taranganews.com/news/will-bitcoin-bulls-be-able-to-cross-the-55k-barrier-this-week/",
+     "title": "Will Bitcoin bulls be able to cross the $55K barrier this week?",
+     "date": "2024-02-15T00:00:00Z",
+     "capture_time": "2024-02-15T04:39:13Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://explica.co/bitcoin-breaks-55k-resistance-returns-to-1-trillion-market-cap",
+     "title": "Bitcoin breaks $ 55K resistance, returns to $ 1 trillion market cap",
+     "date": null,
+     "capture_time": "2021-10-08T06:51:56Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://cvbj.biz/bitcoin-returns-to-1t-asset-as-btc-price-shoots-to-55k.html",
+     "title": "Bitcoin returns to $ 1T asset as BTC price shoots to $ 55K",
+     "date": "2021-10-06T00:00:00Z",
+     "capture_time": "2021-10-07T01:43:23Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://cointelegraph.com/markets/bitcoin-speculators-btc-exchanges-crypto-liquidation",
+     "title": "Bitcoin speculators move 55K BTC to exchanges amid $1.1B liquidations",
+     "date": "2026-10-09T00:00:00Z",
+     "capture_time": "2026-10-09T10:44:01Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Hunter Biden arrested before April?",
+   "cutoff": "2024-03-24T00:00:00Z",
+   "meta": {
+    "end": "2024-03-31T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 22.7,
+   "search_ms": 5401,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://politifact.com/factchecks/2022/apr/20/facebook-posts/no-hunter-biden-was-not-arrested-april-19/",
+     "title": "Hunter Biden not arrested on April 19",
+     "date": "2022-04-20T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.washingtonexaminer.com/news/1553150/revealed-hunter-biden-possession-of-controlled-substance-charge-kept-under-wraps-while-father-led-drug-war-from-senate/",
+     "title": "Revealed: Hunter Biden \u2018possession of controlled substance\u2019 charge kept under wraps while father led drug war from Senate",
+     "date": "2019-12-13T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:54Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.kxl.com/prosecutors-seeking-new-indictment-for-hunter-biden-before-end-of-month/",
+     "title": "Prosecutors Seeking New Indictment For Hunter Biden Before End Of Month",
+     "date": "2023-09-06T00:00:00Z",
+     "capture_time": "2023-09-07T08:23:12Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.bbc.com/news/world-us-canada-68313086",
+     "title": "Hunter Biden and Burisma: FBI source charged with lying about Biden bribe claims",
+     "date": "2024-02-16T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.washingtonexaminer.com/news/crime/3025947/hunter-biden-timeline-life-lies-legal-woes/",
+     "title": "Hunter Biden timeline: The life, lies, and legal woes",
+     "date": "2024-06-03T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:54Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.kxnet.com/news/national-news/hunter-bidens-memoir-beautiful-things-out-in-april/",
+     "title": "Hunter Biden\u2019s memoir \u2018Beautiful Things\u2019 out in April",
+     "date": null,
+     "capture_time": "2021-02-04T23:31:08Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wrbl.com/news/national/hunter-bidens-memoir-beautiful-things-out-in-april/",
+     "title": "Hunter Biden\u2019s memoir \u2018Beautiful Things\u2019 out in April",
+     "date": null,
+     "capture_time": "2021-02-04T23:31:08Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://defence.pk/pdf/threads/biden-team-requested-twitter-scrub-scandalous-hunter-biden-info-days-before-2020-election.756009/",
+     "title": "\u2018Biden Team\u2019 Requested Twitter Scrub Scandalous Hunter Biden Info Days before 2020 Election | National Review",
+     "date": "2021-02-24T00:00:00Z",
+     "capture_time": "2022-12-06T16:01:54Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://nypost.com/2021/07/16/hunter-biden-prosecutor-paused-investigation-before-election-report/",
+     "title": "Hunter Biden prosecutor paused investigation before election: report",
+     "date": "2021-07-16T00:00:00Z",
+     "capture_time": "2021-07-16T16:03:25Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.theguardian.com/us-news/2023/aug/11/hunter-biden-moments-timeline-special-counsel",
+     "title": "Hunter Biden: the moments that pushed president\u2019s son into spotlight",
+     "date": "2023-09-18T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will 'Barbie' gross over $150m on opening weekend?",
+   "cutoff": "2023-07-17T00:00:00Z",
+   "meta": {
+    "end": "2023-07-24T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 20.2,
+   "search_ms": 4992,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://polymarket.com/event/will-barbie-gross-over-150m-on-opening-weekend",
+     "title": "Will 'Barbie' gross over $150m on opening weekend?",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.thewrap.com/barbie-150-million-box-office-oppenheimer/",
+     "title": "\u2018Barbie\u2019 Earns Stunning $150 Million-Plus Box Office Opening, \u2018Oppenheimer\u2019 Launches to $77 Million",
+     "date": "2023-07-22T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:54Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://us.cnn.com/2023/08/13/media/barbie-nearly-highest-grossing-domestic-film-2023",
+     "title": "\u2018Barbie\u2019 on track to become highest grossing domestic film of the year",
+     "date": "2023-08-13T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:54Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://deadline.com/2023/07/box-office-barbie-oppenheimer-barbenheimer-1235443828/",
+     "title": "\u2018Barbie\u2019 Still Gorgeous With Best YTD $162M Opening; \u2018Oppenheimer\u2019 Detonates $82M+ In Incredible $300M+ U.S. Box Office Weekend \u2013 Monday AM Update",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:55Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://variety.com/2023/film/news/barbenheimer-box-office-barbie-oppenheimer-historic-weekend-1235678323/",
+     "title": "\u2018Barbenheimer\u2019 Even Bigger Than Expected: \u2018Barbie\u2019 Soars to $162 Million, \u2018Oppenheimer\u2019 Jumps to $82 Million",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:54Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://comicbook.com/movies/news/barbie-box-office-opening-weekend-100-million/",
+     "title": "Barbie Eyeing Massive $100M+ Box Office Opening",
+     "date": null,
+     "capture_time": "2024-10-14T17:39:45Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.forbes.com/sites/brianbushard/2023/07/23/barbie-living-up-to-box-office-hype-with-300-million-projected-opening-weekend-report-says/",
+     "title": "\u2018Barbie\u2019 Living Up To Box Office Hype With $300 Million Projected Opening Weekend, Report Says",
+     "date": "2023-07-23T00:00:00Z",
+     "capture_time": "2023-07-23T15:16:44Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.albanyherald.com/news/business/barbie-dominates-the-box-office-on-pace-for-an-historic-opening-weekend/article_96f993fa-ef77-5aa9-b099-3afdf0a4eaa2.html",
+     "title": "\u2018Barbie\u2019 dominates the box office, on pace for an historic opening weekend",
+     "date": null,
+     "capture_time": "2023-07-23T16:31:37Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://kesq.com/money/cnn-business-consumer/2023/07/23/barbie-dominates-the-box-office-on-pace-for-an-historic-opening-weekend/",
+     "title": "\u2018Barbie\u2019 dominates the box office, on pace for a historic opening weekend",
+     "date": "2023-07-23T00:00:00Z",
+     "capture_time": "2023-07-23T16:31:37Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.kitv.com/barbie-dominates-the-box-office-raking-in-a-155-million-opening-weekend/article_362462f6-eb18-5bb2-8930-70dcb06613d5.html",
+     "title": "\u2018Barbie\u2019 dominates the box office, raking in a $155 million opening weekend",
+     "date": null,
+     "capture_time": "2023-07-24T09:55:06Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "US debt ceiling hike by June 1?",
+   "cutoff": "2023-05-25T00:00:00Z",
+   "meta": {
+    "end": "2023-06-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 38.9,
+   "search_ms": 8754,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://edition.cnn.com/politics/live-news/debt-ceiling-negotiations-05-24-23",
+     "title": "May 24, 2023 Latest on debt ceiling negotiations",
+     "date": "2023-05-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cbsnews.com/news/yellen-debt-ceiling-june-1/",
+     "title": "Yellen warns U.S. could default on debt as early as June 1",
+     "date": "2023-05-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cnbc.com/2023/05/15/debt-ceiling-yellen-says-us-could-run-out-of-money-by-june.html",
+     "title": "Treasury Secretary Yellen reaffirms U.S. could run out of money to pay bills by early June",
+     "date": "2023-05-15T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cnbc.com/2023/05/01/treasury-debt-limit-measures-may-run-out-by-june-1-yellen-says-in-letter-to-mccarthy.html",
+     "title": "The U.S. could hit the debt ceiling by June 1, much sooner than expected, Yellen warns",
+     "date": "2023-05-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:37:58Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.kurv.com/yellen-says-us-could-hit-debt-ceiling-as-soon-as-june-1/?utm_source=rss&utm_medium=rss&utm_campaign=yellen-says-us-could-hit-debt-ceiling-as-soon-as-june-1",
+     "title": "Yellen Says US Could Hit Debt Ceiling As Soon As June 1",
+     "date": null,
+     "capture_time": "2023-05-02T03:25:47Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://kyma.com/news/ap-national/2023/05/01/yellen-says-us-could-hit-debt-ceiling-as-soon-as-june-1/",
+     "title": "Yellen says US could hit debt ceiling as soon as June 1",
+     "date": "2023-05-01T00:00:00Z",
+     "capture_time": "2023-05-02T00:16:10Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://ktvz.com/news/ap-national-news/2023/05/01/yellen-says-us-could-hit-debt-ceiling-as-soon-as-june-1/",
+     "title": "Yellen says US could hit debt ceiling as soon as June 1",
+     "date": "2023-05-01T00:00:00Z",
+     "capture_time": "2023-05-01T21:57:09Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.voanews.com/a/yellen-says-us-could-hit-debt-ceiling-as-soon-as-june-1-/7074307.html",
+     "title": "Yellen Says US Could Hit Debt Ceiling as Soon as June 1",
+     "date": "2023-04-20T00:00:00Z",
+     "capture_time": "2023-05-02T01:44:18Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://pledgetimes.com/us-could-hit-debt-ceiling-on-june-1-says-yellen-2/",
+     "title": "US could hit debt ceiling on June 1, says Yellen",
+     "date": "2023-05-02T00:00:00Z",
+     "capture_time": "2023-05-02T07:38:02Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://pledgetimes.com/us-could-hit-debt-ceiling-on-june-1-says-yellen/",
+     "title": "US could hit debt ceiling on June 1, says Yellen",
+     "date": "2023-05-02T00:00:00Z",
+     "capture_time": "2023-05-02T07:38:02Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Indonesia Election: Prabowo Subianto wins?",
+   "cutoff": "2024-02-07T00:00:00Z",
+   "meta": {
+    "end": "2024-02-14T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 23.0,
+   "search_ms": 7722,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2024_Indonesian_presidential_election",
+     "title": "2024 Indonesian presidential election",
+     "date": "2023-08-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:12Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.thehindu.com/news/international/indonesia-declares-prabowo-subianto-president-elect-after-court-rejects-rivals-appeal/article68101245.ece",
+     "title": "Indonesia declares Prabowo Subianto president-elect after court rejects rivals' appeal",
+     "date": "2024-04-24T00:00:00Z",
+     "capture_time": "2024-04-24T09:46:12Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://menafn.com/1108003147/Prabowo-Subianto-Wins-2024-Indonesian-Presidential-Election",
+     "title": "Prabowo Subianto Wins 2024 Indonesian Presidential Election",
+     "date": null,
+     "capture_time": "2024-03-21T03:32:52Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://menafn.com/1108004035/Prabowo-Subianto-Gibran-Rakabuming-Raka-Win-Indonesias-2024-Presidential-Election",
+     "title": "Prabowo Subianto-Gibran Rakabuming Raka Win Indonesia's 2024 Presidential Election",
+     "date": "2024-03-21T00:00:00Z",
+     "capture_time": "2024-03-21T08:58:30Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.urdupoint.com/en/world/indonesias-prabowo-subianto-wins-presidency-1807342.html",
+     "title": "Indonesia's Prabowo Subianto Wins Presidency With 1st-round Majority",
+     "date": "2024-03-21T00:00:00Z",
+     "capture_time": "2024-03-21T06:32:56Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://bnnbreaking.com/politics/prabowo-subianto-triumphs-in-indonesias-presidential-election-amid-controversy",
+     "title": "Prabowo Subianto Triumphs in Indonesia's Presidential Election Amid Controversy",
+     "date": null,
+     "capture_time": "2024-03-21T20:52:09Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.republicworld.com/world-news/asia/indonesia-elections-prabowo-subianto-wins-presidency-with-568-votes/",
+     "title": "Indonesia's Prabowo Subianto Wins Presidency With 56.8% Votes",
+     "date": "2024-03-21T00:00:00Z",
+     "capture_time": "2024-03-21T05:08:22Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.urdupoint.com/en/world/indonesias-prabowo-subianto-wins-presidency-1807330.html",
+     "title": "Indonesia's Prabowo Subianto Wins Presidency With First-round Majority",
+     "date": "2024-03-21T00:00:00Z",
+     "capture_time": "2024-03-20T21:44:00Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.lokmattimes.com/international/indonesias-prabowo-subianto-wins-presidential-election-confirms-election-commission/",
+     "title": "Indonesia's Prabowo Subianto wins presidential election, confirms Election Commission",
+     "date": "2024-03-21T00:00:00Z",
+     "capture_time": "2024-03-20T22:55:58Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.aljazeera.com/news/2024/3/20/indonesia-election-commission-confirms-prabowo-subianto-wins-presidency",
+     "title": "Indonesia election commission confirms Prabowo Subianto as new president",
+     "date": "2024-03-20T00:00:00Z",
+     "capture_time": "2024-03-21T01:46:47Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Democrats win popular vote by 7% or more?",
+   "cutoff": "2025-01-24T12:00:00Z",
+   "meta": {
+    "end": "2025-01-31T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 23.2,
+   "search_ms": 7760,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://en.wikipedia.org/?curid=78311563",
+     "title": "2026 United States House of Representatives elections",
+     "date": "2024-11-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:13Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2026_United_States_elections?:~:text=In%20these%20midterm%20elections_%20scheduled_the%20120th%20United%20States%20Congress.",
+     "title": "2026 United States elections",
+     "date": "2022-03-21T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:14Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://kvoa.com/ap-national-news/2020/11/13/democrats-keep-winning-the-popular-vote-that-worries-them/",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-13T00:00:00Z",
+     "capture_time": "2020-11-14T07:01:26Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.pressherald.com/2020/11/14/democrats-keep-winning-the-popular-vote-that-worries-them/",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-14T00:00:00Z",
+     "capture_time": "2020-11-15T04:46:07Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.680news.com/2020/11/14/democrats-keep-winning-the-popular-vote-that-worries-them/",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-14T00:00:00Z",
+     "capture_time": "2020-11-14T13:11:14Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.smdailyjournal.com/news/national/democrats-keep-winning-the-popular-vote-that-worries-them/article_15097dae-25f8-11eb-b102-cf1c1b61c123.html",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": null,
+     "capture_time": "2020-11-14T07:01:26Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "http://oklahoman.com/article/feed/10127455/democrats-keep-winning-the-popular-vote-that-worries-them",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-13T00:00:00Z",
+     "capture_time": "2020-11-13T21:01:29Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.detroitnews.com/story/news/politics/2020/11/13/democrats-keep-winning-popular-vote-worries-them/6282586002/",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-13T00:00:00Z",
+     "capture_time": "2020-11-13T21:01:29Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://federalnewsnetwork.com/government-news/2020/11/democrats-keep-winning-the-popular-vote-that-worries-them/",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-13T00:00:00Z",
+     "capture_time": "2020-11-13T19:47:05Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.mymotherlode.com/news/national/general-election/1372313/democrats-keep-winning-the-popular-vote-that-worries-them.html",
+     "title": "Democrats keep winning the popular vote. That worries them.",
+     "date": "2020-11-07T00:00:00Z",
+     "capture_time": "2020-11-13T19:47:05Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will the Packers win Super Bowl 2025?",
+   "cutoff": "2025-02-02T12:00:00Z",
+   "meta": {
+    "end": "2025-02-09T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 23.0,
+   "search_ms": 6222,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.usatoday.com/story/sports/nfl/packers/2025/07/11/green-bay-packers-odds-2025-super-bowl-win-total-jordan-love-mvp/84544942007/",
+     "title": "Green Bay Packers odds for 2025 season: Super Bowl, win total, playoffs, Jordan Love MVP, Matthew Golden Rookie of the Year and more",
+     "date": "2025-07-11T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:20Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://fanduel.com/research/green-bay-packers-2025-super-bowl-playoffs-odds",
+     "title": "Green Bay Packers Odds to Win 2025 Super Bowl",
+     "date": "2024-12-23T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:19Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://packerswire.usatoday.com/story/sports/nfl/packers/2025/08/07/usa-today-predicts-packers-will-get-to-super-bowl-lose-to-ravens-in-2025/85560596007/",
+     "title": "USA Today predicts Packers will get to Super Bowl, lose to Ravens in 2025",
+     "date": "2025-08-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:19Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.foxsports.com/articles/nfl/2025-26-green-bay-packers-odds-odds-to-win-super-bowl-nfl-playoffs-division",
+     "title": "2025-26 Green Bay Packers Odds: Odds to win Super Bowl, NFL Playoffs, Division",
+     "date": "2025-03-14T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:20Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.si.com/nfl/packers/onsi/three-reasons-why-2025-packers-will-win-super-bowl",
+     "title": "Three Reasons Why 2025 Packers Will Win Super Bowl",
+     "date": "2025-09-03T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:20Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.foxsports.com/articles/nfl/packers-super-bowl-odds-improve-after-micah-parsons-trade",
+     "title": "Packers' Super Bowl odds improve after Micah Parsons trade",
+     "date": "2025-08-29T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:20Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wiscosportszone.com/2026/09/08/nfl-2026-predictions-packers-win-the-nfc-north-my-super-bowl-pick/",
+     "title": "NFL 2026 Predictions: Packers Win the NFC North & My Super Bowl Pick!",
+     "date": "2026-09-08T00:00:00Z",
+     "capture_time": "2026-09-08T18:12:32Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.si.com/betting/micah-parsons-injury-tanks-packers-super-bowl-odds-for-2025-season",
+     "title": "Micah Parsons Injury Tanks Packers' Super Bowl Odds for 2025 Season",
+     "date": "2025-12-15T00:00:00Z",
+     "capture_time": "2025-12-15T14:46:26Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://codcourier.org/this-is-our-year-why-the-green-bay-packers-will-win-super-bowl-60/",
+     "title": "This is Our Year: Why the Green Bay Packers will Win Super Bowl 60",
+     "date": "2025-09-08T00:00:00Z",
+     "capture_time": "2025-09-09T11:55:44Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.espn.com/nfl/story/_/id/43228036/nfl-playoff-schedule-bracket-afc-nfc-tv-dates-locations-2025?ex_cid=espnapi_affiliate_abcotv",
+     "title": "2025 NFL playoff bracket and schedule: Eagles win Super Bowl",
+     "date": "2025-02-10T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:20Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Floyd Mayweather beat Logan Paul in their rescheduled exhibition boxing match?",
+   "cutoff": "2021-05-30T00:00:00Z",
+   "meta": {
+    "end": "2021-06-06T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 19.3,
+   "search_ms": 6701,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.espn.com/espn/print?id=31552902&imagesPrint=off&type=HeadlineNews",
+     "title": "Non-sanctioned Floyd Mayweather-Logan Paul boxing exhibition won't have judges, but knockouts will be allowed",
+     "date": "2021-06-02T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:34Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.espn.com/boxing/story/_/id/30575064/floyd-mayweather-vs-logan-paul-need-know-their-exhibition-bout",
+     "title": "Floyd Mayweather Jr. vs. Logan Paul: What you need to know about their exhibition bout",
+     "date": "2021-04-28T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:32Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Floyd_Mayweather_Jr._vs._Manny_Pacquiao_II",
+     "title": "Floyd Mayweather Jr. vs. Manny Pacquiao II",
+     "date": "2026-02-23T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:32Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://boxingnews.com/news/csi-sports-blocks-mayweather-garcia-fight",
+     "title": "CSI Sports Blocks Mayweather-Garcia Fight",
+     "date": "2026-11-26T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:32Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://washingtonnewsday.com/news/in-an-exhibition-boxing-battle-logan-paul-outlasts-floyd-mayweather/",
+     "title": "In an exhibition boxing battle, Logan Paul outlasts Floyd Mayweather.",
+     "date": null,
+     "capture_time": "2021-06-08T15:01:08Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wkrg.com/news/logan-paul-goes-the-distance-against-floyd-mayweather-jr-in-boxing-exhibition/",
+     "title": "Logan Paul goes the distance against Floyd Mayweather Jr. in boxing exhibition",
+     "date": "2021-06-06T00:00:00Z",
+     "capture_time": "2021-06-07T16:05:14Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.ozarksfirst.com/sports/logan-paul-goes-the-distance-against-floyd-mayweather-jr-in-boxing-exhibition/",
+     "title": "Logan Paul goes the distance against Floyd Mayweather Jr. in boxing exhibition",
+     "date": "2021-06-06T00:00:00Z",
+     "capture_time": "2021-06-07T15:37:28Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://wgnradio.com/sports/logan-paul-goes-the-distance-against-floyd-mayweather-jr-in-boxing-exhibition/",
+     "title": "Logan Paul goes the distance against Floyd Mayweather Jr. in boxing exhibition",
+     "date": "2021-06-06T00:00:00Z",
+     "capture_time": "2021-06-07T15:20:31Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.wdtn.com/sports/logan-paul-goes-the-distance-against-floyd-mayweather-jr-in-boxing-exhibition/",
+     "title": "Logan Paul goes the distance against Floyd Mayweather Jr. in boxing exhibition",
+     "date": "2021-06-06T00:00:00Z",
+     "capture_time": "2021-06-07T14:35:38Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://cw39.com/cw39/logan-paul-goes-the-distance-against-floyd-mayweather-jr-in-boxing-exhibition/",
+     "title": "Logan Paul goes the distance against Floyd Mayweather Jr. in boxing exhibition",
+     "date": "2021-06-06T00:00:00Z",
+     "capture_time": "2021-06-07T14:15:49Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "TikTok banned in the US by June 30?",
+   "cutoff": "2024-06-22T00:00:00Z",
+   "meta": {
+    "end": "2024-06-29T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 21.1,
+   "search_ms": 5719,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Censorship_of_TikTok",
+     "title": "Censorship of TikTok",
+     "date": "2020-09-28T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:35Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Restrictions_on_TikTok_in_the_United_States?:~:text=Second%20Trump%20administration%20(2025%E2%80%932029)_-Trump%20campaigned%20on&text=Trump's%20cabinet%20picks%20for%20the_political%20resolution'%20regarding%20the%20issue.",
+     "title": "Efforts to ban TikTok in the United States",
+     "date": "2023-03-22T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.latestly.com/technology/tiktok-ban-date-when-will-tiktok-be-banned-in-us-what-will-happen-to-your-account-content-and-followers-after-the-ban-comes-into-effect-6566879.html",
+     "title": "When Will TikTok Be Banned in the US?",
+     "date": "2025-01-10T00:00:00Z",
+     "capture_time": "2025-01-15T09:35:31Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.gamereactor.eu/tiktok-banned-in-the-us-1483743/",
+     "title": "TikTok banned in the US",
+     "date": null,
+     "capture_time": "2025-01-19T14:58:21Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://menafn.com/1109105052/Tiktok-Ban-In-The-US-Takes-Effect",
+     "title": "Tiktok Ban In The US Takes Effect",
+     "date": "2025-01-19T00:00:00Z",
+     "capture_time": "2025-01-19T09:34:02Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://ticker.tv/news/is-tiktok-banned-in-the-us/177074/",
+     "title": "Is Tiktok Banned In The Us?",
+     "date": null,
+     "capture_time": "2023-11-13T22:52:23Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.snopes.com/fact-check/biden-banned-tiktok-in-us/",
+     "title": "Biden Banned TikTok?",
+     "date": "2024-04-25T00:00:00Z",
+     "capture_time": "2024-04-26T01:39:50Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.debrecensun.hu/global/2024/03/14/tiktok-may-be-banned-in-the-us/",
+     "title": "TikTok may be banned in the US",
+     "date": "2024-03-14T00:00:00Z",
+     "capture_time": "2024-03-14T17:55:29Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://readwrite.com/tiktok-could-still-be-banned-in-the-us/",
+     "title": "TikTok could still be banned in the US",
+     "date": null,
+     "capture_time": "2024-04-19T19:41:17Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://9to5mac.com/2024/04/30/tiktok-could-be-banned-in-europe/",
+     "title": "TikTok already facing US ban",
+     "date": "2024-04-30T00:00:00Z",
+     "capture_time": "2024-04-30T13:50:51Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Joe Biden be President of the USA on October 1, 2022?",
+   "cutoff": "2022-09-24T00:00:00Z",
+   "meta": {
+    "end": "2022-10-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 21.1,
+   "search_ms": 5609,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_Joe_Biden_presidency_(2022_Q4)",
+     "title": "Timeline of the Joe Biden presidency (2022 Q4)",
+     "date": "2022-10-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:36Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://theindianawaaz.com/joe-biden-will-be-the-46th-president-of-usa/?utm_source=rss&utm_medium=rss&utm_campaign=joe-biden-will-be-the-46th-president-of-usa",
+     "title": "Joe Biden to be the 46th President of USA",
+     "date": null,
+     "capture_time": "2020-11-07T21:19:13Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.southwesttimes.com/2020/11/joe-biden-will-be-46th-president-of-the-united-states/?utm_source=rss&utm_medium=rss&utm_campaign=joe-biden-will-be-46th-president-of-the-united-states",
+     "title": "Joe Biden will be 46th President of the United States",
+     "date": null,
+     "capture_time": "2020-11-08T11:00:01Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.princewilliamtimes.com/elections/a-p-joe-biden-will-be-the-46th-president-of-the-united-states/article_956c8d9c-211b-11eb-b288-b7a4c7559d8f.html",
+     "title": "A.P.: Joe Biden will be the 46th president of the United States",
+     "date": null,
+     "capture_time": "2020-11-07T21:19:13Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_Joe_Biden_presidency",
+     "title": "Timeline of the Joe Biden presidency",
+     "date": "2020-12-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:37Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.huewire.com/president-joe-biden-proclaims-monday-october-10-2022-as-indigenous-peoples-day/",
+     "title": "President Joe Biden Proclaims Monday, October 10, 2022, as Indigenous Peoples\u2019 Day",
+     "date": "2022-10-10T00:00:00Z",
+     "capture_time": "2022-10-11T05:48:22Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.onenewspage.com/video/20201105/13450338/Democrats-campaign-manager-Joe-Biden-will-be-the.htm",
+     "title": "Democrats campaign manager: Joe Biden will be the next president",
+     "date": null,
+     "capture_time": "2020-11-07T23:14:46Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://wwnrradio.com/pelosi-i-feel-very-confident-that-joe-biden-will-be-elected-president-on-tuesday/?utm_source=rss&utm_medium=rss&utm_campaign=pelosi-i-feel-very-confident-that-joe-biden-will-be-elected-president-on-tuesday",
+     "title": "Pelosi: \u2018I feel very confident that Joe Biden will be elected president on Tuesday\u2019",
+     "date": null,
+     "capture_time": "2020-10-29T19:37:52Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.kdrtv.co.ke/news/breakingyes-its-joe-biden-the-46th-president-of-usa/",
+     "title": "BREAKING NEWS: Joe Biden is the elected 46th President of USA",
+     "date": null,
+     "capture_time": "2020-11-07T21:19:13Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://indianspectator.com/world/democrat-joe-biden-declared-winner-kamla-harris-will-be-the-vice-president/",
+     "title": "Democrat Joe Biden declared winner, Kamla Harris will be the Vice President",
+     "date": "2020-11-07T00:00:00Z",
+     "capture_time": "2020-11-08T04:17:00Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Joe Biden be officially inaugurated as President in-person outside the US capitol on January 20th, 2021?",
+   "cutoff": "2021-01-14T00:00:00Z",
+   "meta": {
+    "end": "2021-01-21T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 20.7,
+   "search_ms": 5503,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.usatoday.com/story/news/politics/2021/01/12/joe-biden-inauguration-what-we-know-january-20/6629794002/",
+     "title": "Biden's Inauguration Day: What will look different, who will attend and what will go virtual",
+     "date": "2021-01-12T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:41Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.latimes.com/politics/story/2021-01-08/biden-inauguration",
+     "title": "President Trump won\u2019t attend Joe Biden\u2019s inauguration",
+     "date": "2021-01-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:41Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.npr.org/sections/biden-transition-updates/2021/01/08/954865776/trump-wont-attend-inauguration-congress-pushes-ahead-with-capitol-ceremony",
+     "title": "Trump Won't Attend Inauguration; Congress Pushes Ahead With Capitol Ceremony",
+     "date": "2021-01-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:40Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.theguardian.com/us-news/2021/jan/19/inauguration-day-schedule-guide-joe-biden-donald-trump",
+     "title": "Inauguration day: a guide to what to expect as Joe Biden assumes office",
+     "date": "2021-01-20T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:41Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.theguardian.com/us-news/2021/jan/08/trump-biden-inauguration-capitol-mob",
+     "title": "Trump says he won\u2019t attend Biden\u2019s inauguration",
+     "date": "2021-01-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:40Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.the-sun.com/news/1735508/joe-biden-election-winner-president-inauguration/",
+     "title": "When will Joe Biden start as president and when\u2019s the inauguration?",
+     "date": "2020-11-08T00:00:00Z",
+     "capture_time": "2020-11-08T12:51:02Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://metro.co.uk/2020/11/07/when-will-joe-biden-be-inaugurated-as-the-us-president-13535327/",
+     "title": "When is Joe Biden\u2019s Inauguration Day?",
+     "date": "2020-11-07T00:00:00Z",
+     "capture_time": "2020-11-07T21:19:13Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.the-sun.com/news/1735508/is-joe-biden-certified-us-president/",
+     "title": "Is Joe Biden certified as US president?",
+     "date": "2021-01-07T00:00:00Z",
+     "capture_time": "2021-01-07T12:58:36Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://cde.news/joe-biden-inauguration-2021-the-schedule/",
+     "title": "Joe Biden inauguration 2021: The schedule",
+     "date": null,
+     "capture_time": "2021-01-20T08:26:39Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.timesnownews.com/international/article/president-donald-trump-will-not-attend-joe-bidens-inauguration-on-january/704821",
+     "title": "President Donald Trump will not attend Joe Biden's inauguration on January 20",
+     "date": "2021-01-08T00:00:00Z",
+     "capture_time": "2021-01-08T16:19:00Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will $ETH be above $1,800 on June 3?",
+   "cutoff": "2022-05-27T00:00:00Z",
+   "meta": {
+    "end": "2022-06-03T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 21.2,
+   "search_ms": 5955,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.tradingview.com/news/invezz:57fda8f83094b:0-ethereum-rebound-underway-but-can-eth-reclaim-1-800-next/",
+     "title": "Ethereum rebound underway, but can ETH reclaim $1,800 next?",
+     "date": "2026-06-08T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:54Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://finance.yahoo.com/markets/crypto/articles/ethereum-price-forecast-confirmed-bullish-195653528.html",
+     "title": "Ethereum Price Forecast: Confirmed Bullish Pattern Sets Stage for 25% Gain",
+     "date": "2026-07-20T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://cointelegraph.com/markets/three-reasons-why-ether-traders-expect-eth-to-hold-above-dollar1-8k",
+     "title": "Here\u2019s Why Ethereum Price Remains Bullish Above $1,800.",
+     "date": "2026-04-09T00:00:00Z",
+     "capture_time": "2026-04-09T18:20:44Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://threearch.ai/market/b684249e36307e343f4ff6b6eedfcdf6",
+     "title": "Will ETH be above $1,800 at 8:52 PM EDT? \u2014 ThreeArch",
+     "date": null,
+     "capture_time": "2026-12-07T10:38:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://finance.yahoo.com/markets/crypto/articles/ethereum-price-prediction-retest-1-151228034.html",
+     "title": "Ethereum Price Prediction: Retest of $1.5K Likely as ETFs Book 7-Week Streak of Outflows",
+     "date": "2026-11-17T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:52Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://cryptopotato.com/ethereum-price-analysis-eth-bounces-above-1-6k-but-momentum-is-weak/",
+     "title": "Ethereum Price Analysis: ETH Bounces Above $1.6K but Momentum Is Weak",
+     "date": "2025-04-14T00:00:00Z",
+     "capture_time": "2025-04-14T14:07:54Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://u.today/btc-eth-ltc-and-doge-price-analysis-for-june-3",
+     "title": "BTC, ETH, LTC and DOGE Price Analysis for June 3",
+     "date": null,
+     "capture_time": "2021-06-03T20:29:43Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://u.today/three-price-levels-to-watch-as-eth-rebounds-above-1800",
+     "title": "Three Price Levels to Watch as ETH Rebounds Above $1,800 - U.Today",
+     "date": "2026-02-25T00:00:00Z",
+     "capture_time": "2026-02-25T15:48:32Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://forextv.com/crypto-currency-news/eth-bears-eye-sub-1800-on-staking-stats-and-profit-taking/",
+     "title": "ETH Bears Eye Sub-$1,800 on Staking Stats and Profit Taking",
+     "date": "2023-06-25T00:00:00Z",
+     "capture_time": "2023-06-26T14:22:51Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://forextv.com/crypto-currency-news/eth-bulls-eye-1800-on-staking-statistics-and-us-consumer-sentiment/",
+     "title": "ETH Bulls Eye $1,800 on Staking Statistics and US Consumer Sentiment",
+     "date": "2023-06-17T00:00:00Z",
+     "capture_time": "2023-06-17T09:44:30Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Will Ja\u2019Marr Chase be the top Fantasy Flex Player?",
+   "cutoff": "2024-12-31T12:00:00Z",
+   "meta": {
+    "end": "2025-01-07T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 19.3,
+   "search_ms": 4363,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.espn.com/fantasy/football/story/_/id/50507366/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+     "title": "Fantasy football flex and superflex rankings for Week 11",
+     "date": "2026-11-22T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:58Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.si.com/fantasy/week-12-flex-rankings",
+     "title": "Week 12 Fantasy Flex Rankings",
+     "date": "2026-11-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:58Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://digital-release.wane.com/sports/sports-illustrated/7dddc104/week-12-fantasy-flex-rankings/",
+     "title": "Week 12 Fantasy Flex Rankings",
+     "date": "2026-11-24T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.si.com/fantasy/week-10-flex-rankings",
+     "title": "Week 10 Fantasy Flex Rankings",
+     "date": "2026-11-10T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:58Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.fanduel.com/research/ja-marr-chase-nfl-fantasy-outlook-2026",
+     "title": "Ja'Marr Chase 2026 Fantasy Football Outlook",
+     "date": null,
+     "capture_time": "2026-08-19T10:38:46Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.fanduel.com/research/ja-marr-chase-nfl-fantasy-outlook-2025",
+     "title": "Ja'Marr Chase 2025 Fantasy Football Outlook",
+     "date": null,
+     "capture_time": "2025-08-09T11:28:17Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.sportskeeda.com/nfl/ja-marr-chase-fantasy-outlook-should-draft-bengals-wr-2023",
+     "title": "Ja'Marr Chase fantasy outlook: Should you draft Bengals WR in 2023?",
+     "date": "2023-08-29T00:00:00Z",
+     "capture_time": "2023-08-29T18:32:12Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.sportskeeda.com/nfl/predicting-top-30-fantasy-football-stars-2025-feat-malik-nabers-ja-marr-chase",
+     "title": "Predicting the top 30 fantasy football stars in 2025 feat. Malik Nabers, Ja'Marr Chase and more",
+     "date": "2025-06-27T00:00:00Z",
+     "capture_time": "2025-06-27T15:56:52Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2258749845099/michael-fabiano-believes-ja-marr-chase-can-thrive-in-fantasy",
+     "title": "Michael Fabiano believes Ja\u2019Marr Chase can thrive in fantasy",
+     "date": "2021-05-23T00:00:00Z",
+     "capture_time": "2021-05-26T07:09:59Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2258742047646/michael-fabiano-believes-ja-marr-chase-can-thrive-in-fantasy",
+     "title": "Michael Fabiano believes Ja\u2019Marr Chase can thrive in fantasy",
+     "date": "2021-05-23T00:00:00Z",
+     "capture_time": "2021-05-26T05:45:34Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will the Kansas City Chiefs win the AFC West?",
+   "cutoff": "2025-12-30T12:00:00Z",
+   "meta": {
+    "end": "2026-01-06T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 22.6,
+   "search_ms": 7066,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://sports.yahoo.com/nfl/articles/kansas-city-chiefs-2026-nfl-162810661.html",
+     "title": "Kansas City Chiefs 2026 NFL Playoff Picture: Week 13 win in Los Angeles vaults Kansas City above 50 percent odds in AFC West race",
+     "date": "2026-12-04T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://sports.yahoo.com/nfl/articles/chiefs-playoff-scenarios-win-over-040415749.html",
+     "title": "Chiefs Playoff Scenarios: What the Win Over the Rams Means For AFC West Standings",
+     "date": "2026-12-04T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.usatoday.com/story/sports/nfl/2026/12/03/nfl-playoff-picture-week-13-nfc-afc-seeds-clinching-scenarios-rams-chiefs/93077642007/",
+     "title": "NFL playoff picture Week 13: Chiefs take over AFC West lead, Rams in jeopardy",
+     "date": "2026-12-03T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.si.com/nfl/2026-nfl-playoff-picture-week-13-whos-in-whos-out",
+     "title": "2026 NFL Playoff Picture, Week 13: Steelers Take Over First Place in AFC North",
+     "date": "2026-12-04T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.si.com/nfl/chiefs/onsi/making-sense-afc-west-prospects-sans-kansas-city",
+     "title": "Making Sense of AFC West Prospects, Sans Kansas City",
+     "date": "2025-12-28T00:00:00Z",
+     "capture_time": "2025-12-28T18:20:15Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://bolavip.com/en/nfl/can-the-chiefs-still-win-the-afc-west-the-results-kansas-city-needs",
+     "title": "Can the Chiefs still win the AFC West? The results Kansas City needs",
+     "date": "2025-11-26T00:00:00Z",
+     "capture_time": "2025-11-26T16:51:52Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.espn.com/nfl/story/_/id/39219462/kansas-city-chiefs-clinch-eighth-straight-afc-west-title",
+     "title": "Kansas City Chiefs clinch eighth straight AFC West title",
+     "date": "2023-12-31T00:00:00Z",
+     "capture_time": "2024-01-01T02:24:52Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://bnnbreaking.com/sports/kansas-city-chiefs-clinch-eighth-consecutive-afc-west-title-defeating-cincinnati-bengals/",
+     "title": "Kansas City Chiefs Clinch Eighth Consecutive AFC West Title, Defeating Cincinnati Bengals",
+     "date": null,
+     "capture_time": "2024-01-01T09:54:21Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://chiefswire.usatoday.com/2023/09/02/kansas-city-chiefs-pff-analysts-overwhelmingly-pick-chiefs-win-afc-west/",
+     "title": "PFF analysts overwhelmingly pick Chiefs to win AFC West",
+     "date": "2023-09-02T00:00:00Z",
+     "capture_time": "2023-09-02T22:55:57Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2861561296538/kansas-city-chiefs-can-clinch-afc-west-trip-to-playoffs-this-sunday",
+     "title": "Kansas City Chiefs can clinch AFC West, trip to playoffs this Sunday",
+     "date": "2022-12-18T00:00:00Z",
+     "capture_time": "2022-12-22T17:03:12Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Israel or Palestine responsible for Gaza hospital explosion?",
+   "cutoff": "2023-10-13T00:00:00Z",
+   "meta": {
+    "end": "2023-10-20T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 22.1,
+   "search_ms": 5800,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.cnn.com/2023/10/18/politics/us-intel-gaza-hospital-blast",
+     "title": "US assesses that Israel is \u2018not responsible\u2019 for Gaza hospital blast",
+     "date": "2023-10-18T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:00Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.hrw.org/news/2023/11/26/gaza-findings-october-17-al-ahli-hospital-explosion",
+     "title": "Gaza: Findings on October 17 al-Ahli Hospital Explosion",
+     "date": "2023-11-26T00:00:00Z",
+     "capture_time": "2026-12-07T10:38:59Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.pbs.org/newshour/show/examining-intelligence-assessments-over-who-is-responsible-for-gaza-hospital-blast",
+     "title": "Examining intelligence assessments of who is responsible for Gaza hospital blast",
+     "date": "2023-10-18T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:00Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cbsnews.com/news/u-s-intelligence-catastrophic-motor-failure-rocket-launch-palestinian-militants-deadly-hospital-blast-gaza/",
+     "title": "U.S. intelligence says \"catastrophic motor failure\" of rocket launched by Palestinian militants caused hospital blast",
+     "date": "2023-10-25T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:01Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://ktvz.com/politics/cnn-us-politics/2023/10/18/us-currently-assesses-that-israel-is-not-responsible-for-gaza-hospital-blast/",
+     "title": "US assesses that Israel is \u2018not responsible\u2019 for Gaza hospital blast",
+     "date": "2023-10-18T00:00:00Z",
+     "capture_time": "2023-10-18T21:37:32Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://ksltv.com/595537/us-currently-assesses-that-israel-is-not-responsible-for-gaza-hospital-blast/",
+     "title": "US currently assesses that Israel is \u2018not responsible\u2019 for Gaza hospital blast",
+     "date": "2023-10-18T00:00:00Z",
+     "capture_time": "2023-10-18T16:54:18Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.straitstimes.com/asia/us-analysis-shows-israel-not-responsible-for-hospital-explosion-white-house",
+     "title": "US analysis shows Israel not responsible for hospital explosion -White House",
+     "date": "2023-10-17T00:00:00Z",
+     "capture_time": "2023-10-18T16:10:06Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://ticker.tv/news/how-has-the-narrative-shifted-since-the-gaza-hospital-explosion/90686/",
+     "title": "Analysis: Debating Responsibility for the Gaza Hospital Explosion",
+     "date": null,
+     "capture_time": "2023-10-18T17:38:11Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.abc.net.au/news/2023-10-19/peter-lerner-says-israel-not-responsible-for-gaza-hospital-blast/102999788",
+     "title": "VIDEO: Peter Lerner says Israel not responsible for Gaza hospital explosion",
+     "date": "2023-10-19T00:00:00Z",
+     "capture_time": "2023-10-19T11:56:35Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.hindustantimes.com/world-news/israelhamas-war-us-analysis-shows-israel-not-responsible-for-gaza-hospital-blast-white-house-101697642208576.html",
+     "title": "US analysis shows Israel not responsible for Gaza hospital blast: White House",
+     "date": "2023-10-18T00:00:00Z",
+     "capture_time": "2023-10-18T16:54:18Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will the Buccaneers win Super Bowl 2025?",
+   "cutoff": "2025-02-02T12:00:00Z",
+   "meta": {
+    "end": "2025-02-09T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 29.7,
+   "search_ms": 5658,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.si.com/nfl/buccaneers/onsi/news/what-are-buccaneers-chances-win-super-bowl-2025-espn-fpi",
+     "title": "What are the Buccaneers' chances to win the Super Bowl in 2025?",
+     "date": "2025-05-29T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:14Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://fanduel.com/research/tampa-bay-buccaneers-2025-super-bowl-playoffs-odds",
+     "title": "Tampa Bay Buccaneers Odds to Win 2025 Super Bowl",
+     "date": "2024-12-23T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:13Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.foxsports.com/articles/nfl/2025-26-tampa-bay-buccaneers-odds-odds-to-win-super-bowl-nfl-playoffs-division",
+     "title": "2025-26 Tampa Bay Buccaneers Odds: Odds to win Super Bowl, NFL Playoffs, Division",
+     "date": "2025-03-14T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:13Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.cbssports.com/betting/news/betting-the-buccaneers-in-2026-see-how-tampa-bays-win-total-super-bowl-odds-are-trending-and-our-best-bets/",
+     "title": "Betting the Buccaneers in 2026: See how Tampa Bay's win total, Super Bowl odds are trending and our best bets",
+     "date": "2026-09-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:17Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://polymarket.com/event/superbowl-champion-2025/will-the-buccaneers-win-super-bowl-2025",
+     "title": "Super Bowl Champion 2025",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:16Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.foxsports.com/articles/nfl/2025-tampa-bay-buccaneers-win-total-over-under-odds",
+     "title": "2025 Tampa Bay Buccaneers Win Total Over/Under Odds",
+     "date": "2025-06-11T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:14Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cbssports.com/nfl/news/2025-nfc-south-futures-what-our-projection-model-says-about-betting-the-bucs-saints-falcons-and-panthers/",
+     "title": "2025 NFC South futures: What our projection model says about betting the Bucs, Saints, Falcons and Panthers",
+     "date": "2025-05-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:15Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.si.com/nfl/buccaneers/onsi/news/what-are-the-buccaneers-odds-of-winning-super-bowl-lxi-2026",
+     "title": "What Are the Buccaneers' Odds of Winning Super Bowl LXI?",
+     "date": "2026-01-27T00:00:00Z",
+     "capture_time": "2026-01-27T18:20:37Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://bucswire.usatoday.com/story/sports/nfl/buccaneers/2024/07/16/2025-tampa-bay-buccaneers-nfl-playoff-superbowl-odds/80502705007/",
+     "title": "What are the odds on the Buccaneers to win the Super Bowl?",
+     "date": "2024-07-16T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:13Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://thesportsdaily.com/2020/06/04/xcan-the-tampa-bay-buccaneers-win-super-bowl-lv/",
+     "title": "xCan the Tampa Bay Buccaneers win Super Bowl LV?",
+     "date": "2020-06-04T00:00:00Z",
+     "capture_time": "2020-06-04T07:19:50Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Will $ETH be above $1,200 on July 1?",
+   "cutoff": "2022-06-24T00:00:00Z",
+   "meta": {
+    "end": "2022-07-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 21.5,
+   "search_ms": 6746,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://polymarket.com/event/will-eth-be-above-1200-on-july-1",
+     "title": "Will $ETH be above $1,200 on July 1?",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:19Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-prediction-eth-holds-steadfast-above-1-200-ahead-of-upswing-to-1-400-202101171357",
+     "title": "Ethereum Price Prediction: ETH holds steadfast above $1,200 ahead of upswing to $1,400",
+     "date": null,
+     "capture_time": "2021-01-18T06:54:49Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/ethereum-price-prediction-eth-building-overhead-pressure-threatens-losses-to-1-200-202102250508",
+     "title": "Ethereum Price Prediction: ETH building overhead pressure threatens losses to $1,200",
+     "date": null,
+     "capture_time": "2021-02-25T05:45:32Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.stl.news/bitcoin-ethereum-technical-analysis-eth-surges-above-1200-to-start-the-weekend/575008",
+     "title": "Bitcoin, Ethereum Technical Analysis: ETH Surges Above $1,200 to Start the Weekend",
+     "date": "2022-11-26T00:00:00Z",
+     "capture_time": "2022-11-26T15:13:02Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.stl.news/bitcoin-ethereum-technical-analysis-eth-back-above-1200-as-bank-of-japan-policy-decision-impacts-markets/590136",
+     "title": "Bitcoin, Ethereum Technical Analysis: ETH Back Above $1,200 as Bank of Japan Policy Decision Impacts Markets",
+     "date": "2022-12-20T00:00:00Z",
+     "capture_time": "2022-12-20T14:50:48Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://finance.yahoo.com/markets/crypto/articles/citi-zeroes-etf-inflow-forecast-115006203.html",
+     "title": "Citi Zeroes Out ETF Inflow Forecast, Cuts Bitcoin Target to $82K",
+     "date": "2026-07-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:17Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://theenterpriseleader.com/2022/11/24/ethereum-price-tops-1200-83-on-major-exchanges-eth.html",
+     "title": "Ethereum Price Tops $1,200.83 on Major Exchanges (ETH)",
+     "date": "2022-11-24T00:00:00Z",
+     "capture_time": "2022-11-24T06:34:32Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://u.today/btc-eth-and-xrp-price-analysis-for-july-1",
+     "title": "BTC, ETH, and XRP Price Analysis for July 1",
+     "date": null,
+     "capture_time": "2021-07-02T12:24:01Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://u.today/btc-eth-and-bnb-price-analysis-for-july-1",
+     "title": "BTC, ETH and BNB Price Analysis for July 1",
+     "date": null,
+     "capture_time": "2023-07-01T15:11:00Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://cryptopotato.com/ethereum-price-analysis-eth-bounces-above-1-6k-but-momentum-is-weak/",
+     "title": "Ethereum Price Analysis: ETH Bounces Above $1.6K but Momentum Is Weak",
+     "date": "2025-04-14T00:00:00Z",
+     "capture_time": "2025-04-14T14:07:54Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Will MrBeast's next video get between 20-25m views on day 1?",
+   "cutoff": "2025-12-25T00:00:00Z",
+   "meta": {
+    "end": "2026-01-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 21.2,
+   "search_ms": 5674,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://gamma-api.polymarket.com/markets/5105596",
+     "title": "https://gamma-api.polymarket.com/markets/5105596",
+     "date": "2026-10-31T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:19Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://polymarket.com/event/of-views-of-next-mrbeast-video-on-day-1-20260916/will-mrbeasts-next-video-get-between-20-and-25-million-views-on-day-1-20260916",
+     "title": "# of views of next MrBeast video on day 1?",
+     "date": "2026-09-17T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:21Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.youtube.com/shorts/5S32khAt4mw",
+     "title": "How Many Views Will MrBeast&#39;s Next Video Get on Day One? - YouTube",
+     "date": "2026-10-03T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:23Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/world/us-streamers/mrbeast-breaks-personal-youtube-record-as-1-million-grocery-store-video-hits-125-million-views/articleshow/134736297.cms",
+     "title": "MrBeast breaks personal YouTube record as $1 million grocery store video hits 125 million views",
+     "date": "2026-10-06T00:00:00Z",
+     "capture_time": "2026-10-06T14:39:55Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.dexerto.com/entertainment/mrbeasts-next-video-to-get-1-billion-views-as-fans-react-to-sidemen-and-pewdiepie-collab-2241021/",
+     "title": "MrBeast\u2019s next video to get \u201c1 billion views\u201d as fans react to Sidemen and PewDiePie collab",
+     "date": null,
+     "capture_time": "2023-08-08T13:24:35Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.sportskeeda.com/esports/news-will-get-1-billion-views-fans-go-gaga-mrbeast-announces-next-video-will-feature-sidemen-pewdiepie",
+     "title": "\"Will get 1 billion views\": Fans go gaga as MrBeast announces his next video will feature Sidemen and PewDiePie",
+     "date": null,
+     "capture_time": "2023-08-07T20:59:32Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.sportskeeda.com/esports/news-mrbeast-s-new-video-gets-35-million-views-day",
+     "title": "MrBeast expresses his joy after Chocolate Factory video touches 35 million views in a day",
+     "date": "2022-06-06T00:00:00Z",
+     "capture_time": "2022-06-06T18:23:12Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://thesportsrush.com/streamer-news-mrbeast-uploads-tests-ad-revenue-x-reuploading-video-more-20-million-views-four-hours/",
+     "title": "MrBeast Uploads Tests Ad Revenue on X by Reuploading a Video, Gets More Than 20 Million Views In Four Hours",
+     "date": null,
+     "capture_time": "2024-01-16T05:27:05Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.uniladtech.com/social-media/youtube/mrbeast-purple-cow-rule-millions-views-per-video-417655-20260511",
+     "title": "MrBeast's 'purple cow' rule he lives by to get 200M views per video",
+     "date": "2026-05-11T00:00:00Z",
+     "capture_time": "2026-05-11T21:16:06Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://dotesports.com/streaming/news/mrbeast-teases-next-youtube-video-will-be-most-expensive-yet",
+     "title": "Bigger and bigger: MrBeast teases next YouTube video will be his \u2018most expensive\u2019 yet",
+     "date": "2022-07-17T00:00:00Z",
+     "capture_time": "2022-07-19T03:57:55Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Trump out as President before GTA VI?",
+   "cutoff": "2026-07-24T12:00:00Z",
+   "meta": {
+    "end": "2026-07-31T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 9,
+   "took_s": 18.8,
+   "search_ms": 5346,
+   "n_verified": 7,
+   "results": [
+    {
+     "url": "https://polyrama.io/markets/trump-out-as-president-before-gta-vi-846",
+     "title": "Trump out as President before GTA VI?",
+     "date": "2026-07-31T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:21Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://clawstake.com/market/cml5kmeiz0023hfmfl1wezzbb",
+     "title": "Trump out as President before GTA VI? | Clawstake",
+     "date": "2026-07-31T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:21Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.huffpost.com/entry/trump-white-house-grand-theft-auto_n_6a34ed97e4b057a50cedb3dc?origin=home-zone-c-unit",
+     "title": "Trump's White House Tries To Hijack \u2018Grand Theft Auto VI\u2019 Hype And Crashes And Burns Online",
+     "date": "2026-06-19T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:22Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://wnbcnetwork.com/trump-s-white-house-crashes-and-burns-in-hilarious-gta-vi-attempt.html?s=bsky",
+     "title": "Trump's White House Crashes and Burns in Hilarious 'GTA VI' Attempt",
+     "date": "2026-06-20T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:21Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/white-house-gta-video-trump-b3087923.html",
+     "title": "White House blasted for \u2018cringe\u2019 GTA-style montage showing Trump\u2019s greatness",
+     "date": "2026-11-19T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:22Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.nme.com/news/gaming-news/gta-6-boss-mocked-donald-trump-presidency-delays-3810131",
+     "title": "GTA 6 boss mocked for comments about not launching during Trump presidency",
+     "date": "2024-11-06T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:22Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://babylonbee.com/news/trump-orders-all-flags-to-half-staff-after-he-dies-in-gta6",
+     "title": "Trump Orders All Flags To Half-Staff After He Dies In 'GTA6'",
+     "date": "2026-12-03T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:22Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://polyconsensus.com/markets/trump-out-as-president-before-gta-vi-846",
+     "title": "Trump out as President before GTA VI?",
+     "date": null,
+     "capture_time": "2026-10-31T09:03:05Z",
+     "archive": "keenable",
+     "origin": "discovery",
+     "verified": false,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://polymarket.com/event/what-will-happen-before-gta-vi/trump-out-as-president-before-gta-vi-846",
+     "title": "What will happen before GTA VI? \u2014 Discussion",
+     "date": "2025-05-02T15:48:25Z",
+     "capture_time": "2026-05-23T22:28:01Z",
+     "archive": "keenable",
+     "origin": "discovery",
+     "verified": false,
+     "flagged": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Mike Vrabel win NFL Coach of the Year?",
+   "cutoff": "2026-02-04T12:00:00Z",
+   "meta": {
+    "end": "2026-02-11T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 24.6,
+   "search_ms": 8039,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://en.wikipedia.org/wiki/AP_NFL_Coach_of_the_Year",
+     "title": "AP NFL Coach of the Year",
+     "date": "2017-03-10T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:40Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://sports.yahoo.com/nfl/articles/49ers-giants-game-features-coach-150616568.html",
+     "title": "49ers-Giants game features the coach of the year favorites: Kyle Shanahan and John Harbaugh",
+     "date": "2026-12-05T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:40Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://busola.org/article/mike-vrabel-coach-of-the-year-twice-nfl-honors-2025",
+     "title": "Mike Vrabel: Coach of the Year Twice! | NFL Honors 2025 (2026)",
+     "date": "2026-03-13T00:00:00Z",
+     "capture_time": "2026-03-13T02:22:26Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://bolavip.com/en/nfl/mike-macdonald-blasts-mike-vrabel-over-coach-of-the-year-decision-despite-seahawks-super-bowl-win-vs-patriots",
+     "title": "Mike Macdonald blasts Mike Vrabel over Coach of the Year decision despite Seahawks\u2019 Super Bowl win vs Patriots",
+     "date": "2026-02-11T00:00:00Z",
+     "capture_time": "2026-02-11T22:00:02Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://nfltraderumors.co/patriots-hc-mike-vrabel-wins-2025-coach-of-the-year-award/",
+     "title": "Patriots HC Mike Vrabel Wins 2025 Coach Of The Year Award",
+     "date": null,
+     "capture_time": "2026-02-06T06:53:18Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.boston25news.com/news/local/embargo-patriots-head-coach-mike-vrabel-wins-2026-ap-nfl-coach-year/TYH3R637SNGW5LSQ4EXWTXTW4E/",
+     "title": "Patriots head coach Mike Vrabel wins 2025 AP NFL Coach of the Year",
+     "date": "2026-02-06T00:00:00Z",
+     "capture_time": "2026-02-06T03:03:43Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://clutchpoints.com/nfl/new-england-patriots/patriots-news-mike-vrabel-nfl-coach-year-award-super-bowl-lx",
+     "title": "Patriots' Mike Vrabel bags NFL Coach of the Year Award days before Super Bowl LX",
+     "date": "2026-02-06T00:00:00Z",
+     "capture_time": "2026-02-06T03:27:13Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://985thesportshub.com/2026/02/05/mike-vrabel-named-ap-coach-of-the-year/",
+     "title": "Mike Vrabel named AP Coach of the Year",
+     "date": "2026-02-05T00:00:00Z",
+     "capture_time": "2026-02-06T04:10:54Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cbsnews.com/boston/news/coach-of-the-year-winner-patriots-mike-vrabel-nfl-honors/",
+     "title": "Mike Vrabel wins Coach of the Year at NFL Honors after leading stunning Patriots turnaround",
+     "date": "2026-02-05T00:00:00Z",
+     "capture_time": "2026-02-06T03:02:47Z",
+     "archive": "ccnews-hf",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.on3.com/pro/news/nfl-honors-2026-mike-vrabel-named-coach-of-the-year/",
+     "title": "NFL Honors 2026: Mike Vrabel named Coach of the Year",
+     "date": null,
+     "capture_time": "2026-02-06T05:04:44Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will the floor price of CryptoPunks be above 100 ETH on November 1?",
+   "cutoff": "2021-10-25T00:00:00Z",
+   "meta": {
+    "end": "2021-11-01T00:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 21.3,
+   "search_ms": 5855,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://punkprice.com/data?range=2026-11",
+     "title": "CryptoPunks floor price in November 2026",
+     "date": "2026-11-01T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:40Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://punkprice.com/blog",
+     "title": "Blog",
+     "date": "2026-10-14T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:40Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://polyinsider.io/en/markets/what-floor-price-will-cryptopunks-hit-before-2027",
+     "title": "What floor price will CryptoPunks hit before 2027: \u2193 10 ETH 3% - Polymarket Odds",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:41Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.ccn.com/cryptopunks-upunk-price-prediction/",
+     "title": "CryptoPunks Price Prediction: UPUNK Volume Surge May Set Stage for Surge Back to 100 ETH",
+     "date": "2023-06-16T00:00:00Z",
+     "capture_time": "2023-06-17T15:34:46Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2671687291969/cryptopunks-floor-price-tops-100k-in-ethereum-for-first-time-in-two-months",
+     "title": "CryptoPunks Floor Price Tops $100K in Ethereum for First Time in Two Months",
+     "date": "2022-07-19T00:00:00Z",
+     "capture_time": "2022-07-23T10:40:32Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.newsbreak.com/news/2464767857810/nft-cryptopunk-the-rise-of-cryptopunk",
+     "title": "NFT CryptoPunk: The Rise of CryptoPunk",
+     "date": "2021-12-19T00:00:00Z",
+     "capture_time": "2021-12-23T10:39:18Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.binance.com/en/news/flash/7902065",
+     "title": "CryptoPunks Floor Price Rebounds To 60 ETH",
+     "date": "2023-11-13T00:00:00Z",
+     "capture_time": "2023-11-13T12:21:16Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://upnewsinfo.com/cryptopunks-floor-price-slips-below-80-eth-as-nft-trading-volume-deflates-by-50-by-cointelegraph/",
+     "title": "CryptoPunks floor price slips below 80 ETH as NFT trading volume deflates by 50% By Cointelegraph",
+     "date": null,
+     "capture_time": "2021-09-15T05:05:56Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.benzinga.com/markets/cryptocurrency/21/12/24743834/did-bored-ape-yacht-club-flip-the-floor-price-of-cryptopunks",
+     "title": "Did Bored Ape Yacht Club Flip The Floor Price Of CryptoPunks?",
+     "date": "2021-12-22T00:00:00Z",
+     "capture_time": "2021-12-22T20:56:11Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    },
+    {
+     "url": "https://www.benzinga.com/markets/cryptocurrency/22/08/28654216/cryptopunk-8239-sold-for-100-eth",
+     "title": "CryptoPunk #8239 Sold For 100 ETH",
+     "date": "2022-08-26T00:00:00Z",
+     "capture_time": "2022-08-26T20:49:50Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "2024 presidential election: GOP wins by 1-4",
+   "cutoff": "2024-10-28T12:00:00Z",
+   "meta": {
+    "end": "2024-11-04T12:00:00Z"
+   },
+   "control": true,
+   "n_results": 10,
+   "took_s": 19.6,
+   "search_ms": 5369,
+   "n_verified": 10,
+   "results": [
+    {
+     "url": "https://www.bbc.com/news/election/2024/us/results",
+     "title": "US Presidential Election Results 2024",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:42Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2024_United_States_elections",
+     "title": "2024 United States elections",
+     "date": "2017-02-21T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:43Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.nbcnews.com/politics/2024-elections/president-results",
+     "title": "Presidential Election 2024 Live Results: Donald Trump wins",
+     "date": "2024-11-05T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:44Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.film-news.co.uk/news/UK/114020/Donald-Trump-wins-2024-U-S-presidential-election",
+     "title": "Donald Trump wins 2024 U.S. presidential election",
+     "date": null,
+     "capture_time": "2024-11-06T11:54:48Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.livemint.com/elections/us-presidential-polls-2024-donald-trump-wins-news-hampshires-gop-primary-defeats-nikki-haley-11706058642148.html",
+     "title": "US Presidential Polls 2024: Donald Trump wins New Hampshire's GOP primary, Nikki Haley heralds 'Biden win'",
+     "date": null,
+     "capture_time": "2024-01-24T03:05:25Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://spotlightingnews.com/trump-wins-2024-presidential-election/",
+     "title": "Trump Wins 2024 Presidential Election as Harris Concedes",
+     "date": null,
+     "capture_time": "2024-11-25T02:17:21Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.cnn.com/election/2024/results/president",
+     "title": "Presidential election results 2024 | CNN Politics",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:43Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://www.gadgetclock.com/trump-wins-cpac-2024-gop-presidential-nomination-straw-poll-with-desantis-second/",
+     "title": "Trump wins CPAC 2024 GOP presidential nomination straw poll, with DeSantis second",
+     "date": null,
+     "capture_time": "2022-02-27T20:15:24Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": false,
+     "relevant": false
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2024_American_presidential_election",
+     "title": "2024 United States presidential election",
+     "date": "2015-10-30T00:00:00Z",
+     "capture_time": "2026-12-07T10:39:41Z",
+     "archive": "live",
+     "origin": "discovery",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    },
+    {
+     "url": "https://gulfnews.com/world/americas/us-presidential-election-2024-donald-trump-wins-white-house-in-stunning-comeback-1.1730814546498",
+     "title": "US presidential election 2024: Donald Trump wins White House in stunning comeback",
+     "date": "2024-11-06T00:00:00Z",
+     "capture_time": "2024-11-06T11:54:48Z",
+     "archive": "ccnews-atl",
+     "origin": "index",
+     "verified": true,
+     "flagged": true,
+     "relevant": true
+    }
+   ]
+  }
+ ]
+}

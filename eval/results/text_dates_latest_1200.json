@@ -1,0 +1,28 @@
+{
+ "args": {
+  "n": 3000,
+  "seed": 1,
+  "show": 0,
+  "pick": "latest",
+  "head_chars": 1200
+ },
+ "n": 3000,
+ "text_date_found": 1709,
+ "text_date_found_pct": 57.0,
+ "url_date_present": 675,
+ "url_date_pct": 22.5,
+ "any_date_pct": 63.5,
+ "on_url_dated": {
+  "n": 675,
+  "text_date_found": 480,
+  "same_day": 414,
+  "within_1d": 436,
+  "within_7d": 451,
+  "within_1d_pct_of_found": 90.8
+ },
+ "capture_minus_text_date_days": {
+  "p50": 0,
+  "p90": 40,
+  "p99": 1978
+ }
+}

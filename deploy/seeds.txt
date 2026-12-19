@@ -1,0 +1,20 @@
+# Front/section pages re-captured every interval. Prioritise sites public archives miss.
+https://www.theguardian.com/international
+https://www.theguardian.com/world
+https://www.theguardian.com/business
+https://www.theguardian.com/technology
+https://www.reuters.com/world/
+https://www.reuters.com/markets/
+https://apnews.com/
+https://www.bbc.com/news
+https://www.nytimes.com/
+https://www.ft.com/
+https://www.bloomberg.com/
+https://www.wsj.com/
+https://www.aljazeera.com/
+https://www.cnbc.com/world/
+https://techcrunch.com/
+https://news.ycombinator.com/
+https://polymarket.com/
+https://www.federalreserve.gov/newsevents/pressreleases.htm
+https://www.sec.gov/news/pressreleases

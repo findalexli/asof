@@ -1,0 +1,22 @@
+{
+ "month": "2026-08",
+ "atlantic_rows": 954565,
+ "joined_with_exact_time": 545450,
+ "warc_files": 490,
+ "file_gap_s": {
+  "median": 4935,
+  "max": 82963
+ },
+ "record_minus_file_start_s": {
+  "min": -219688,
+  "p50": 2615,
+  "p99": 10489,
+  "max": 178247
+ },
+ "record_minus_next_file_start_s": {
+  "p50": -2617,
+  "p99": -37,
+  "max": 174899,
+  "share_after_next_start": 3e-05
+ }
+}

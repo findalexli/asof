@@ -1,0 +1,43 @@
+{
+ "args": {
+  "window": "2020-08-07,2020-08-30",
+  "sources": "stanford,cdl,hotchpotch_en",
+  "n": 1000,
+  "seed": 0,
+  "db": "$ASOF_DATA_DIR/asof.db",
+  "blobs": "$ASOF_DATA_DIR/blobs",
+  "footers": "eval/data/stanford_footers.json"
+ },
+ "n": 1000,
+ "files": {
+  "stanford": 5,
+  "cdl": 103,
+  "hotchpotch_en": 11
+ },
+ "urls_loaded": {
+  "stanford": 4999772,
+  "cdl": 15703192,
+  "hotchpotch_en": 1653096
+ },
+ "joined_pct": {
+  "stanford": 52.7,
+  "cdl": 0.0,
+  "hotchpotch_en": 0.0
+ },
+ "union_joined_pct": 52.7,
+ "any_date_pct_join_then_url_then_head": 85.7,
+ "vs_url_date_within_1d": {
+  "stanford": {
+   "n": 99,
+   "pct": 100.0
+  },
+  "cdl": {
+   "n": 0,
+   "pct": 0.0
+  },
+  "hotchpotch_en": {
+   "n": 0,
+   "pct": 0.0
+  }
+ }
+}
