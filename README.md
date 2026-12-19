@@ -18,8 +18,17 @@ Ask "Will the Fed cut rates in September 2024?" The decision came on September 1
 The left column already contains the answer. The right column contains only pages saved before
 September 11. From [`eval/blog_examples.py`](eval/blog_examples.py), run on 2026-12-08.
 
-That difference is what makes honest backtests possible: forecasting agents scored on questions that
-have since resolved, RL rewards without look-ahead, and evals whose answers aren't one search away.
+Fetch follows the same rule. Two Wikipedia pages, each read at two instants:
+
+| URL | `snapshot_as_of` | What comes back |
+|---|---|---|
+| `wiki/ChatGPT` | 2022-11-29 | `no_content`: the article did not exist yet |
+| `wiki/ChatGPT` | 2022-12-08 | The revision saved Dec 7, 22:56 UTC, 4,379 characters |
+| `wiki/Joe_Biden_2024_presidential_campaign` | 2024-07-21 | The revision saved Jul 20, 18:55 UTC. "On July 21" appears 0 times, the Harris endorsement 0 times |
+| `wiki/Joe_Biden_2024_presidential_campaign` | 2024-07-23 | The revision saved Jul 22, 21:58 UTC. "On July 21" appears 3 times, the Harris endorsement twice |
+
+You can use this to score a forecasting agent on questions that have since resolved, or to compute an RL
+reward without look-ahead.
 
 The request shape follows the `snapshot_as_of` parameter of Perplexity's Time Machine. This project is
 independent and not affiliated with Perplexity. The Python package and CLI are called `asof`.
@@ -43,8 +52,8 @@ the cutoff 7 days before each market closed. The news queries are headlines of s
 cutoff 2 days before each was captured, so the article itself must not come back. Run without a cutoff,
 the same judge flags 55% of pages, so it does catch leaks.
 
-This is not like for like: the queries, the judge and the corpus differ from Perplexity's. On dates we
-are clearly behind. Scripts and raw results are in [`eval/`](eval/).
+This is not like for like: the queries, the judge and the corpus differ from Perplexity's. We are behind
+on dates: 85–86% of our pages have one, against about 99% for Perplexity. Scripts and raw results are in [`eval/`](eval/).
 
 ## Quickstart
 
@@ -72,9 +81,8 @@ the archives directly. `localhost:8080/` serves a small browser UI.
 
 ## How it works
 
-The rule is about copies, not dates: every verified result is one stored copy of a page, saved at or
-before the cutoff. Filtering by publication date isn't enough, because pages are edited after they
-appear and many carry no reliable date.
+Each verified result is one stored copy of a page, saved at or before the cutoff. We match on capture
+time because publishers edit pages after the publication date, and many pages carry no reliable date.
 
 ```mermaid
 flowchart LR
@@ -98,8 +106,8 @@ flowchart LR
 | Choosing a copy | The newest capture at or before the cutoff wins, across Common Crawl (its ZipNum index read directly from `data.commoncrawl.org`), the Wayback Machine, Arquivo.pt, Wikipedia's revision history and the local store. |
 | Redirects | Each archived redirect target is re-resolved against the cutoff. Archive-side redirects are never followed: Wayback answers a 301 capture with "found capture at", and that capture can postdate the cutoff. |
 | Wikipedia | Old revisions are rendered from wikitext, because the API's HTML expands templates at their current version. |
-| Live discovery | The live engine (Keenable's `query_time` search by default) only proposes URLs. Its text is never stored and its timestamps aren't trusted; in our eval it returned pages stamped before the cutoff that already reported the outcome. |
-| Page text | A guard flags explicit later dates in reporting context. A publication date is kept only if it is at most one day after the capture. |
+| Live discovery | The live engine (Keenable's `query_time` search by default) only proposes URLs. We never store its text or trust its timestamps; in our eval it returned pages stamped before the cutoff that already reported the outcome. |
+| Page text | A guard flags explicit later dates in reporting context. We keep a publication date only if it is at most one day after the capture. |
 | Failures | If an archive couldn't be asked (timeout, throttling), the result is `error`, never a false "no content". |
 
 Built on Tantivy, trafilatura, htmldate, warcio, surt and mwparserfromhell, with an optional
@@ -147,8 +155,8 @@ asof ingest-hfnews --root <dir> --months 2025_09,2025_10
 Atlantic-CC keeps text only, so the metadata carrying a publication date is gone. Two other CC-NEWS
 derivatives kept it: [`stanford-oval/ccnews`](https://huggingface.co/datasets/stanford-oval/ccnews)
 (we read only its URL and date columns: 475M URLs in 87 minutes) and `ccnews2024plus` (27.8M URLs in
-58 minutes). Their dates are copied to our pages by exact URL, and accepted only if no later than the
-capture day plus one.
+58 minutes). We copy their dates to our pages by exact URL and accept a date only if it is no later than
+the capture day plus one.
 
 ```bash
 uv pip install -e '.[dates]'
@@ -197,19 +205,19 @@ API, indexer and recorder on one volume, reading `.env.production` (copy `.env.e
 | `GET /v1/captures` | `url`, `snapshot_as_of`: which archives hold a copy, and when it was captured |
 | `GET /v1/stats`, `/healthz`, `/metrics` | Store size, liveness, Prometheus metrics |
 
-`snapshot_as_of` is an RFC 3339 instant with a time zone. Future instants are rejected; omit it for the
-live web.
+`snapshot_as_of` is an RFC 3339 instant with a time zone. The server rejects future instants; omit the
+field for the live web.
 
 | Result field | Meaning |
 |---|---|
 | `capture_time` | When this copy was saved |
-| `date` | The page's own publication date, day precision, so up to one day after the capture; anything later is discarded |
+| `date` | The page's own publication date, day precision, so up to one day after the capture; we drop anything later |
 | `archive` | Where the copy came from |
 | `verified` | Search only: `true` when the copy comes from an archive and was captured at or before the cutoff |
 | `leak_signals` | Explicit dates after the cutoff found in the text |
 
-Send `Authorization: Bearer <key>`; accepted keys are listed in `ASOF_API_KEYS`, and requests without a
-key are refused unless `ASOF_ALLOW_ANONYMOUS=true`. Every setting in
+Send `Authorization: Bearer <key>` with a key from `ASOF_API_KEYS`. The server refuses requests without a
+key unless `ASOF_ALLOW_ANONYMOUS=true`. Every setting in
 [`src/asof/config.py`](src/asof/config.py) is an `ASOF_*` environment variable, also read from `.env`.
 For example, `ASOF_SOURCES='["cc","arquivo","wikipedia"]'` runs without the Wayback Machine: index-mode
 search is unaffected, and fetch loses pages that only Wayback saved.
@@ -219,7 +227,7 @@ search is unaffected, and fetch loses pages that only Wayback saved.
 | Script | Measures |
 |---|---|
 | [`eval/leak_eval.py`](eval/leak_eval.py) | The three leakage metrics, including the no-cutoff control. The judge runs through the `codex` CLI. |
-| [`eval/e2e.py`](eval/e2e.py) | 82 checks over every endpoint and the search → fetch flow: auth, cutoff bounds, redirects, Wikipedia, excluded sites |
+| [`eval/e2e.py`](eval/e2e.py) | 82 checks over every endpoint and search followed by fetch: auth, cutoff bounds, redirects, Wikipedia, excluded sites |
 | [`eval/redate_pages.py`](eval/redate_pages.py) | The date metric on saved results, before and after the date join |
 | [`eval/date_join_multi.py`](eval/date_join_multi.py), [`eval/text_dates.py`](eval/text_dates.py) | Which date sources to trust, checked against dates written in URLs |
 | [`eval/corpus_stats.py`](eval/corpus_stats.py), [`eval/corpus_months.py`](eval/corpus_months.py) | Documents, capture range and date coverage, per source and month |
@@ -241,7 +249,7 @@ uv pip install -e '.[dev]'
   `mode: index` when that matters.
 - About 15% of returned news pages still have no publication date we trust, against about 1% for
   Perplexity.
-- Archive timestamps are trusted. The guard catches a mis-stamped copy only when its text contains an
+- We trust archive timestamps. The guard catches a mis-stamped copy only when its text contains an
   explicit later date.
 - The Wayback Machine is rate-limited, by default to 2 requests per second. `freshness: "fast"` asks
   Common Crawl and the local store first.
