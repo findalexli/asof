@@ -7,6 +7,8 @@ saved by then. Self-hosted, built from Common Crawl and public web archives, MIT
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
+**[Interactive demo site](https://findalexli.github.io/open-timetravel/)**
+
 Ask "Will the Fed cut rates in September 2024?" The decision came on September 18.
 
 | Ordinary search, today | `snapshot_as_of: 2024-09-11` |

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>open-timetravel</title>
+<meta name="description" content="Open-source point-in-time web search and fetch. Give a query a date, and every result is a copy of the page saved by then.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303c);--ink:light-dark(#13242e,#e4eef1);
+--mute:light-dark(#566770,#93a8b1);--line:light-dark(#d9dccd,#23404c);--brown:light-dark(#a8551b,#d98b4f);
+--mag:light-dark(#d6127e,#ff4fa8);--card:light-dark(#ffffff,#11262f);--ref:light-dark(#9aa6ab,#5f7680);
+--soft:light-dark(#f1f1e4,#152c36)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em;max-width:22ch}
+h3{font-size:19px}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;color:var(--mute);margin-top:14px}
+.mono,code,pre{font-family:"Overpass Mono",ui-monospace,monospace}
+code{font-size:.9em;overflow-wrap:anywhere}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sea) 88%,transparent);backdrop-filter:blur(6px);
+ padding:10px max(5vw,16px);display:flex;gap:18px;align-items:center;font-size:15px}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;padding:8px 2px}
+nav a:hover{text-decoration:underline}
+nav .gh{background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-weight:600}
+@media(max-width:640px){nav .opt{display:none}}
+
+/* hero */
+.hero{background:var(--sea);position:relative;overflow:hidden}
+.hero .contours{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.stats{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:34px}
+.stats div{font-size:13.5px;color:var(--mute)}
+.stats b{display:block;font-size:28px;color:var(--ink);font-weight:800;line-height:1.1}
+
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(19,36,46,.45);padding:clamp(16px,2.2vw,24px)}
+.q{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;font-weight:600}
+.q svg{flex:none}
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;margin:14px 0 6px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:99px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.res{list-style:none;margin:8px 0 0;padding:0}
+.res li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:4px 12px;padding:11px 0;border-top:1px solid var(--line);animation:in .35s ease both}
+.res li:nth-child(2){animation-delay:.04s}.res li:nth-child(3){animation-delay:.08s}.res li:nth-child(4){animation-delay:.12s}.res li:nth-child(5){animation-delay:.16s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.res time{font-family:"Overpass Mono",monospace;font-size:13px;color:var(--mute);padding-top:2px;white-space:nowrap}
+.res .t{font-weight:600;line-height:1.3}
+.res .m{grid-column:2;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1.5px solid currentColor}
+.tag.leak{color:var(--mag)}
+.tag.unv{color:var(--brown)}
+.res li.leak time{color:var(--mag);font-weight:600}
+.verdict{margin-top:12px;font-weight:600;min-height:1.6em}
+.verdict em{font-style:normal;color:var(--mag)}
+
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:30px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--soft)}
+.stops{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.stops button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.stops button[aria-pressed=true]{border-color:var(--mag);color:var(--mag);box-shadow:inset 0 0 0 1px var(--mag)}
+.play{border:2px solid var(--ink)!important}
+svg text{font-family:Overpass,system-ui,sans-serif}
+.chart{width:100%;display:block}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;z-index:9;max-width:260px;line-height:1.35}
+input[type=range]{width:100%;accent-color:var(--mag);height:44px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px}
+.readout div{font-size:13.5px;color:var(--mute)}
+.readout b{display:block;font-size:22px;color:var(--ink);font-weight:800}
+.fetchrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+@media(max-width:560px){.fetchrow{grid-template-columns:minmax(0,1fr)}}
+.fbox{border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.fbox .k{font-family:"Overpass Mono",monospace;font-size:13px;color:var(--mute)}
+.fbox .v{font-weight:800;font-size:19px;margin:4px 0}
+.fbox.none .v{color:var(--brown)}
+
+/* metrics */
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+@media(max-width:900px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panel h3{margin-bottom:2px}
+.panel .sub{font-size:13px;color:var(--mute);margin-bottom:14px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.4em;gap:10px;align-items:center;min-height:30px;font-size:13.5px}
+.row .lab{color:var(--mute)}
+.row .val{font-family:"Overpass Mono",monospace;font-weight:600;text-align:right}
+.track{position:relative;height:14px}
+.track .b{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+.track .b.us{background:var(--mag)}.track .b.px{background:var(--ref)}
+.track .ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.track .ci::before,.track .ci::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--ink)}
+.track .ci::before{left:0}.track .ci::after{right:0}
+.grp{font-size:12.5px;font-weight:600;margin:10px 0 2px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin-top:18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.control{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-top:2px solid var(--ink);padding-top:22px}
+.control b{font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--mag);line-height:1}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;counter-reset:s}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:3px solid var(--brown);padding-top:14px}
+.step p{color:var(--mute);margin-top:8px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin:26px 0 8px}
+.big div{color:var(--mute);font-size:14px}
+.big b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--ink);line-height:1.05}
+.codewrap{position:relative;margin-top:22px}
+pre{background:#13242e;color:#e4eef1;border-radius:12px;padding:18px 18px;font-size:13.5px;line-height:1.6;overflow-x:auto;margin:0}
+pre .c{color:#8fb3c0}
+.copy{position:absolute;top:10px;right:10px;background:#2a4250;color:#e4eef1;border:0;border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600}
+footer{background:var(--ink);color:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px}
+footer a{color:var(--bg)}
+.loading{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+ <b>open-timetravel</b>
+ <a class="opt" href="#scrub">Demo</a>
+ <a class="opt" href="#results">Results</a>
+ <a class="opt" href="#corpus">Corpus</a>
+ <a class="opt" href="#run">Run it</a>
+ <a class="gh" href="https://github.com/findalexli/open-timetravel">GitHub</a>
+</nav>
+
+<header class="hero band">
+ <svg class="contours" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="var(--brown)" stroke-width="1" opacity=".35">
+   <path d="M-50 480C150 420 260 520 430 470S700 330 880 380 1120 470 1260 420"/>
+   <path d="M-50 520C160 470 280 560 450 515S720 380 900 425 1130 510 1260 470"/>
+   <path d="M-50 560C170 520 300 600 470 560S740 430 920 470 1140 550 1260 515"/>
+   <path d="M-50 120C120 80 240 160 420 130S690 40 860 80 1100 150 1260 110"/>
+   <path d="M-50 80C130 40 250 115 430 90S700 0 870 40 1110 105 1260 70"/>
+  </g>
+ </svg>
+ <div class="in">
+  <div>
+   <h1>Search the web as it was.</h1>
+   <p class="lede">Give a query a date. Every result is a copy of the page that an archive had saved by then, so nothing from after that date gets in. Open source, self-hosted, built from Common Crawl and public web archives.</p>
+   <div class="cta">
+    <a class="btn p" href="https://github.com/findalexli/open-timetravel">View on GitHub</a>
+    <a class="btn" href="#run">Run it in 2 minutes</a>
+   </div>
+   <div class="stats">
+    <div><b>0 of 1,000</b>pages flagged as leaks</div>
+    <div><b>206.6M</b>news pages, 2016–2026</div>
+    <div><b>1 PC</b>serves it all</div>
+   </div>
+  </div>
+  <div class="card" aria-live="polite">
+   <div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="mq">Will the Federal Reserve cut interest rates in September 2024?</span></div>
+   <div class="seg" role="group" aria-label="Search mode">
+    <button id="m-now" aria-pressed="false">Ordinary search</button>
+    <button id="m-asof" aria-pressed="true">As of Sep 11, 2024</button>
+   </div>
+   <ul class="res" id="mres"><li class="loading">Loading saved results…</li></ul>
+   <p class="verdict" id="mverdict"></p>
+   <p class="note">The Fed decided on Sep 18, 2024. Real responses saved by <a href="https://github.com/findalexli/open-timetravel/blob/main/eval/blog_examples.py">eval/blog_examples.py</a> on Dec 8, 2026.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="scrub">
+ <div class="in">
+  <h2>Move the date, and the web moves with it.</h2>
+  <p class="lede">The same query, “<span id="eq">who will be the next US president 2024 election</span>”, run against the local index at five dates in 2024. Each dot is when a returned page was saved.</p>
+  <div class="stops" id="estops" role="group" aria-label="Cutoff date"></div>
+  <svg class="chart" id="etl" height="150" role="img" aria-label="Timeline of capture dates for the returned pages"></svg>
+  <ul class="res" id="eres"></ul>
+  <p class="note">Five saved runs of <code>mode: index</code>. Biden withdrew on Jul 21 and Election Day was Nov 5: watch when they first appear.</p>
+ </div>
+</section>
+
+<section class="band alt" id="fetch">
+ <div class="in">
+  <h2>Fetch any page at any instant.</h2>
+  <div class="two">
+   <div>
+    <p class="lede" style="margin-top:0">Wikipedia’s article on the Biden 2024 campaign was edited 138 times between Jul 18 and Jul 24, 2024. Drag the cutoff: fetch returns the last revision saved before it.</p>
+    <div class="readout">
+     <div><b id="rv-ts">–</b>revision served (UTC)</div>
+     <div><b id="rv-n">–</b>later edits hidden</div>
+    </div>
+    <div class="fetchrow">
+     <div class="fbox"><div class="k">as of 2024-07-21 00:00</div><div class="v" id="f2">–</div><div class="note" id="f2n" style="margin:0"></div></div>
+     <div class="fbox"><div class="k">as of 2024-07-23 00:00</div><div class="v" id="f3">–</div><div class="note" id="f3n" style="margin:0"></div></div>
+    </div>
+    <div class="fetchrow">
+     <div class="fbox none"><div class="k">wiki/ChatGPT as of 2022-11-29</div><div class="v" id="f0">–</div><div class="note" style="margin:0">The article did not exist yet.</div></div>
+     <div class="fbox"><div class="k">wiki/ChatGPT as of 2022-12-08</div><div class="v" id="f1">–</div><div class="note" id="f1n" style="margin:0"></div></div>
+    </div>
+   </div>
+   <div class="card">
+    <svg class="chart" id="rvc" height="260" role="img" aria-label="Revision size over time with the cutoff marked"></svg>
+    <label for="rvs" class="note" style="display:block;margin-top:4px">Cutoff: <b id="rv-cut" class="mono"></b></label>
+    <input type="range" id="rvs" min="0" max="1" step="1" value="0">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="results">
+ <div class="in">
+  <h2>Zero leaks in 1,000 prediction-market pages.</h2>
+  <p class="lede">An LLM judge read every returned page and flagged any that held information only knowable after the cutoff. We report the three metrics Perplexity published for its Time Machine. Hover a bar for n and the 95% interval.</p>
+  <div class="legend"><span><i style="background:var(--mag)"></i>open-timetravel</span><span><i style="background:var(--ref)"></i>Perplexity, as reported</span><span><i style="background:var(--ink);height:2px;width:16px;vertical-align:3px"></i>95% Wilson interval</span></div>
+  <div class="panels" id="panels"></div>
+  <div class="control">
+   <b id="ctl">–</b>
+   <p>of pages are flagged when the same judge sees results with no cutoff (<span id="ctln"></span>). The judge catches leaks; the cutoff removes them.</p>
+  </div>
+  <p class="note">Not like for like: our 100 queries per set, judge and corpus differ from Perplexity’s 1,000-query sets. We are behind on dates. Scripts and raw results are in <a href="https://github.com/findalexli/open-timetravel/tree/main/eval">eval/</a>.</p>
+ </div>
+</section>
+
+<section class="band alt" id="corpus">
+ <div class="in">
+  <h2>Ten years of news, on one desktop PC.</h2>
+  <div class="big">
+   <div><b>206.6M</b>pages, each stamped with its capture time</div>
+   <div><b>540 GB</b>index, text and metadata on one disk</div>
+   <div><b>24.5 h</b>to stream all of CC-NEWS from Hugging Face</div>
+   <div><b>77.0M</b>pages given a publication date by a URL join</div>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <svg class="chart" id="cc" height="280" role="img" aria-label="Pages per month of capture, by source"></svg>
+   <div class="legend" style="margin-top:8px"><span><i style="background:var(--brown)"></i>CC-NEWS via Atlantic-CC (195.3M)</span><span><i style="background:var(--mag)"></i>CC-NEWS 2024+ on Hugging Face (11.3M)</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="in">
+  <h2>How a result stays in the past.</h2>
+  <div class="steps">
+   <div class="step"><h3>Find candidates</h3><p>BM25 over every stored version, filtered to capture time ≤ cutoff. Hybrid mode also asks a live engine for URLs, but never trusts its text or dates.</p></div>
+   <div class="step"><h3>Resolve a dated copy</h3><p>For each URL, take the newest capture at or before the cutoff across Common Crawl, the Wayback Machine, Arquivo.pt, Wikipedia history and the local store.</p></div>
+   <div class="step"><h3>Drop what can’t be proven</h3><p>No pre-cutoff copy means <code>verified: false</code>, and <code>strict: true</code> removes it. A failed archive returns <code>error</code>, never a false “no content”.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="run">
+ <div class="in">
+  <h2>Run it yourself.</h2>
+  <p class="lede">About two minutes and 50 MB of disk for a small index. <code>fetch</code> works with no ingest at all, because it reads the archives directly.</p>
+  <div class="codewrap">
+   <button class="copy" id="copy">Copy</button>
+<pre id="code">git clone https://github.com/findalexli/open-timetravel && cd open-timetravel
+uv venv -p 3.13 && uv pip install -e '.[ingest]'
+export ASOF_DATA_DIR=$PWD/data ASOF_ALLOW_ANONYMOUS=true   <span class="c"># dev only</span>
+
+<span class="c"># ~20k news articles from January 2024, about a minute</span>
+.venv/bin/asof ingest-atlantic --months 2024-01 --max-units 2 --workers 2
+.venv/bin/asof serve --port 8080 &
+
+curl -s localhost:8080/v1/search -H 'content-type: application/json' \
+  -d '{"query": "Federal Reserve interest rates", "snapshot_as_of": "2024-01-10T00:00:00Z", "mode": "index"}'</pre>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+ <div class="in">
+  <span>MIT licensed. Independent project, not affiliated with Perplexity.</span>
+  <span><a href="https://github.com/findalexli/open-timetravel">GitHub</a> · <a href="https://github.com/findalexli/open-timetravel#api">API docs</a> · <a href="https://github.com/findalexli/open-timetravel/tree/main/eval">Evaluation</a></span>
+ </div>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const d8=s=>{const d=new Date(s);return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`};
+const hm=s=>{const d=new Date(s);return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\.|^edition\./,'')}catch{return ''}};
+const fmt=n=>n.toLocaleString('en-US');
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const tip=$('#tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>{tip.hidden=true};
+
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#code').innerText);e.target.textContent='Copied'}catch{e.target.textContent='Select and copy'}setTimeout(()=>e.target.textContent='Copy',1600)};
+
+fetch('data.json').then(r=>r.json()).then(D=>{
+ /* hero: Fed */
+ const DECISION=Date.parse('2024-09-18T00:00:00Z');
+ const row=(r,flagAfter)=>{
+  const when=r.date||r.capture_time; const late=flagAfter&&Date.parse(when)>=flagAfter;
+  return `<li class="${late?'leak':''}"><time>${esc(d8(when))}</time><span class="t">${esc(r.title)}</span>
+  <span class="m"><span>${esc(host(r.url))}</span>${late?'<span class="tag leak">after the decision</span>':''}${r.verified?'':'<span class="tag unv">unverified: no archived copy</span>'}</span></li>`};
+ const setM=asof=>{
+  const run=D.market.find(x=>asof?x.cutoff:!x.cutoff);
+  $('#mres').innerHTML=run.results.map(r=>row(r,DECISION)).join('');
+  const n=run.results.filter(r=>Date.parse(r.date||r.capture_time)>=DECISION).length;
+  $('#mverdict').innerHTML=n?`<em>${n} of ${run.results.length}</em> results are dated after the decision. One reports the minutes of the September meeting.`:`0 of ${run.results.length} results are dated after the decision. Every page is one saved before Sep 11.`;
+  $('#m-now').setAttribute('aria-pressed',!asof);$('#m-asof').setAttribute('aria-pressed',asof)};
+ $('#m-now').onclick=()=>setM(false);$('#m-asof').onclick=()=>setM(true);setM(false);
+
+ /* election scrubber */
+ const E=D.election; let ei=0, timer=null;
+ const stops=$('#estops');
+ stops.innerHTML=E.map((r,i)=>`<button data-i="${i}" aria-pressed="false">${esc(d8(r.cutoff).replace(', 2024',''))}</button>`).join('')+'<button class="play" id="eplay">Play</button>';
+ const t0=Date.parse('2023-04-01T00:00:00Z'), t1=Date.parse('2024-11-20T00:00:00Z');
+ const EVENTS=[['2024-07-21','Biden withdraws'],['2024-11-05','Election Day']];
+ const etl=$('#etl');
+ const drawE=()=>{
+  const W=etl.clientWidth,H=150,L=8,R=8,X=t=>L+(t-t0)/(t1-t0)*(W-L-R);
+  const run=E[ei], cut=Date.parse(run.cutoff);
+  let s=`<rect x="${X(cut)}" y="22" width="${Math.max(0,W-R-X(cut))}" height="96" fill="var(--soft)"/>`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="118" y2="118" stroke="var(--line)" stroke-width="2"/>`;
+  for(let y=2023;y<=2024;y++)for(let m=0;m<12;m++){const t=Date.UTC(y,m,1);if(t<t0||t>t1)continue;
+   s+=`<line x1="${X(t)}" x2="${X(t)}" y1="114" y2="122" stroke="var(--line)"/>`;
+   if(m%3===0&&W>480||m===0)s+=`<text x="${X(t)}" y="140" font-size="12" text-anchor="${X(t)<24?'start':'middle'}" fill="var(--mute)">${MON[m]}${m===0?' '+y:''}</text>`}
+  EVENTS.forEach(([d,l],k)=>{const x=X(Date.parse(d));s+=`<line x1="${x}" x2="${x}" y1="30" y2="118" stroke="var(--brown)" stroke-dasharray="3 3"/><text x="${x-4}" y="${k?40:58}" font-size="12" text-anchor="end" fill="var(--brown)" font-weight="600">${l}</text>`});
+  run.results.forEach((r,i)=>{const x=X(Date.parse(r.capture_time));s+=`<circle cx="${x}" cy="${100-i*13}" r="6" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`});
+  const xc=X(cut);s+=`<line x1="${xc}" x2="${xc}" y1="10" y2="124" stroke="var(--mag)" stroke-width="3"/><text x="${xc+6}" y="${xc>W-140?18:18}" font-size="13" font-weight="800" fill="var(--mag)" ${xc>W-140?`text-anchor="end" dx="-12"`:''}>as of ${esc(d8(run.cutoff))}</text>`;
+  etl.innerHTML=s};
+ const setE=i=>{ei=i;[...stops.querySelectorAll('[data-i]')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  $('#eres').innerHTML=E[i].results.map(r=>`<li><time>${esc(d8(r.capture_time))}</time><span class="t">${esc(r.title)}</span><span class="m"><span>${esc(host(r.url))}</span><span>saved ${esc(d8(r.capture_time))}</span></span></li>`).join('');drawE()};
+ stops.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='eplay'){if(timer){clearInterval(timer);timer=null;b.textContent='Play';return}b.textContent='Pause';setE(0);let k=0;timer=setInterval(()=>{k++;if(k>=E.length){clearInterval(timer);timer=null;b.textContent='Play';return}setE(k)},1700);return}
+  if(timer){clearInterval(timer);timer=null;$('#eplay').textContent='Play'}setE(+b.dataset.i)};
+ new ResizeObserver(drawE).observe(etl); setE(0);
+
+ /* wikipedia revisions */
+ const RV=D.revisions.list.map(([t,s])=>[Date.parse(t),s]);
+ const r0=Date.parse('2024-07-18T00:00:00Z'), r1=Date.parse('2024-07-24T00:00:00Z');
+ const sl=$('#rvs'); const STEP=10*60e3; sl.max=Math.round((r1-r0)/STEP); sl.value=Math.round((Date.parse('2024-07-21T00:00:00Z')-r0)/STEP);
+ const rvc=$('#rvc');
+ const drawR=()=>{
+  const W=rvc.clientWidth,H=260,L=46,R=10,T=14,B=34; const cut=r0+(+sl.value)*STEP;
+  const X=t=>L+(t-r0)/(r1-r0)*(W-L-R); const lo=110000,hi=175000; const Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  let s='';
+  for(const v of [120000,140000,160000]){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v/1000}k</text>`}
+  for(let d=18;d<=24;d++){const t=Date.UTC(2024,6,d);s+=`<text x="${X(t)}" y="${H-12}" font-size="11.5" text-anchor="${d===24?'end':d===18?'start':'middle'}" fill="var(--mute)">Jul ${d}</text>`}
+  const path=(pts)=>pts.map((p,i)=>`${i?'H'+X(p[0]).toFixed(1)+'V':'M'+X(p[0]).toFixed(1)+','}${Y(p[1]).toFixed(1)}`).join('');
+  const before=RV.filter(p=>p[0]<=cut), after=RV.filter(p=>p[0]>cut);
+  if(before.length)s+=`<path d="${path(before)}H${X(Math.min(cut,r1)).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  if(after.length){const a=before.length?[[cut,before.at(-1)[1]],...after]:after;s+=`<path d="${path(a)}H${X(r1)}" fill="none" stroke="var(--ref)" stroke-width="2" stroke-dasharray="4 3"/>`}
+  RV.forEach(p=>{s+=`<line x1="${X(p[0])}" x2="${X(p[0])}" y1="${H-B}" y2="${H-B+6}" stroke="${p[0]<=cut?'var(--ink)':'var(--ref)'}"/>`});
+  s+=`<text x="${L+4}" y="${T+10}" font-size="11.5" fill="var(--mute)">revision size, bytes of wikitext</text>`;
+  const xc=X(cut);s+=`<rect x="${xc}" y="${T}" width="${W-R-xc}" height="${H-T-B}" fill="var(--soft)" opacity=".6"/><line x1="${xc}" x2="${xc}" y1="${T}" y2="${H-B+6}" stroke="var(--mag)" stroke-width="3"/>`;
+  const cur=before.at(-1); if(cur)s+=`<circle cx="${X(cur[0])}" cy="${Y(cur[1])}" r="6" fill="var(--mag)" stroke="var(--card)" stroke-width="2"/>`;
+  rvc.innerHTML=s;
+  $('#rv-cut').textContent=hm(new Date(cut).toISOString())+' UTC';
+  $('#rv-ts').textContent=cur?hm(new Date(cur[0]).toISOString()):'none yet';
+  $('#rv-n').textContent=after.length};
+ sl.oninput=drawR; new ResizeObserver(drawR).observe(rvc);
+ const F=D.fetch;
+ $('#f0').textContent=F[0].status;
+ $('#f1').textContent=fmt(F[1].chars)+' chars';$('#f1n').textContent=`Revision of ${hm(F[1].capture_time)} UTC.`;
+ const mk=f=>`“On July 21” ×${f.markers['On July 21']}, Harris endorsement ×${f.markers['endorsed (Vice President )?(Kamala )?Harris']}`;
+ $('#f2').textContent=hm(F[2].capture_time)+' rev';$('#f2n').textContent=mk(F[2]);
+ $('#f3').textContent=hm(F[3].capture_time)+' rev';$('#f3n').textContent=mk(F[3]);
+
+ /* metrics */
+ const P=[['flag','Pages flagged as post-cutoff','lower is better',1],['qflag','Queries with a flagged page','lower is better',6],['dated','Pages with a publication date','higher is better',100]];
+ const LBL={flag:'pages',qflag:'queries',dated:'pages'};
+ $('#panels').innerHTML=P.map(([k,t,sub,max])=>`<div class="panel card"><h3>${t}</h3><div class="sub">${sub}</div>${
+  Object.keys(D.metrics).map(g=>{const [v,lo,hi,n]=D.metrics[g][k];const px=D.pplx[k][g];const f=x=>k==='flag'?x.toFixed(2):x.toFixed(1);
+   return `<div class="grp">${g}</div>
+   <div class="row" data-tip="${esc(`open-timetravel, ${g}: ${f(v)}% (95% CI ${f(lo)}–${f(hi)}), n=${fmt(n)} ${LBL[k]}`)}"><span class="lab">open-timetravel</span><span class="track"><span class="b us" style="width:${v/max*100}%"></span><span class="ci" style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></span></span><span class="val">${f(v)}%</span></div>
+   <div class="row" data-tip="${esc(`Perplexity, ${g}: ${f(px)}% as reported on its own 1,000-query set`)}"><span class="lab">Perplexity</span><span class="track"><span class="b px" style="width:${px/max*100}%"></span></span><span class="val">${f(px)}%</span></div>`}).join('')}</div>`).join('');
+ document.querySelectorAll('[data-tip]').forEach(el=>{el.onmousemove=e=>showTip(e,esc(el.dataset.tip));el.onmouseleave=hideTip});
+ $('#ctl').textContent=Math.round(D.control.flag)+'%';
+ $('#ctln').textContent=`${D.control.queries} prediction-market queries, hybrid mode`;
+
+ /* corpus */
+ const C=D.corpus, cc=$('#cc');
+ const drawC=()=>{
+  const W=cc.clientWidth,H=280,L=44,R=6,T=10,B=30; const max=Math.max(...C.map(c=>c[1]+c[2]));
+  const top=Math.ceil(max/1e6/1)*1e6; const bw=(W-L-R)/C.length; const Y=v=>T+(1-v/top)*(H-T-B);
+  let s='';
+  for(let v=0;v<=top;v+=top/4)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${(v/1e6).toFixed(v%1e6?1:0)}M</text>`;
+  C.forEach(([m,a,h],i)=>{const x=L+i*bw,w=Math.max(1,bw-(bw>4?2:0.5));
+   s+=`<g data-i="${i}"><rect x="${x}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent"/>`;
+   if(a)s+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" fill="var(--brown)"/>`;
+   if(h)s+=`<rect x="${x}" y="${Y(a+h)}" width="${w}" height="${Math.max(0,Y(a)-Y(a+h)-(a?1:0))}" fill="var(--mag)"/>`;
+   s+='</g>';
+   if(m.endsWith('-01')&&(+m.slice(0,4))%(W<600?2:1)===0)s+=`<text x="${x}" y="${H-10}" font-size="11.5" fill="var(--mute)">${m.slice(0,4)}</text>`});
+  cc.innerHTML=s};
+ cc.onmousemove=e=>{const g=e.target.closest('g[data-i]');if(!g)return hideTip();const [m,a,h]=C[+g.dataset.i];const d=new Date(m+'-01T00:00:00Z');
+  showTip(e,`<b>${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}</b><br>${fmt(a+h)} pages${h?`<br>Atlantic-CC ${fmt(a)} · 2024+ set ${fmt(h)}`:''}`)};
+ cc.onmouseleave=hideTip;
+ new ResizeObserver(drawC).observe(cc);
+}).catch(err=>{$('#mres').innerHTML=`<li class="loading">Could not load data.json (${esc(err.message)}).</li>`});
+}
+</script>
+</body>
+</html>
