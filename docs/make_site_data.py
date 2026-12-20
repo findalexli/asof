@@ -4,6 +4,7 @@ Every value comes from a committed file in eval/results/. Run: python docs/make_
 """
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,28 @@ def load(name):
 def slim(results):
     keep = ("title", "url", "date", "capture_time", "archive", "verified")
     return [{k: r.get(k) for k in keep} for r in results]
+
+
+def scrub():
+    """Results at many cutoffs (eval/scrub_grid.py), pages deduplicated; repeated titles in one run kept once."""
+    pages, idx, queries = [], {}, {}
+    for line in (RES / "scrub_grid.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        ids, seen = [], set()
+        for p in r["results"]:
+            key = re.sub(r"\W", "", (p["title"] or "").lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            if p["url"] not in idx:
+                idx[p["url"]] = len(pages)
+                pages.append({k: p[k] for k in ("title", "url", "capture_time", "date", "archive")})
+            ids.append(idx[p["url"]])
+        q = queries.setdefault(r["q"], {"q": r["q"], "label": r["label"], "runs": []})
+        q["runs"].append({"cutoff": r["cutoff"], "ids": ids})
+    for q in queries.values():
+        q["runs"].sort(key=lambda x: x["cutoff"])
+    return {"pages": pages, "queries": list(queries.values())}
 
 
 def main():
@@ -68,6 +91,7 @@ def main():
         "control": control,
         "corpus": [[m, s.get("ccnews-atl", 0), s.get("ccnews-hf", 0)] for m, s in sorted(months.items())],
     }
+    out["scrub"] = scrub()
     (ROOT / "docs/data.json").write_text(json.dumps(out, separators=(",", ":")))
     print("wrote docs/data.json", len(json.dumps(out)), "bytes")
 
