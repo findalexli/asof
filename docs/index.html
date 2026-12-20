@@ -548,7 +548,7 @@ function setupSearch({queries,pages}) {
       const other = queries.find(q=>{const [c,d]=span(q);return t>=c && t<=d});
       if (other) { requested = t; switchQuery(other); return }
       select(t,true);
-      $('nearest').textContent = 'No saved searches near this date. Saved ranges: '+[...queries].sort((m,n)=>span(m)[0]-span(n)[0]).filter((q,i,a)=>!i||span(q)[0]!==span(a[i-1])[0]).map(q=>dateText(span(q)[0])+' to '+dateText(Date.parse(q.runs.at(-1).cutoff))).join('; ');
+      $('nearest').textContent = 'No saved searches near this date. Saved ranges: '+Object.entries(queries.reduce((m,q)=>{const a=q.runs[0].cutoff,b=Date.parse(q.runs.at(-1).cutoff);m[a]=Math.max(m[a]||0,b);return m},{})).sort().map(([a,b])=>dateText(Date.parse(a))+' to '+dateText(b)).join('; ');
       return;
     }
     select(t,true);
