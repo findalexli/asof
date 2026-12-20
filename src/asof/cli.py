@@ -67,7 +67,12 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     if a.cmd == "serve":
+        import faulthandler
+        import signal
+
         import uvicorn
+
+        faulthandler.register(signal.SIGUSR1, all_threads=True)  # `kill -USR1 <pid>` dumps every thread's stack
 
         from .api import create_app
 

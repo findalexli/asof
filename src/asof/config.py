@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     rerank_model: str | None = None  # e.g. BAAI/bge-reranker-v2-m3 (needs `asof[rerank]`)
     rerank_device: str | None = None
     rerank_min_score: float = 0.05
+    rerank_timeout: float = 30.0  # seconds; on timeout the request falls back to BM25 order
     max_per_domain: int = 2  # result diversity: at most N results from one site (0 = no cap)
     recent_window_days: int = 30  # extra index pass over this many days before the cutoff (0 = off)
     recency_half_life_days: float = 365  # rank weight 0.6 + 0.4 * 0.5^(age/half-life) (0 = off)

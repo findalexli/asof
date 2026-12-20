@@ -69,11 +69,13 @@ def _passages(text: str, size: int = 700) -> list[str]:
 
 
 class Reranker:
-    def __init__(self, model: str | None, device: str | None):
+    def __init__(self, model: str | None, device: str | None, timeout: float = 30.0):
         self.model_name = model
         self.device = device
+        self.timeout = timeout
         self._model = None
         self._lock = asyncio.Lock()
+        self._stuck: asyncio.Future | None = None  # a predict call that outlived its timeout
 
     def _load(self):
         import torch
@@ -94,11 +96,28 @@ class Reranker:
     async def scores(self, query: str, docs: list[str]) -> list[float] | None:
         if not self.model_name or not docs:
             return None
-        await self.warm()
-        async with self._lock:
-            return list(
-                map(float, await asyncio.to_thread(self._model.predict, [(query, d) for d in docs], batch_size=32))
+        if self._stuck is not None:
+            if not self._stuck.done():
+                return None  # an earlier call is still stuck in the model: skip reranking, don't queue behind it
+            self._stuck = None
+        try:
+            await asyncio.wait_for(self.warm(), self.timeout * 4)
+            await asyncio.wait_for(self._lock.acquire(), self.timeout)
+        except TimeoutError:
+            log.error("reranker busy for over %.0fs; serving BM25 order", self.timeout)
+            return None
+        try:
+            call = asyncio.ensure_future(
+                asyncio.to_thread(self._model.predict, [(query, d) for d in docs], batch_size=32)
             )
+            done, _ = await asyncio.wait({call}, timeout=self.timeout)
+            if not done:
+                self._stuck = call
+                log.error("reranker timed out after %.0fs; serving BM25 order until it returns", self.timeout)
+                return None
+            return list(map(float, call.result()))
+        finally:
+            self._lock.release()
 
 
 class SearchService:
@@ -108,7 +127,7 @@ class SearchService:
         self.index = index
         self.fetcher = fetcher
         self.discovery = discovery
-        self.reranker = Reranker(s.rerank_model, s.rerank_device)
+        self.reranker = Reranker(s.rerank_model, s.rerank_device, s.rerank_timeout)
         self._bg: set[asyncio.Task] = set()
 
     async def search(
