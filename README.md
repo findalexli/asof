@@ -7,7 +7,7 @@ saved by then. Self-hosted, built from Common Crawl and public web archives, MIT
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
-**[Interactive demo site](https://findalexli.github.io/open-timetravel/)**
+**[Interactive demo site](https://lishengzhi.com/open-timetravel/)**
 
 Ask "Will the Fed cut rates in September 2024?" The decision came on September 18.
 
@@ -51,8 +51,9 @@ after the cutoff.
 
 The prediction-market queries are 100 resolved Polymarket markets with at least $200,000 in volume, with
 the cutoff 7 days before each market closed. The news queries are headlines of stored articles, with the
-cutoff 2 days before each was captured, so the article itself must not come back. Run without a cutoff,
-the same judge flags 55% of pages, so it does catch leaks.
+cutoff 2 days before each was captured, so the article itself must not come back. Without a
+cutoff, the same judge flags 55% of 299 pages (30 of the market queries, hybrid mode), so it does catch
+leaks; hybrid mode with the cutoff flagged 0 of 976 (100 queries).
 
 This is not like for like: the queries, the judge and the corpus differ from Perplexity's. We are behind
 on dates: 85–86% of our pages have one, against about 99% for Perplexity. Scripts and raw results are in [`eval/`](eval/).
