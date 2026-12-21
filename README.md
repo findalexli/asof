@@ -174,11 +174,19 @@ On the pages returned in our evaluation, this raised the share with a date from 
 [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/),
 with no open ports and no Cloudflare account. It needs
 [`cloudflared`](https://github.com/cloudflare/cloudflared/releases) on the PATH, keeps anonymous access
-off, and restarts the server or the tunnel if either exits.
+off, and a watchdog restarts the server or the tunnel if either exits or stops answering.
 
 ```bash
 mkdir -p run && openssl rand -hex 16 > run/api_key
 scripts/serve-public.sh start     # public URL appears in run/public_url
+```
+
+A quick tunnel's URL changes whenever it restarts. For a fixed hostname on a domain you have on Cloudflare,
+create a named tunnel once and put its name and hostname in `.env`:
+
+```bash
+cloudflared tunnel login && cloudflared tunnel create asof && cloudflared tunnel route dns asof api.example.com
+printf 'ASOF_TUNNEL=asof\nASOF_PUBLIC_HOST=api.example.com\n' >> .env
 ```
 
 ### 5. Check it end to end

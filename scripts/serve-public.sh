@@ -16,6 +16,8 @@ RUN=${ASOF_RUN_DIR:-$(envval ASOF_RUN_DIR)}; RUN=${RUN:-$REPO/run}
 LOGS=$RUN/logs
 KEY_FILE=${ASOF_KEY_FILE:-$(envval ASOF_KEY_FILE)}; KEY_FILE=${KEY_FILE:-$RUN/api_key}
 PORT=${ASOF_PORT:-$(envval ASOF_PORT)}; PORT=${PORT:-8092}
+# Optional named tunnel (stable hostname; needs `cloudflared tunnel login/create/route dns` once). Unset = quick tunnel.
+TUNNEL=${ASOF_TUNNEL:-$(envval ASOF_TUNNEL)}; HOST=${ASOF_PUBLIC_HOST:-$(envval ASOF_PUBLIC_HOST)}
 CLOUDFLARED=${CLOUDFLARED:-$(command -v cloudflared || echo "$HOME/.local/bin/cloudflared")}
 [ -s "$KEY_FILE" ] || { [ "${1:-}" != start ] || { echo "no API key in $KEY_FILE"; exit 1; }; }
 mkdir -p "$LOGS"
@@ -32,9 +34,14 @@ server_loop() {
 
 tunnel_loop() {
   while true; do
-    "$CLOUDFLARED" tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" >>"$LOGS/tunnel.log" 2>&1 &
+    if [ -n "$TUNNEL" ]; then
+      "$CLOUDFLARED" tunnel --no-autoupdate run --url "http://127.0.0.1:$PORT" "$TUNNEL" >>"$LOGS/tunnel.log" 2>&1 &
+      echo "https://$HOST" >"$RUN/public_url"
+    else
+      "$CLOUDFLARED" tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" >>"$LOGS/tunnel.log" 2>&1 &
+    fi
     local cf=$!; echo $cf >"$RUN/cloudflared.pid"
-    for _ in $(seq 60); do
+    [ -n "$TUNNEL" ] || for _ in $(seq 60); do
       u=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOGS/tunnel.log" | tail -1)
       [ -n "$u" ] && { echo "$u" >"$RUN/public_url"; break; }; sleep 1
     done
@@ -56,7 +63,7 @@ watch_loop() {
       echo "$(date -Is) watchdog: search probe failed twice, dumping stacks and restarting $pid" >>"$LOGS/serve-prod.log"
       kill -USR1 "$pid" 2>/dev/null; sleep 3; kill "$pid" 2>/dev/null; fails=0; sleep 120
     fi
-    # A quick tunnel can expire on Cloudflare's side while cloudflared keeps retrying; restart it for a new URL.
+    # A quick tunnel can expire on Cloudflare's side while cloudflared keeps retrying; restart it (new URL unless named).
     if [ "$fails" -eq 0 ] && [ -s "$RUN/public_url" ] && [ -s "$RUN/cloudflared.pid" ]; then
       if curl -sf -m 30 -o /dev/null "$(cat "$RUN/public_url")/healthz"; then tfails=0; else tfails=$((${tfails:-0} + 1)); fi
       if [ "${tfails:-0}" -ge 2 ]; then
@@ -80,7 +87,7 @@ case "${1:-status}" in
         </dev/null >/dev/null 2>&1 & echo $! >"$RUN/watch-loop.pid"; echo "watchdog: started"; fi
     if alive tunnel-loop; then echo "tunnel: already running"; else
       : >"$LOGS/tunnel.log"; rm -f "$RUN/public_url"
-      setsid bash -c "$(declare -f tunnel_loop); RUN=$RUN LOGS=$LOGS PORT=$PORT CLOUDFLARED=$CLOUDFLARED tunnel_loop" \
+      setsid bash -c "$(declare -f tunnel_loop); RUN=$RUN LOGS=$LOGS PORT=$PORT CLOUDFLARED=$CLOUDFLARED TUNNEL='$TUNNEL' HOST='$HOST' tunnel_loop" \
         </dev/null >/dev/null 2>&1 & echo $! >"$RUN/tunnel-loop.pid"; echo "tunnel: started"; fi ;;
   stop)
     for p in serve-loop watch-loop tunnel-loop; do

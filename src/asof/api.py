@@ -190,7 +190,7 @@ def create_app(run_indexer: bool = True) -> FastAPI:
     async def healthz():
         return {"ok": True}
 
-    @app.get("/metrics")
+    @app.get("/metrics", dependencies=[Depends(auth)])
     async def metrics(request: Request):
         return PlainTextResponse(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
