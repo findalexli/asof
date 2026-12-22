@@ -2,13 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>open-timetravel: news search that stops at a date you choose</title>
-<meta name="description" content="Open-source search and fetch API. Every result is a copy of the page that had been saved by the date you give.">
+<title>open-timetravel: time travel for web search</title>
+<meta name="description" content="Search ten years of news as it stood on any past date. Open source, runs on one PC. Every result is a copy of the page saved by then.">
 <link rel="canonical" href="https://lishengzhi.com/open-timetravel/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lishengzhi.com/open-timetravel/">
-<meta property="og:title" content="News search that stops at a date you choose">
-<meta property="og:description" content="Open-source search and fetch API. Every result is a copy of the page that had been saved by the date you give.">
+<meta property="og:title" content="Time travel for web search, open source">
+<meta property="og:description" content="Search ten years of news as it stood on any past date. Open source, runs on one PC. Every result is a copy of the page saved by then.">
 <meta property="og:image" content="https://lishengzhi.com/open-timetravel/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,8 @@ h1,h2{line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
 h1{max-width:15em;margin:52px 0 14px;font-size:clamp(33px,5vw,58px);font-weight:700}
 h2{margin:88px 0 12px;font-size:28px;font-weight:700}
 p,ul{max-width:41em;margin:0 0 1em}
-header{display:flex;justify-content:space-between;padding-top:20px;font-weight:600}
+header{display:flex;gap:28px;padding-top:20px;font-weight:600}
+header span{margin-right:auto}
 .note{color:var(--soft);font-size:15px}
 .wide{overflow-x:auto}
 
@@ -72,6 +73,11 @@ table{border-collapse:collapse;margin:18px 0 14px;font-variant-numeric:tabular-n
 th,td{padding:9px 28px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.35}
 thead th{border-bottom:3px solid var(--ink)}
 tbody th{font-weight:400}
+#compare{width:100%;font-size:16px}
+#compare th[scope=row]{width:22%;font-weight:600}
+#compare .us>*{background:#fbe9e6}
+#compare .us th{padding-left:12px}
+#others{scroll-margin-top:20px}
 td small{display:block;color:var(--soft);font-size:14px}
 
 form{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;margin:20px 0 14px}
@@ -101,15 +107,24 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
   #earlier{margin-left:auto}
   #fed{grid-template-columns:minmax(0,1fr)}
   th,td{padding-right:16px;font-size:15.5px}
+  header .extra{display:none}
+  #compare,#compare tbody,#compare tr,#compare th,#compare td{display:block;width:auto!important}
+  #compare thead{display:none}
+  #compare tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  #compare tr.us{margin-inline:-16px;padding-inline:16px;background:#fbe9e6}
+  #compare th,#compare td{padding:2px 0;border:0}
+  #compare .us th{padding-left:0}
+  #compare td{position:relative;padding-left:8em}
+  #compare td::before{content:attr(data-l);position:absolute;left:0;color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){.page span,#cutoff{transition:none!important}}
 </style>
 
-<header><span>open-timetravel</span><a href="https://github.com/findalexli/open-timetravel">Source on GitHub</a></header>
+<header><span>open-timetravel</span><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/open-timetravel">Source on GitHub</a></header>
 
 <main>
-<h1>News search that stops at a date you choose</h1>
-<p>Every result is a copy of the page that had been saved by then. That lets you test a forecasting agent on questions that are already settled, without it reading the answer. Drag the red line to move the date.</p>
+<h1>Time travel for web search</h1>
+<p>Pick a past date and search the news as it stood that day. Every result is a copy of the page that had been saved by then, so you can test a forecasting agent on questions that are already settled without it reading the answer. Drag the red line to travel.</p>
 
 <div id="topics" role="group" aria-label="Query"></div>
 <p id="before" class="note"></p>
@@ -130,7 +145,21 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <p id="tally"></p>
 <p>To measure this at scale, we ran 100 resolved prediction markets and 100 news headlines, each with a cutoff before the event. A language model then read every page that came back and flagged any that said something nobody could have known yet. Searching with no cutoff checks that it does find leaks.</p>
 <div class="wide"><table id="rates"></table></div>
-<p class="note">Perplexity’s figures are the ones it reported for its Time Machine API. Its queries, judge and corpus were different, so its row can’t be compared directly with ours. This project is not affiliated with Perplexity.</p>
+<h2 id="others">How it compares</h2>
+<p>Five companies sell time-travel search as a hosted API. This is the only open-source one we found: you run it yourself, and you can check how it handles the cutoff.</p>
+<table id="compare">
+<thead><tr><th scope="col"></th><th scope="col">How far back</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th><th scope="col">Its own leak check</th></tr></thead>
+<tbody>
+<tr class="us"><th scope="row">open-timetravel</th><td data-l="How far back">August 2016</td><td data-l="Searches">207 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.12% of pages, 200 queries</td></tr>
+<tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back">365 days</td><td data-l="Searches">Its web index</td><td data-l="1,000 searches">$5</td><td data-l="Leak check"><a href="https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine">0.21 to 0.44% of pages</a>, 3,000 queries</td></tr>
+<tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back">5 months; more on enterprise plans</td><td data-l="Searches">400 billion stored page versions</td><td data-l="1,000 searches">Not published; 100 trial requests</td><td data-l="Leak check">None published</td></tr>
+<tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back">Not stated</td><td data-l="Searches">200 billion web pages</td><td data-l="1,000 searches">$1, access through sales</td><td data-l="Leak check"><a href="https://parallel.ai/blog/parallel-for-model-labs">None confirmed</a> in 224,550 results</td></tr>
+<tr><th scope="row"><a href="https://www.gr.inc/backsearch">General Reasoning BackSearch</a></th><td data-l="How far back">News from December 2025, plus 1990s and 2006 to 2010. Web from June 2025</td><td data-l="Searches">News, 200 million web pages, SEC filings, arXiv, Wikipedia</td><td data-l="1,000 searches">$10</td><td data-l="Leak check">None dated after the cutoff in 600 searches</td></tr>
+<tr><th scope="row"><a href="https://docs.epochal.com/docs/time-portal/how-the-instant-works">Epochal Time Portal</a></th><td data-l="How far back">Accepts dates from 1970; coverage not stated</td><td data-l="Searches">Web, news, filings, law, papers</td><td data-l="1,000 searches">$10</td><td data-l="Leak check">None published</td></tr>
+</tbody>
+</table>
+<p>The hosted services cover far more of the web than this does, and they need no setup. Perplexity also knows the publication date of about 99% of the pages it returns, against about 85% here. Use this one if you need years of unbroken news history, want to run millions of searches, or want to see exactly how it works.</p>
+<p class="note">From each company’s own documentation, read on December 21, 2026. Every leak check used different queries and a different judge, so the last column can’t rank them. This project is not affiliated with any of them.</p>
 
 <h2>Read one page as of a date</h2>
 <p>The fetch API returns the last copy saved by a given moment, from Common Crawl, the Wayback Machine, Arquivo.pt or Wikipedia’s own history. Here is the Wikipedia part, running in your browser. Try <span id="examples"></span>.</p>
@@ -307,20 +336,18 @@ function fedQuestion({query, decided, asked, ordinary, asof}) {
   $('tally').textContent = `${late(ordinary)} of the ${ordinary.length} ordinary results came from after the decision. ${late(asof) || 'None'} of the ${asof.length} as-of results did.`;
 }
 
-function leakRates({markets_index, markets_hybrid, headlines_hybrid, markets_hybrid_no_cutoff, reported}) {
+function leakRates({markets_index, markets_hybrid, headlines_hybrid, markets_hybrid_no_cutoff}) {
   const cell = ({percent, interval: [low, high], of}, unit) => el('td', {}, `${percent}%`,
     el('small', {textContent: `of ${of.toLocaleString()} ${unit}; 95% interval ${low} to ${high}%`}));
   const row = (name, pages, queries) => el('tr', {}, el('th', {scope: 'row', textContent: name}), pages, queries);
   const ours = (name, r) => row(name, cell(r.pages_with_leak, 'pages'), cell(r.queries_with_leak, 'queries'));
-  const range = ([a, b]) => el('td', {textContent: `${a} to ${b}%`});
   $('rates').append(
     el('thead', {}, el('tr', {}, ...['', 'Pages with a leak', 'Queries with a leak'].map(t => el('th', {scope: 'col', textContent: t})))),
     el('tbody', {},
       ours('Prediction markets, corpus only', markets_index),
       ours('Prediction markets, corpus and live search', markets_hybrid),
       ours('News headlines, corpus and live search', headlines_hybrid),
-      ours('Prediction markets, no cutoff', markets_hybrid_no_cutoff),
-      row('Perplexity, as reported', range(reported.pages), range(reported.queries))));
+      ours('Prediction markets, no cutoff', markets_hybrid_no_cutoff)));
 }
 
 function wikipedia() {

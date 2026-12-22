@@ -11,8 +11,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "eval/results"
 
-# Perplexity Time Machine launch post (2026-11-25), lowest and highest of its query sets.
-REPORTED = {"pages": [0.21, 0.44], "queries": [2.0, 3.8]}
 TOPICS = {  # label: cutoff shown first
     "OpenAI's CEO": "2023-11-17",
     "Russia and Ukraine": "2022-02-22",
@@ -101,7 +99,7 @@ def main():
             "ordinary": [{k: r[k] for k in keep} for r in market[False]["results"]],
             "asof": [{k: r[k] for k in keep} for r in market[True]["results"]],
         },
-        "leaks": {name: leaks(f) for name, f in LEAKS.items()} | {"reported": REPORTED},
+        "leaks": {name: leaks(f) for name, f in LEAKS.items()},
         "months": sorted(months.items()),
     }
     (ROOT / "docs/data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
