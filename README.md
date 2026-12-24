@@ -1,14 +1,14 @@
-# open-timetravel
+# asof
 
 Time travel for web search. Pick a past date and search the news as it stood that day: every result is a copy
 of the page that had been saved by then.
 
 Use it to test a forecasting agent on questions that are already settled, without it reading the answer.
-[Try it in your browser](https://lishengzhi.com/open-timetravel/), or see
-[how it compares](https://lishengzhi.com/open-timetravel/#others) with Perplexity Time Machine, Exa Snapshot,
+[Try it in your browser](https://lishengzhi.com/asof/), or see
+[how it compares](https://lishengzhi.com/asof/#others) with Perplexity Time Machine, Exa Snapshot,
 Parallel Lookback, General Reasoning BackSearch and Epochal Time Portal.
 
-[![A list of headlines about OpenAI. A red line marks November 17, 2023, and every headline saved after it is blacked out.](docs/og.png)](https://lishengzhi.com/open-timetravel/)
+[![A list of headlines about OpenAI. A red line marks November 17, 2023, and every headline saved after it is blacked out.](docs/og.png)](https://lishengzhi.com/asof/)
 
 It covers ten years of news and runs on one desktop PC: 207 million pages in 256 GB, full text and search index
 together. Finding the ten best takes the engine about 55 ms.
@@ -19,8 +19,8 @@ You need [uv](https://docs.astral.sh/uv/) and [Rust](https://rustup.rs). This in
 January 2024.
 
 ```bash
-git clone https://github.com/findalexli/open-timetravel
-cd open-timetravel
+git clone https://github.com/findalexli/asof
+cd asof
 uv sync --extra ingest
 uv run asof ingest 2024-01 --limit 20000
 uv run asof search "Federal Reserve interest rates" --as-of 2024-01-10T00:00:00Z --mode index
@@ -159,7 +159,7 @@ starts again at the month it was on. Over the last year, a month of news took 1.
 Atlantic-CC doesn't record when each page was saved, only which crawl file it is in. We use the time the next
 file was started, so a page can appear later than it should. It appeared earlier than it should for 0.003% of
 pages, by up to two days, when checked against
-[545,450 exact times](https://github.com/findalexli/open-timetravel/blob/v0.1.0/eval/results/atlantic_capture_bound.json).
+[545,450 exact times](https://github.com/findalexli/asof/blob/v0.1.0/eval/results/atlantic_capture_bound.json).
 
 To put the API on the internet from the same machine, see [scripts/serve-public.sh](scripts/serve-public.sh).
 

@@ -2,14 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>open-timetravel: time travel for web search</title>
+<title>asof: time travel for web search</title>
 <meta name="description" content="Search ten years of news as it stood on any past date. Open source, runs on one PC. Every result is a copy of the page saved by then.">
-<link rel="canonical" href="https://lishengzhi.com/open-timetravel/">
+<link rel="canonical" href="https://lishengzhi.com/asof/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lishengzhi.com/open-timetravel/">
+<meta property="og:url" content="https://lishengzhi.com/asof/">
 <meta property="og:title" content="Time travel for web search, open source">
 <meta property="og:description" content="Search ten years of news as it stood on any past date. Open source, runs on one PC. Every result is a copy of the page saved by then.">
-<meta property="og:image" content="https://lishengzhi.com/open-timetravel/og.png">
+<meta property="og:image" content="https://lishengzhi.com/asof/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -120,7 +120,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 @media(prefers-reduced-motion:reduce){.page span,#cutoff{transition:none!important}}
 </style>
 
-<header><span>open-timetravel</span><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/open-timetravel">Source on GitHub</a></header>
+<header><span>asof</span><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">Source on GitHub</a></header>
 
 <main>
 <h1>Time travel for web search</h1>
@@ -150,7 +150,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <table id="compare">
 <thead><tr><th scope="col"></th><th scope="col">How far back</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th><th scope="col">Its own leak check</th></tr></thead>
 <tbody>
-<tr class="us"><th scope="row">open-timetravel</th><td data-l="How far back">August 2016</td><td data-l="Searches">207 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.2% of pages, 200 queries</td></tr>
+<tr class="us"><th scope="row">asof</th><td data-l="How far back">August 2016</td><td data-l="Searches">207 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.2% of pages, 200 queries</td></tr>
 <tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back">365 days</td><td data-l="Searches">Its web index</td><td data-l="1,000 searches">$5</td><td data-l="Leak check"><a href="https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine">0.21 to 0.44% of pages</a>, 3,000 queries</td></tr>
 <tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back">5 months; more on enterprise plans</td><td data-l="Searches">400 billion stored page versions</td><td data-l="1,000 searches">Not published; 100 trial requests</td><td data-l="Leak check">None published</td></tr>
 <tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back">Not stated</td><td data-l="Searches">200 billion web pages</td><td data-l="1,000 searches">$1, access through sales</td><td data-l="Leak check"><a href="https://parallel.ai/blog/parallel-for-model-labs">None confirmed</a> in 224,550 results</td></tr>
@@ -186,14 +186,14 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 
 <h2>Run it</h2>
 <p>This indexes 20,000 news pages from January 2024 and searches them as of January 10. You need <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">Rust</a>.</p>
-<pre>git clone https://github.com/findalexli/open-timetravel
-cd open-timetravel
+<pre>git clone https://github.com/findalexli/asof
+cd asof
 uv sync --extra ingest
 
 uv run asof ingest 2024-01 --limit 20000
 uv run asof search "Federal Reserve interest rates" \
   --as-of 2024-01-10T00:00:00Z --mode index</pre>
-<p>The <a href="https://github.com/findalexli/open-timetravel#readme">README</a> covers the HTTP API and building the full corpus.</p>
+<p>The <a href="https://github.com/findalexli/asof#readme">README</a> covers the HTTP API and building the full corpus.</p>
 
 <h2>What it can’t do</h2>
 <ul>

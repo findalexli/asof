@@ -19,7 +19,7 @@ class Settings(BaseSettings):
 
     # Archives read by /v1/fetch. Request rates are the fastest each host tolerated in December 2026.
     archives: list[str] = ["wikipedia", "commoncrawl", "wayback", "arquivo"]
-    user_agent: str = "asof/0.2 (+https://github.com/findalexli/open-timetravel)"
+    user_agent: str = "asof/0.2 (+https://github.com/findalexli/asof)"
     ipv4_only: bool = False  # for networks where IPv6 lookups hang, such as some WSL setups
     commoncrawl_rps: float = 10
     wayback_rps: float = 2
