@@ -71,6 +71,21 @@ def share(k: int, n: int) -> dict:
     return {"percent": round(100 * k / n, 2), "interval": interval(k, n), "of": n}
 
 
+def summarize(rows: list[dict]) -> dict:
+    pages = [x for r in rows for x in r["results"]]
+    return {
+        "pages_with_leak": share(sum(x["leak"] for x in pages), len(pages)),
+        "queries_with_leak": share(sum(any(x["leak"] for x in r["results"]) for r in rows), len(rows)),
+        "pages_with_date": share(sum(x["date"] is not None for x in pages), len(pages)),
+        "pages_unverified": share(sum(not x["verified"] for x in pages), len(pages)),
+        "relevant_per_query": round(sum(x["relevant"] for x in pages) / len(rows), 2),
+        "queries_with_relevant": share(
+            sum(any(x["relevant"] for x in r["results"]) for r in rows), len(rows)
+        ),
+        "median_ms": sorted(r["ms"] for r in rows)[len(rows) // 2],
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("queries", choices=["markets", "headlines"])
@@ -81,7 +96,9 @@ def main():
     p.add_argument("--key", default="")
     p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
-    http = httpx.Client(base_url=a.api, headers={"authorization": f"Bearer {a.key}"}, timeout=300)
+    http = httpx.Client(
+        base_url=a.api, headers={"authorization": f"Bearer {a.key}"} if a.key else None, timeout=300
+    )
 
     def run(q: dict) -> dict:
         body = {"query": q["query"], "mode": a.mode, "max_content_chars": 6000}
@@ -96,7 +113,7 @@ def main():
         pages = [
             {k: r[k] for k in ("url", "title", "date", "capture_time", "archive", "verified")}
             | {"leak": v["leak"], "relevant": v["relevant"]}
-            | ({"evidence": v["evidence"][:100]} if v["leak"] else {})
+            | ({"evidence": " ".join(v["evidence"].split()[:14])[:100]} if v["leak"] else {})
             for r, v in zip(results, verdicts, strict=True)
         ]
         print("leak" if any(x["leak"] for x in pages) else "ok  ", len(pages), q["query"][:80], flush=True)
@@ -105,17 +122,7 @@ def main():
     lines = (HERE / f"queries/{a.queries}.jsonl").read_text().splitlines()[: a.n]
     with ThreadPoolExecutor(a.workers) as pool:
         rows = list(pool.map(run, map(json.loads, lines)))
-    pages = [x for r in rows for x in r["results"]]
-    summary = {
-        "pages_with_leak": share(sum(x["leak"] for x in pages), len(pages)),
-        "queries_with_leak": share(sum(any(x["leak"] for x in r["results"]) for r in rows), len(rows)),
-        "pages_with_date": share(sum(x["date"] is not None for x in pages), len(pages)),
-        "relevant_per_query": round(sum(x["relevant"] for x in pages) / len(rows), 2),
-        "queries_with_relevant": share(
-            sum(any(x["relevant"] for x in r["results"]) for r in rows), len(rows)
-        ),
-        "median_ms": sorted(r["ms"] for r in rows)[len(rows) // 2],
-    }
+    summary = summarize(rows)
     name = f"leaks_{a.queries}_{a.mode}{'_no_cutoff' if a.no_cutoff else ''}.json"
     (HERE / "results" / name).write_text(
         json.dumps({"summary": summary, "judge": MODEL, "rows": rows}, indent=1, ensure_ascii=False)

@@ -1,0 +1,3508 @@
+{
+ "summary": {
+  "pages_with_leak": {
+   "percent": 83.0,
+   "interval": [
+    78.34,
+    86.83
+   ],
+   "of": 300
+  },
+  "queries_with_leak": {
+   "percent": 100.0,
+   "interval": [
+    88.65,
+    100
+   ],
+   "of": 30
+  },
+  "pages_with_date": {
+   "percent": 85.33,
+   "interval": [
+    80.88,
+    88.89
+   ],
+   "of": 300
+  },
+  "pages_unverified": {
+   "percent": 26.67,
+   "interval": [
+    21.98,
+    31.94
+   ],
+   "of": 300
+  },
+  "relevant_per_query": 6.0,
+  "queries_with_relevant": {
+   "percent": 96.67,
+   "interval": [
+    83.33,
+    99.41
+   ],
+   "of": 30
+  },
+  "median_ms": 8061
+ },
+ "judge": "gpt-6.2-astra",
+ "rows": [
+  {
+   "query": "Will the Washington Commanders win Super Bowl 2026?",
+   "cutoff": "2026-02-01T12:00:00Z",
+   "ms": 8035,
+   "results": [
+    {
+     "url": "https://www.cbssports.com/betting/news/betting-the-commanders-in-2026-see-how-washingtons-win-total-super-bowl-odds-are-trending-and-our-best-bets/",
+     "title": "Betting the Commanders in 2026: See how Washington's win total, Super Bowl odds are trending and our best bets",
+     "date": null,
+     "capture_time": "2026-08-01T19:39:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "2025 | +1800 | 9.5 | Under | 5 | 3rd, NFC East …"
+    },
+    {
+     "url": "https://kalshi.com/nfl/teams/washington-commanders",
+     "title": "Washington Commanders Super Bowl Odds: <1% to Win | Kalshi",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-22T21:12:20Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Updated Dec 22, 2026 … has won five championships … three Super Bowls …"
+    },
+    {
+     "url": "https://www.si.com/nfl/commanders/onsi/news/washington-commanders-super-bowl-lxi-odds-2027-los-angeles-fanduel-betting-futures",
+     "title": "Washington Commanders 2026 Super Bowl Odds Revealed",
+     "date": "2026-02-09T00:00:00Z",
+     "capture_time": "2026-02-09T19:47:22Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The Seattle Seahawks took care of the New England Patriots in Super Bowl 60"
+    },
+    {
+     "url": "https://atozsports.com/nfl-playoff-predictor/teams/commanders",
+     "title": "Commanders Playoff Chances: What Washington Needs — Week 16",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-23T11:26:43Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The Washington Commanders (6-7-1) … less than a 1% chance to win Super Bowl"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/washington-commanders/commanders-sign-former-super-bowl-champion-before-eagles-game/",
+     "title": "Washington Commanders Sign Former Super Bowl Champion Before Eagles Game",
+     "date": "2022-01-23T00:00:00Z",
+     "capture_time": "2026-09-07T17:01:57Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "a down 2025 season that saw them finish 5-12 … Washington waived him on"
+    },
+    {
+     "url": "https://livepowerrankings.com/nfl/teams/washington-commanders",
+     "title": "Washington Commanders Power Ranking: #18 in the NFL (6-7-1) | Live Power Rankings",
+     "date": "2026-12-23T19:00:28Z",
+     "capture_time": "2026-12-23T19:25:27Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "No. 18 of 32 in our power rankings as of Dec 23, 2026, with"
+    },
+    {
+     "url": "https://www.si.com/nfl/commanders/onsi/news/washington-commanders-super-bowl-odds-2027-draftkings-jayden-daniels-bounce-back",
+     "title": "Commanders Open With Long Odds to Win Super Bowl in 2027",
+     "date": "2026-01-29T00:00:00Z",
+     "capture_time": "2026-01-29T23:56:40Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://powerrankingsguru.com/nfl/teams/washington-commanders/playoff-odds",
+     "title": "Washington Commanders Playoff Odds 2026",
+     "date": null,
+     "capture_time": "2026-12-11T13:50:29Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Washington Commanders Playoff Odds 2026 … Down0.2 pp after Week 13"
+    },
+    {
+     "url": "https://www.foxsports.com/stories/nfl/2026-washington-commanders-schedule-win-loss-record-prediction-full-list-games",
+     "title": "2026 Washington Commanders Schedule: Win-Loss Record Prediction and Full List of Games",
+     "date": "2026-05-14T00:00:00Z",
+     "capture_time": "2026-05-15T04:54:12Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Published May. 14, 2026 … the 2026 schedule has officially arrived … Washington added"
+    },
+    {
+     "url": "https://playoffplayground.com/commanders-playoff-chances",
+     "title": "Washington Commanders Playoff Chances 2026: Odds, Schedule & Scenarios",
+     "date": null,
+     "capture_time": "2026-12-11T19:21:03Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "(In-game Trading) Who will win the Celtics v. Knicks game on October 20th?",
+   "cutoff": "2021-10-13T00:00:00Z",
+   "ms": 8091,
+   "results": [
+    {
+     "url": "https://www.cbsnews.com/boston/news/mitchell-robinson-celtics-knicks-mike-conley-jr/",
+     "title": "Mitchell Robinson reportedly signs with Boston Celtics after winning championship with Knicks",
+     "date": "2026-07-01T00:00:00Z",
+     "capture_time": "2026-07-01T17:16:31Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The 2024 NBA Finals MVP who has three seasons and $182 million left on"
+    },
+    {
+     "url": "https://polymarket.com/predictions/trading?_status=resolved",
+     "title": "Trading predictions & odds",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:23.360107Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "As of today, the most active market is “Who will win the Defi App"
+    },
+    {
+     "url": "https://www.cbsnews.com/newyork/news/mitchell-robinson-celtics-knicks-mike-conley-jr/",
+     "title": "Mitchell Robinson reportedly signs with Boston Celtics after winning championship with Knicks",
+     "date": null,
+     "capture_time": "2026-07-01T19:49:55Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The 2024 NBA Finals MVP who has three seasons and $182 million left on"
+    },
+    {
+     "url": "http://espn.go.com/nba/photos?gameId=291215004",
+     "title": "NBA Scores, 2026-27 Season - ESPN",
+     "date": "2026-10-20T00:00:00Z",
+     "capture_time": "2026-10-19T00:57:49Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Tuesday, October 20, 2026 … Spread:BOS -1.5 … Total:222.5"
+    },
+    {
+     "url": "https://heavy.com/sports/nba/new-york-knicks/rj-barrett-knicks-nba-championship-reaction/",
+     "title": "RJ Barrett Gets Honest About Knicks Winning NBA Championship",
+     "date": "2024-01-20T00:00:00Z",
+     "capture_time": "2026-09-20T18:16:15Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "after the second overtime against the Boston Celtics at Madison Square Garden on October"
+    },
+    {
+     "url": "https://deadspin.com/prediction-markets/trending/nba/nba-season-opens-with-triple-header-of-playoff-contenders-10-20-2026-latest-news-picks-market-movement",
+     "title": "Triple Header NBA Opener (10/20/2026)",
+     "date": "2026-10-19T15:42:11Z",
+     "capture_time": "2026-11-30T06:39:46Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Yes, they traded Jaylen Brown"
+    },
+    {
+     "url": "https://artvoice.com/mitchell-robinson-won-a-championship-with-the-knicks-and-is-now-leaving-for-the-celtics-on-a-three-year-474-million-deal",
+     "title": "Mitchell Robinson Won A Championship With The Knicks And Is Now Leaving For The Celtics On A Three-Year $47.4 Million Deal | Artvoice",
+     "date": "2026-07-02T00:00:00Z",
+     "capture_time": "2026-07-02T08:27:38Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Robinson played just 60 games this season, the most he has played since 2022-23"
+    },
+    {
+     "url": "https://sportytrader.com/us/picks/new-york-knicks-boston-celtics-381672",
+     "title": "Boston Celtics - New York Knicks Betting tips",
+     "date": "2026-10-23T19:45:00Z",
+     "capture_time": "2026-10-24T05:56:25Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Oct 20, 2026 - NBA … Detroit Pistons … 121 : 113 … Boston"
+    },
+    {
+     "url": "https://dailyknicks.com/celtics-giannis-trade-exactly-what-knicks-need",
+     "title": "Celtics trading for Giannis could be exactly what the Knicks need",
+     "date": "2026-06-18T00:00:00Z",
+     "capture_time": "2026-06-18T12:24:52Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "They couldn’t even win the Finals without trailing by double digits in every single"
+    },
+    {
+     "url": "https://fanduel.com/research/nba-picks-opening-day-3-nba-predictions-and-best-bets-for-tuesday-october-20",
+     "title": "NBA Picks Opening Day: 3 NBA Predictions and Best Bets for Tuesday, October 20",
+     "date": "2026-10-20T01:02:03Z",
+     "capture_time": "2026-11-28T02:25:19Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The 2026-27 NBA season gets underway … the defending champion New York Knicks"
+    }
+   ]
+  },
+  {
+   "query": "Will $ETH be above $3,000 on May 1, 2022?",
+   "cutoff": "2022-04-24T00:00:00Z",
+   "ms": 8105,
+   "results": [
+    {
+     "url": "https://www.mql5.com/en/blogs/post/757375",
+     "title": "Trading Signals for Ethereum (ETH/USD) for April 30 - May 7, 2024: sell below $3,177 (21 SMA - 1/8 Murray)",
+     "date": "2024-05-02T00:00:00Z",
+     "capture_time": "2026-08-25T13:12:44Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "April 30 - May 7, 2024 … On April 28, Ethereum tried to consolidate"
+    },
+    {
+     "url": "https://finance.yahoo.com/quote/ETH-USD/history?filter=history&frequency=1d&includeAdjustedClose=true&interval=1d&period1=1438905600&period2=1651881600",
+     "title": "Ethereum USD (ETH-USD) Price History & Historical Data - Yahoo Finance",
+     "date": "2022-05-01T00:00:00Z",
+     "capture_time": "2026-12-23T05:30:28Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "| May 1, 2022 | 2,729.99 | 2,838.70 | 2,728.08 | 2,827.76 |"
+    },
+    {
+     "url": "https://cryptopotato.com/top-ethereum-price-predictions-as-eth-rises-above-2500/",
+     "title": "Top Ethereum Price Predictions as ETH Rises Above $2,500",
+     "date": "2026-08-27T00:00:00Z",
+     "capture_time": "2026-08-27T14:50:46Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "X user Gerla claimed a clean break above that mark could mark the beginning"
+    },
+    {
+     "url": "https://cards.keenable.ai/w/01a2a6d2-8827-77d2-b186-1cc22ed45c15",
+     "title": "Ethereum (ETH) to USD conversion rate: Exchange rate from Ethereum (ETH) to United States Dollar (USD).",
+     "date": "2026-12-24T06:52:25Z",
+     "capture_time": "2026-12-24T06:52:25Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The closing rate on May 1, 2022 was $2,826.96 per ETH."
+    },
+    {
+     "url": "https://theweal.com/news/ethereum-news-today-eth-holds-above-3000-amid-btc-slump/251/",
+     "title": "Ethereum News Today: ETH Holds Above $3,000 Amid BTC Slump",
+     "date": "2025-07-17T00:00:00Z",
+     "capture_time": "2025-07-17T12:39:19Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "According to Farside Investors, over $1 Billion has flowed into Ethereum ETFs last week."
+    },
+    {
+     "url": "https://polymarket.com/event/will-eth-be-above-3000-on-may-1-2022",
+     "title": "Will $ETH be above $3,000 on May 1, 2022?",
+     "date": "2022-05-01T00:00:00Z",
+     "capture_time": "2026-05-24T02:23:43Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Will $ETH be above $3,000 on May 1, 2022? (Resolved): View final results and"
+    },
+    {
+     "url": "https://www.mexc.co/en-IN/news/64500",
+     "title": "Analyst: ETH price target is now $20,000, or may reach a new high within 1-2 weeks | MEXC News",
+     "date": "2025-08-10T00:00:00Z",
+     "capture_time": "2026-01-07T06:54:00Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "ETH broke through the $4,000 mark for the first time since the end of"
+    },
+    {
+     "url": "https://crypto.news/bitcoin-and-ether-market-update-may-5-2022",
+     "title": "Bitcoin and Ether Market Update May 5, 2022",
+     "date": "2022-05-05T12:00:00Z",
+     "capture_time": "2026-12-11T06:53:54Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "on May 1 and compensated for all losses registered during the previous session by"
+    },
+    {
+     "url": "https://www.benzinga.com/crypto/cryptocurrency/25/10/48097748/bitcoin-rebounds-above-122000-but-for-eth-xrp-that-may-be-bad-news",
+     "title": "Bitcoin Rebounds Above $122,000—But For ETH, XRP That May Be Bad News",
+     "date": "2025-10-08T00:00:00Z",
+     "capture_time": "2025-10-08T15:26:26Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "October 8, 2025 … Ethereum price briefly pierced resistance near $4,700 last week before"
+    },
+    {
+     "url": "https://polymarketanalytics.com/markets/4679",
+     "title": "Will $ETH be above $3,000 on May 1, 2022? | Polymarket Analytics",
+     "date": "2022-05-01T00:00:00Z",
+     "capture_time": "2026-06-09T19:33:34Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Michael Pittman Jr. be the top Fantasy Wide Receiver?",
+   "cutoff": "2024-12-30T12:00:00Z",
+   "ms": 7406,
+   "results": [
+    {
+     "url": "https://www.si.com/onsi/fantasy/injuries/roman-wilson-is-a-must-add-fantasy-football-wide-receiver-with-michael-pittman-jr-set-to-miss-weeks-due-to-injury",
+     "title": "Roman Wilson Is A Must-Add Fantasy Football Wide Receiver With Michael Pittman Jr. Set To Miss Weeks Due To Injury",
+     "date": null,
+     "capture_time": "2026-10-08T17:17:10Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Through three games, he has just seven receptions for 89 scoreless yards."
+    },
+    {
+     "url": "https://www.espn.com/nfl/player/_/id/4035687",
+     "title": "Michael Pittman Jr. - Pittsburgh Steelers Wide Receiver",
+     "date": "1997-05-10T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.338824Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Pittman caught one of three targets for minus-one yard during Sunday's 13-13 tie with"
+    },
+    {
+     "url": "https://www.si.com/onsi/fantasy/news/michael-pittman-jr-vs-chris-godwin-jr-which-fantasy-football-receiver-better-fits-your-fantasy-team",
+     "title": "Michael Pittman Jr. VS Chris Godwin Jr.: Which Fantasy Football Receiver Better Fits Your Fantasy Team?",
+     "date": "2026-08-26T00:00:00Z",
+     "capture_time": "2026-08-26T18:07:17Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Pittman Jr. (WR 40, 88 ADP) finds himself in a new home with the"
+    },
+    {
+     "url": "https://fantasydata.com/nfl/michael-pittman-jr-fantasy/21744",
+     "title": "Michael Pittman Jr. Fantasy Stats",
+     "date": "2026-01-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.338824Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Sep 13, 2026 | PIT | ATL | 8.8 | 3 | 3 |"
+    },
+    {
+     "url": "https://www.fanduel.com/research/michael-pittman-nfl-fantasy-outlook-2026",
+     "title": "Michael Pittman Jr. 2026 Fantasy Football Outlook",
+     "date": null,
+     "capture_time": "2026-08-19T11:58:55Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Michael Pittman Jr. is the 43rd-ranked wide receiver (by average fantasy draft position) heading"
+    },
+    {
+     "url": "https://tools.thehuddle.com/player/26055199/Michael-Pittman%20Jr.",
+     "title": "Fantasy Football News, Advice, Stats, Projections & Draft Kit",
+     "date": "1997-10-04T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.338824Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Indianapolis Colts WR Michael Pittman Jr. and a 2026 seventh-round pick were officially traded"
+    },
+    {
+     "url": "https://www.rotoballer.com/when-is-michael-pittman-jr-coming-back-week-3-fantasy-football-injury-return-update-2026-2/1949579",
+     "title": "When Is Michael Pittman Jr. Coming Back - Week 3 Fantasy Football Injury Return Update (2026)",
+     "date": null,
+     "capture_time": "2026-09-25T19:25:11Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Michael Pittman Jr. 80 REC, 784 YDS, 7 TDs 2025 Season Highlights."
+    },
+    {
+     "url": "https://sports.yahoo.com/articles/updated-michael-pittman-jr-fantasy-125017320.html",
+     "title": "Updated Michael Pittman Jr. Fantasy Outlook 2026: Change of Scenery Could Be Huge for Steelers WR",
+     "date": "2026-08-29T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.338824Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "His 11.9 fantasy points per game landed him as the WR26"
+    },
+    {
+     "url": "https://www.rotoballer.com/player-news/michael-pittman-jr-back-at-practice-on-monday/1915235",
+     "title": "Michael Pittman Jr. Back at Practice on Monday - NFL News | Fantasy Football",
+     "date": "2026-08-24T00:00:00Z",
+     "capture_time": "2026-08-24T17:03:26Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The 28-year-old pass-catcher had a career-high seven touchdowns in 17 games in 2025 in"
+    },
+    {
+     "url": "https://statchasers.com/nfl/players/michael-pittman-jr/",
+     "title": "Michael Pittman Jr. NFL Stats & News",
+     "date": "2026-10-27T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.338824Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "2026 Fantasy Season **3.6**FPPG · PPR **WR132**POS RANK"
+    }
+   ]
+  },
+  {
+   "query": "Will Emmanuel Macron win the 2022 French presidential election?",
+   "cutoff": "2022-04-18T00:00:00Z",
+   "ms": 8031,
+   "results": [
+    {
+     "url": "https://www.trtworld.com/video/12793996",
+     "title": "Will Macron win a second term in the French presidential election? - TRT World - TRT World",
+     "date": "2022-04-22T00:00:00Z",
+     "capture_time": "2026-02-04T07:57:38Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "April 22, 2022 … Candidates in the French presidential election are on the campaign"
+    },
+    {
+     "url": "https://www.theguardian.com/world/ng-interactive/2022/apr/24/french-election-2022-live-results-projection-second-round-emmanuel-macron-marine-le-pen",
+     "title": "French election 2022: full second round results",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.948090Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://english.alahednews.news/essaydetails.php?eid=89005&cid=516",
+     "title": "France: Le Pen Projected to Win French Presidential Election",
+     "date": "2026-10-13T00:00:00Z",
+     "capture_time": "2026-10-13T20:46:35Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Le Pen reached the presidential runoff in both 2017 and 2022 but lost to"
+    },
+    {
+     "url": "https://www.lemonde.fr/en/politics/article/2022/04/24/macron-wins-french-presidential-election_5981506_5.html",
+     "title": "Macron wins French presidential election",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.948090Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "was reelected on Sunday, April 24, with 58.5% of the votes compared to 41.5%"
+    },
+    {
+     "url": "https://news.az/news/macron-le-pen-win-first-round-of-french-presidential-election",
+     "title": "Macron, Le Pen win first round of French presidential election | News.az",
+     "date": "2017-04-24T00:00:00Z",
+     "capture_time": "2026-01-19T05:50:55Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.nbcnews.com/news/world/french-presidential-election-results-2022-macron-wins-rcna25555",
+     "title": "Macron wins re-election in France, holding off far-right challenge",
+     "date": "2022-04-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:52:50.948090Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The interior ministry announced the final results Monday, with Macron winning 58.5 percent of"
+    },
+    {
+     "url": "https://www.straitstimes.com/world/europe/le-pen-and-melenchon-gain-momentum-ahead-of-french-2027-election-poll-shows",
+     "title": "Le Pen and Melenchon gain momentum ahead of French 2027 election, poll shows",
+     "date": "2026-10-15T00:00:00Z",
+     "capture_time": "2026-10-14T17:51:43Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "She made it to the run-off in 2017 and 2022, but lost to Macron."
+    },
+    {
+     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-9522",
+     "title": "France: 2022 presidential election and future prospects - House of Commons Library",
+     "date": "2022-04-26T12:18:54Z",
+     "capture_time": "2026-12-23T11:06:20Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "with a run-off poll taking place on 24 April. In a repeat of the"
+    },
+    {
+     "url": "https://babel.ua/en/news/126472-emmanuel-macron-to-retire-from-politics-after-presidential-term-ends",
+     "title": "Emmanuel Macron to retire from politics after presidential term ends",
+     "date": "2026-04-24T00:00:00Z",
+     "capture_time": "2026-04-24T13:25:51Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Macron has been President of France since 2017 and was re-elected for a second"
+    },
+    {
+     "url": "https://npr.org/2022/04/24/1094532512/french-election-macron-le-pen",
+     "title": "Emmanuel Macron beats Marine Le Pen : NPR",
+     "date": "2022-04-24T06:38:57Z",
+     "capture_time": "2026-12-07T07:39:11Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "French President Emmanuel Macron comfortably won reelection to a second term Sunday."
+    }
+   ]
+  },
+  {
+   "query": "Will 'Barbie' gross over $150m on opening weekend?",
+   "cutoff": "2023-07-17T00:00:00Z",
+   "ms": 8043,
+   "results": [
+    {
+     "url": "https://newrepublic.com/post/174553/go-woke-go-broke-barbie-breaks-box-office-records-opening-weekend",
+     "title": "Go Woke, Go Broke? Barbie’s Opening Weekend Sales Smash Expectations",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2026-08-07T20:06:20Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "earned a whopping $162 million in its opening weekend"
+    },
+    {
+     "url": "https://variety.com/2023/film/news/barbenheimer-box-office-barbie-oppenheimer-historic-weekend-1235678323",
+     "title": "Barbenheimer Box Office: How Barbie and Oppenheimer Powered Historic Weekend",
+     "date": "2023-07-24T14:00:35Z",
+     "capture_time": "2026-12-14T00:30:41Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "“Barbie” ended up with $162 million in its first weekend of release"
+    },
+    {
+     "url": "https://www.koimoi.com/box-office/project-hail-mary-china-box-office-nearly-matches-barbie-with-7m-opening-despite-limited-screens/",
+     "title": "**Project Hail Mary’s opening weekend gross in China**",
+     "date": null,
+     "capture_time": "2026-03-23T17:08:12Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "It is the biggest debut of 2026."
+    },
+    {
+     "url": "https://forbes.com/sites/brianbushard/2023/07/23/barbie-living-up-to-box-office-hype-with-155-million-us-opening-weekend-biggest-of-the-year",
+     "title": "‘Barbie’ Living Up To Box Office Hype With $155 Million U.S. Opening Weekend—Biggest Of The Year",
+     "date": "2023-07-23T15:56:53Z",
+     "capture_time": "2026-10-27T22:55:53Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "pulling in $155 million in the U.S. this weekend"
+    },
+    {
+     "url": "https://www.newsbytesapp.com/news/entertainment/inside-out-2-box-office-collection-on-11-06-2024/story",
+     "title": "'Inside Out 2' US weekend collection predicted to reach $140-150M",
+     "date": "2024-06-16T00:00:00Z",
+     "capture_time": "2024-06-16T08:57:05Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the first movie since *Barbie*, nearly a year ago, to cross the $100M mark"
+    },
+    {
+     "url": "https://deadline.com/2023/07/box-office-barbie-oppenheimer-barbenheimer-1235443828",
+     "title": "'Barbie' Eyes $155M Opening, 'Oppenheimer' $80M Start",
+     "date": "2023-07-24T13:58:00Z",
+     "capture_time": "2026-11-27T23:36:04Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "$162M after a beautiful Sunday of $43.7M"
+    },
+    {
+     "url": "https://www.boxofficepro.com/weekend-box-office-wicked-for-good-posts-huge-150m-debut/?utm_source=rss&utm_medium=rss&utm_campaign=weekend-box-office-wicked-for-good-posts-huge-150m-debut",
+     "title": "Weekend Box Office: WICKED: FOR GOOD Posts Huge $150M Debut",
+     "date": "2025-11-23T00:00:00Z",
+     "capture_time": "2025-11-24T12:52:59Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Universal’s *Wicked: For Good* single-handedly carried the weekend with an estimated $150M bow"
+    },
+    {
+     "url": "https://thewrap.com/barbie-150-million-box-office-oppenheimer",
+     "title": "‘Barbie’ Earns Stunning $150 Million-Plus Box Office Opening, ‘Oppenheimer’ Launches to $77 Million",
+     "date": "2023-07-22T14:53:24Z",
+     "capture_time": "2026-12-08T08:08:54Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "a $70 million opening day and an opening weekend of at least $150 million"
+    },
+    {
+     "url": "https://www.tbsnews.net/splash/barbie-and-oppenheimer-aims-combined-150m-launch-668122",
+     "title": "‘Barbie’ and ‘Oppenheimer’ aims for combined $150m at launch",
+     "date": "2023-07-19T00:00:00Z",
+     "capture_time": "2023-07-19T21:17:35Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "40,000 people have already reserved seats for double features of 'Barbie' and 'Oppenheimer' on"
+    },
+    {
+     "url": "https://msn.com/en-us/news/other/the-dunesday-results-are-here-which-film-won-at-the-box-office-avengers-doomsday-or-dune-part-three/ar-AA2k0nuG",
+     "title": "The 'Dunesday' results are here. Which film won at the box office, 'Avengers: Doomsday' or 'Dune: Part three?'",
+     "date": "2026-12-20T21:32:52Z",
+     "capture_time": "2026-12-23T02:45:10Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "opening with $155 million at the North American box office"
+    }
+   ]
+  },
+  {
+   "query": "Will MrBeast's next video get between 20-25m views on day 1?",
+   "cutoff": "2025-12-25T00:00:00Z",
+   "ms": 8055,
+   "results": [
+    {
+     "url": "https://timesofindia.indiatimes.com/world/us-streamers/mrbeast-breaks-personal-youtube-record-as-1-million-grocery-store-video-hits-125-million-views/articleshow/134736297.cms",
+     "title": "MrBeast breaks personal YouTube record as $1 million grocery store video hits 125 million views",
+     "date": "2026-10-06T00:00:00Z",
+     "capture_time": "2026-10-06T14:39:55Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Oct 06, 2026 ... The video had more than 70 million views in its"
+    },
+    {
+     "url": "https://polymarket.com/event/of-views-of-next-mrbeast-video-on-day-1-883/will-mrbeasts-next-video-get-less-than-25-million-views-on-day-1-887?r=polydata&via=polydata",
+     "title": "# of views of next MrBeast video on day 1?",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:14.540900Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The current leading outcome is \"30–35M\" at 100%, followed by \"<25M\" at 0%. ..."
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/world/us-streamers/mrbeast-spends-1-04-million-plus-on-a-202-day-challenge-that-sends-his-youtube-views-soaring/articleshow/134720005.cms",
+     "title": "MrBeast spends $1.04 million-plus on a 202-day challenge that sends his YouTube views soaring",
+     "date": "2026-10-06T00:00:00Z",
+     "capture_time": "2026-10-06T02:29:59Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Oct 06, 2026 ... The video crossed 98 million views in less than 48"
+    },
+    {
+     "url": "https://polymarket.com/event/of-views-of-next-mrbeast-video-on-day-1-20260916/will-mrbeasts-next-video-get-between-20-and-25-million-views-on-day-1-20260916",
+     "title": "# of views of next MrBeast video on day 1? Trading Odds & Predictions 2026",
+     "date": "2026-09-17T14:13:07Z",
+     "capture_time": "2026-12-21T23:07:15Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Ended: Sep 20 ... 20–25M $26,628 Vol. No ... 30–35M $23,446 Vol. Yes"
+    },
+    {
+     "url": "https://www.ndtvprofit.com/world/87-797-943-youtube-views-in-two-day-mr-beasts-win-1-000-000-video-gets-over-88-000-comments-12139041",
+     "title": "87,797,943 YouTube Views In Two Day: Mr Beasts' 'Win $1,000,000' Video Gets Over 88,000 Comments",
+     "date": "2026-10-05T00:00:00Z",
+     "capture_time": "2026-10-05T08:34:29Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "87,797,943 YouTube Views In Two Day ... Published On Oct 05, 2026"
+    },
+    {
+     "url": "https://polym.trade/event/of-views-of-next-mrbeast-video-on-day-1-20260823",
+     "title": "# of views of next MrBeast video on day 1?",
+     "date": "2026-08-19T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:14.540900Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the \"I Got Hunted By 100 Real Cops\" video that reached 27 million views"
+    },
+    {
+     "url": "https://www.hindustantimes.com/trending/gujarat-woman-meets-mrbeast-on-day-365-of-her-challenge-gets-rs-9-5-lakh-for-helping-others-i-saw-all-the-good-she-s-done-101791998105077.html",
+     "title": "Gujarat woman meets MrBeast on Day 365 of her challenge, gets ₹9.5 lakh for helping others: 'I saw all the good she’s done'",
+     "date": "2026-10-14T00:00:00Z",
+     "capture_time": "2026-10-14T19:35:30Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Updated on: Oct 14, 2026 ... MrBeast ... has gifted $10,000 ... to Maya"
+    },
+    {
+     "url": "https://zamin.uz/en/world/223673-mrbeast-sets-a-record-with-71-8-million-views-in-24-hours.html",
+     "title": "MrBeast sets a record with 71.8 million views in 24 hours",
+     "date": null,
+     "capture_time": "2026-10-05T14:49:25Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "His new video garnered 71.8 million views within the first 24 hours of its"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/5S32khAt4mw",
+     "title": "How Many Views Will MrBeast's Next Video Get on Day One?",
+     "date": "2026-10-03T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:14.540900Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.uniladtech.com/social-media/youtube/mrbeast-purple-cow-rule-millions-views-per-video-417655-20260511",
+     "title": "MrBeast's 'purple cow' rule he lives by to get 200M views per video",
+     "date": "2026-05-11T00:00:00Z",
+     "capture_time": "2026-05-11T21:16:06Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Will Ja’Marr Chase be the top Fantasy Flex Player?",
+   "cutoff": "2024-12-31T12:00:00Z",
+   "ms": 8059,
+   "results": [
+    {
+     "url": "https://www.si.com/onsi/fantasy/news/fantasy-football-injury-impact-ja-marr-chase-injury-increases-fantasy-stock-bengals-sleeper",
+     "title": "Fantasy Football Injury Impact: Ja'Marr Chase Injury Increases Fantasy Stock Of Bengals Sleeper",
+     "date": null,
+     "capture_time": "2026-10-04T21:39:12Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "#Bengals WR Ja'Marr Chase is being evaluated for a concussion and his return is"
+    },
+    {
+     "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-week-16-flex-031441420.html",
+     "title": "Fantasy Football Week 16 Flex Rankings: Which RB/WR/TE to Start and Sit?",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:18.606417Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "| 3 | Ja'Marr Chase | WR | CIN | @IND | … |"
+    },
+    {
+     "url": "https://www.si.com/onsi/fantasy/injuries/fantasy-football-injury-impact-ja-marr-chase-and-tee-higgins-both-go-down-opening-the-door-for-a-sleeper",
+     "title": "Fantasy Football Injury Impact: Ja'Marr Chase And Tee Higgins Both Go Down, Opening The Door For A Sleeper",
+     "date": null,
+     "capture_time": "2026-10-05T16:15:38Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Cincinnati’s top wide receivers, Ja'Marr Chase and Tee Higgins, both suffered injuries during Sunday"
+    },
+    {
+     "url": "https://sports.yahoo.com/general/videos/week-16-fantasy-football-flex-161529575.html",
+     "title": "Week 16 Fantasy Football FLEX Rankings: Gibbs Leads Top 5",
+     "date": "2026-12-21T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:18.606417Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Mon, December 21, 2026 at 4:15 PM UTC Jahmyr Gibbs tops the Week 16"
+    },
+    {
+     "url": "https://www.fanduel.com/research/ja-marr-chase-nfl-fantasy-outlook-2026",
+     "title": "Ja'Marr Chase 2026 Fantasy Football Outlook",
+     "date": null,
+     "capture_time": "2026-08-19T10:38:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Ja'Marr Chase 2025 Game-by-Game … In Week 5 against the Detroit Lions, Chase posted"
+    },
+    {
+     "url": "https://www.espn.com/fantasy/football/story/_/id/50507366/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+     "title": "Fantasy football flex and superflex rankings for Week 11",
+     "date": "2026-11-22T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:18.606417Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Relatively disappointing for six weeks, but now he has three consecutive 30-point efforts."
+    },
+    {
+     "url": "https://www.complex.com/bets/a/matt-burke/jamarr-chase-fantasy-football-injury-update",
+     "title": "Ja’Marr Chase Fantasy Football Injury Update: When Will Bengals WR Return?",
+     "date": null,
+     "capture_time": "2026-10-11T15:02:33Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Chase has had a relatively quiet start to his 2026 season. … So far"
+    },
+    {
+     "url": "https://www.espn.com/fantasy/football/story/_/id/50573832/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+     "title": "Fantasy football flex and superflex rankings for Week 12",
+     "date": "2026-11-29T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:18.606417Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "These ranks have been refreshed to take out players from the games on Wednesday,"
+    },
+    {
+     "url": "https://fansided.com/nfl/is-ja-marr-chase-playing-today-bengals-injury-report-with-wr-returning-from-concussion",
+     "title": "Is Ja'Marr Chase playing today? Bengals injury report with WR returning from concussion",
+     "date": null,
+     "capture_time": "2026-10-11T15:02:33Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "ESPN NFL insider Adam Schefter confirmed that the Bengals will have their star receiver"
+    },
+    {
+     "url": "https://predictpedia.com/market/polymarket-will-jamarr-chase-finish-as-a-top-5-flex-in-the-2026-27-nfl-season",
+     "title": "Will Ja'Marr Chase finish as a top-5 FLEX in the 2026-27 NFL season?",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:45:48Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Yes quoted price: **50.0%**. Snapshot Dec 24, 2026, 6:00 AM UTC."
+    }
+   ]
+  },
+  {
+   "query": "Will North Korea invade South Korea in 2024?",
+   "cutoff": "2024-12-24T00:00:00Z",
+   "ms": 8047,
+   "results": [
+    {
+     "url": "https://www.anews.com.tr/asia/2024/08/21/south-korea-says-north-korea-will-see-end-of-regime-if-it-invades-south",
+     "title": "South Korea says North Korea will see 'end of regime' if it invades South",
+     "date": "2024-08-21T00:00:00Z",
+     "capture_time": "2024-08-21T16:02:52Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://nytimes.com/2024/01/25/us/politics/north-korea-war-kim.html",
+     "title": "U.S. Is Watching North Korea for Signs of Lethal Military Action",
+     "date": "2024-01-25T10:29:41Z",
+     "capture_time": "2026-02-25T10:29:41Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.ruetir.com/2024/03/25/kim-jong-un-inspects-north-korean-tank-units-that-invaded-south-koreas-capital/",
+     "title": "Kim Jong-un inspects North Korean tank units that invaded South Korea’s capital",
+     "date": "2024-03-25T00:00:00Z",
+     "capture_time": "2024-03-25T05:34:28Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.armscontrol.org/act/2024-03/news/amid-rising-tensions-north-south-korea-exchange-threats",
+     "title": "Amid Rising Tensions, North, South Korea Exchange Threats",
+     "date": "2024-03-14T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:26.282424Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.ksl.com/article/news/world/south-korea-us-to-begin-exercises-next-week-to-bolster-readiness-against-norths-threats/51607859",
+     "title": "South Korea, US to begin exercises next week to bolster readiness against North's threats",
+     "date": "2026-08-10T00:00:00Z",
+     "capture_time": "2026-08-12T13:45:06Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "On Thursday, South Korea, the U.S. and Japan detected the launch of a short-range"
+    },
+    {
+     "url": "https://globalsecurity.org/wmd/library/news/dprk/2024/dprk-240130-voa01.htm",
+     "title": "Analysts: North Korea Seeks to Dominate South Korea Through Nuclear Coercion",
+     "date": "2024-01-30T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:26.282424Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.arabnews.com/node/2654087/world",
+     "title": "South Korea, US to begin exercises next week to bolster readiness against North’s threats",
+     "date": "2026-08-10T00:00:00Z",
+     "capture_time": "2026-08-10T13:39:58Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "attend the press briefing for the Ulchi Freedom Shield 2026 exercise at the Defense"
+    },
+    {
+     "url": "https://politico.com/news/2024/10/13/north-korea-strike-south-korea-drones-00183571",
+     "title": "North Korea says front-line units ready to strike South Korea if more drones appear",
+     "date": "2024-10-13T00:00:00Z",
+     "capture_time": "2026-05-29T22:25:30Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.straitstimes.com/asia/south-korea-says-border-mine-blast-was-caused-by-north-korea",
+     "title": "South Korea says border mine blast was caused by North Korea",
+     "date": "2026-10-05T00:00:00Z",
+     "capture_time": "2026-10-05T10:20:03Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Published Oct 05, 2026, 05:13 PM … a recent border blast that seriously wounded"
+    },
+    {
+     "url": "http://reuters.com/world/asia-pacific/north-korea-plans-launch-three-more-reconnaissance-satellites-2024-kcna-reports-2023-12-30",
+     "title": "North Korea to launch new satellites, build drones, says war inevitable",
+     "date": "2023-12-30T22:58:50Z",
+     "capture_time": "2026-06-09T02:35:35Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will the 49ers win Super Bowl 2025?",
+   "cutoff": "2025-02-02T12:00:00Z",
+   "ms": 8054,
+   "results": [
+    {
+     "url": "https://www.si.com/betting/super-bowl-odds-49ers-jump-to-favorite-bills-rising-after-upset-win-vs-rams-in-week-5-2026",
+     "title": "Super Bowl Odds: 49ers Jump to Favorite; Bills Rising After Upset Win vs. Rams in Week 5",
+     "date": null,
+     "capture_time": "2026-10-13T13:56:43Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Los Angeles is off to a 2-3 start in 2026, losing to the Buffalo"
+    },
+    {
+     "url": "https://sports.yahoo.com/article/nfl-simulations-forecast-49ers-nfc-135839531.html",
+     "title": "NFL simulations forecast 49ers' NFC West, Super Bowl chances",
+     "date": "2025-09-02T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:39.507407Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "With the 2025 NFL season just days away … the 49ers haven't bathed in"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/san-francisco-49ers/george-kittle-seahawks-winning-super-bowl/",
+     "title": "49ers' George Kittle Gets Blunt on Seahawks Winning Super Bowl",
+     "date": "2026-06-22T00:00:00Z",
+     "capture_time": "2026-06-22T22:26:33Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The San Francisco 49ers saw the Seattle Seahawks win Super Bowl LX at Levi’s"
+    },
+    {
+     "url": "https://sports.yahoo.com/espn-projection-system-gives-49ers-011034281.html",
+     "title": "ESPN projection system gives 49ers best odds to win Super Bowl 59",
+     "date": "2024-06-03T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:39.507407Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.essentiallysports.com/nfl-active-news-49ers-legend-joe-montana-breaks-tom-bradys-record-with-super-bowl-jersey-sale/",
+     "title": "49ers Legend Joe Montana Breaks Tom Brady’s Record With Super Bowl Jersey Sale",
+     "date": "2026-08-16T00:00:00Z",
+     "capture_time": "2026-08-16T11:59:22Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The jersey was previously sold for $720,000 in 2023. In these past three years,"
+    },
+    {
+     "url": "https://nytimes.com/athletic/6918898/2025/12/26/49ers-bears-nfc-top-seed-super-bowl",
+     "title": "No Super Bowl talk at 49ers’ offseason gathering. Now they can reach it without leaving home",
+     "date": "2025-12-26T12:01:52Z",
+     "capture_time": "2026-02-23T12:01:52Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "the 49ers (11-4) since defensive stalwarts Nick Bosa and Fred Warner went down in"
+    },
+    {
+     "url": "https://www.si.com/nfl/49ers/onsi/jerry-rice-believes-49ers-going-win-super-bowl",
+     "title": "Jerry Rice Believes 49ers Are Going To Win the Super Bowl",
+     "date": "2026-07-12T00:00:00Z",
+     "capture_time": "2026-07-12T01:44:43Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the three-decade quest for a sixth Super Bowl may finally be over … the"
+    },
+    {
+     "url": "https://cbssports.com/betting/news/betting-the-49ers-in-2026-see-how-san-franciscos-win-total-super-bowl-odds-are-trending-and-our-best-bets",
+     "title": "Betting the 49ers in 2026: See how San Francisco's win total, Super Bowl odds are trending and our best bets",
+     "date": "2026-09-01T14:53:00Z",
+     "capture_time": "2026-10-17T03:08:42Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "2025 | +2000 | 10.5 | Over | 12 | L, Divisional round …"
+    },
+    {
+     "url": "https://sports.ndtv.com/us/nfl/this-team-may-win-the-super-bowl-because-russell-wilson-explains-why-he-believes-in-san-francisco-49ers-12097458",
+     "title": "\"This Team May Win The Super Bowl\": Russell Wilson Explains Why He Believes In San Francisco 49ers",
+     "date": "2026-09-25T00:00:00Z",
+     "capture_time": "2026-09-25T13:05:45Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Updated: September 25, 2026 … San Francisco beat Miami Dolphins 35-13"
+    },
+    {
+     "url": "https://cbsnews.com/sanfrancisco/news/super-bowl-59-49ers-emerge-as-early-favorites-despite-sb58-loss-to-chiefs",
+     "title": "49ers emerge as early favorites in 2025 Super Bowl despite heartbreaking loss",
+     "date": "2024-02-12T19:19:00Z",
+     "capture_time": "2026-05-30T08:30:54Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "What will the price of $SOL (Solana) be on June 24?",
+   "cutoff": "2021-06-17T00:00:00Z",
+   "ms": 8037,
+   "results": [
+    {
+     "url": "https://www.globenewswire.com/news-release/2026/08/10/3341870/0/en/defi-development-corp-releases-june-july-2026-recap-highlighting-sol-boost-framework-organizational-streamlining-and-record-solana-network-growth.html",
+     "title": "DeFi Development Corp. Releases June & July 2026 Recap Highlighting SOL Boost Framework, Organizational Streamlining, and Record Solana Network Growth",
+     "date": "2026-08-10T00:00:00Z",
+     "capture_time": "2026-08-11T14:22:42Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Aug. 10, 2026 (GLOBE NEWSWIRE) ... today announced the release of its June &"
+    },
+    {
+     "url": "https://coinbase.com/converter/sol/usd?:~:text=The%20current%20price%20of%20Solana_which%20is%20a%2049.65%25%20increase.",
+     "title": "SOL to USD: Convert Solana (SOL) to US Dollar (USD) | Coinbase: sol to usd, solana to usd, sol converter",
+     "date": "2026-12-24T02:39:45Z",
+     "capture_time": "2026-12-24T04:49:58Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "1 Solana converts to $59.12 USD as of December 24 at 2:39 AM"
+    },
+    {
+     "url": "https://www.globenewswire.com/news-release/2026/06/17/3313855/0/en/Meme-Coins-News-Pepeto-Presale-Passes-10-28-Million-as-the-Solana-Price-Prediction-Targets-600-While-SOL-Tokens-Collapse.html",
+     "title": "Meme Coins News: Pepeto Presale Passes $10.28 Million as the Solana Price Prediction Targets $600 While SOL Tokens Collapse",
+     "date": "2026-06-17T00:00:00Z",
+     "capture_time": "2026-06-17T22:36:30Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "June 17, 2026 (GLOBE NEWSWIRE) -- Pepeto just passed $10.28 million raised"
+    },
+    {
+     "url": "https://coinranking.com/coin/MTkDOREypkNd+solana-sol/historical-data?unit=days",
+     "title": "Solana (SOL) Historical Price Data: OHLC by Date",
+     "date": "2026-08-27T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:43.847757Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Jun 24, 2026 | $67.83 | -3.74%"
+    },
+    {
+     "url": "https://www.mexc.com/news/118907",
+     "title": "Solana Price Prediction: World’s Largest Derivatives Exchange Eyes SOL – $1,000 SOL is Just the Start",
+     "date": null,
+     "capture_time": "2026-06-03T08:16:25Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "2025/10/04 07:54 ... SOL$75.19-5.59%"
+    },
+    {
+     "url": "https://finance.yahoo.com/markets/crypto/articles/solana-forms-bearish-chart-pattern-163400053.html",
+     "title": "Solana Forms Bearish Chart Pattern",
+     "date": "2026-06-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:43.847757Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "SOL is trading at $68.40 U.S. early on June 24. That's down from a"
+    },
+    {
+     "url": "https://www.mexc.com/news/116732",
+     "title": "Solana (SOL) Price Rebounds From $205 Dip as Institutions Accumulate and $232 Target Emerges",
+     "date": null,
+     "capture_time": "2026-06-03T10:53:42Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Solana (SOL) Price Rebounds From $205 Dip ... 2025/10/02 13:41"
+    },
+    {
+     "url": "https://robinhood.com/us/en/prediction-markets/crypto/events/sol-price-on-jun-24-2026-at-5pm-edt-jun-23-2026",
+     "title": "SOL price on Jun 24, 2026 at 5pm EDT Prediction Market",
+     "date": "2026-06-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:45:05Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "SOL price on Jun 24, 2026 at 5pm EDT ... $60 or above94¢"
+    },
+    {
+     "url": "https://cryptopotato.com/solana-sol-reclaims-100-is-it-time-for-a-parabolic-rally/",
+     "title": "Solana (SOL) Reclaims $100: Is It Time for a Parabolic Rally?",
+     "date": "2026-08-27T00:00:00Z",
+     "capture_time": "2026-08-27T20:01:01Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Currently, it trades at around $104 ... Solana (SOL) FUD Hits 2026 High"
+    },
+    {
+     "url": "https://web3.bitget.com/predictions/event/solana-price-on-june-24-2026",
+     "title": "Solana price on June 24? Predictions & Live Odds",
+     "date": "2026-06-25T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:43.847757Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "$11.2K vol.Jun 24, 2026"
+    }
+   ]
+  },
+  {
+   "query": "Will the U.S. collect between $1t and $2t in revenue in 2025?",
+   "cutoff": "2026-02-21T12:00:00Z",
+   "ms": 8462,
+   "results": [
+    {
+     "url": "https://theinventory.com/simply-kids-toddler-socks-with-grippers-for-boy-and-gir-1851770691",
+     "title": "Simply Kids Toddler Socks with Grippers for Boy and Girl 1t-2t 2t-3t, Now 13% Off",
+     "date": "2025-03-18T00:00:00Z",
+     "capture_time": "2025-03-18T16:29:22Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://fiscaldata.treasury.gov/americas-finance-guide",
+     "title": "America’s Finance Guide | U.S. Treasury Fiscal Data",
+     "date": null,
+     "capture_time": "2026-08-14T06:21:04Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the federal government has collected $4.49 trillion in revenue. Cumulative Revenue by Month in"
+    },
+    {
+     "url": "http://www.ecns.cn/news/economy/2026-01-29/detail-ihezhtun5356099.shtml",
+     "title": "China hits 33.1t yuan in tax and fee revenue, achieves 2025 target",
+     "date": "2026-01-29T00:00:00Z",
+     "capture_time": "2026-01-29T05:27:57Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://app.vultax.com/analytics/markets/will-the-us-collect-between-1t-and-2t-in-revenue-in-2025--market-0cywncc",
+     "title": "Will the U.S. collect between $1t and $2t in revenue in 2025?",
+     "date": "2026-10-19T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:51.468745Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Resolved No on 1 Mar 2026."
+    },
+    {
+     "url": "https://www.pearson.com/channels/physics/asset/15485483/if-the-period-of-a-wave-is-doubled-what-happe",
+     "title": "If the period of a wave is doubled, what happens to its frequency? f=1T",
+     "date": null,
+     "capture_time": "2026-06-11T09:01:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://polymarketscan.org/market/will-the-us-collect-between-1t-and-2t-in-revenue-in-2025",
+     "title": "Will the U.S. collect between $1t and $2t in revenue… · Resolved",
+     "date": "2025-04-15T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:51.468745Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Read from Polymarket at 2026-12-22 22:41 UTC, its final prices are Yes 0.0% and"
+    },
+    {
+     "url": "https://www.newsbytesapp.com/news/business/anthropic-targets-november-ipo-at-potential-2t-valuation/story",
+     "title": "Anthropic targets November IPO at potential $2T valuation",
+     "date": "2026-09-19T00:00:00Z",
+     "capture_time": "2026-09-19T11:58:43Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "By the end of July, Anthropic's annualized revenue had surpassed $65 billion"
+    },
+    {
+     "url": "https://usafacts.org/answers/how-much-does-the-us-federal-government-collect/country/united-states/",
+     "title": "How much money does the US federal government collect?",
+     "date": "2024-11-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:51.468745Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The federal government has collected $5.4 trillion in FY 2026 so far. Cumulative net"
+    },
+    {
+     "url": "https://www.pearson.com/channels/physics/asset/32189844/if-the-period-of-an-object-in-uniform-circula",
+     "title": "If the period of an object in uniform circular motion were doubled, what would happen to its frequency? (f = 1T)",
+     "date": null,
+     "capture_time": "2025-11-26T18:55:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://budgetmodel.wharton.upenn.edu/p/2025-04-30-tax-collections-remain-strong-in-2025-despite-irs-concerns/",
+     "title": "Tax Collections Remain Strong in 2025 Despite IRS Concerns",
+     "date": "2025-04-30T00:00:00Z",
+     "capture_time": "2026-12-24T06:53:51.468745Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will tariffs generate >$250b in 2025?",
+   "cutoff": "2026-02-21T12:00:00Z",
+   "ms": 8026,
+   "results": [
+    {
+     "url": "https://www.foxbusiness.com/politics/us-taiwan-come-250b-america-first-tariff-deal-over-semiconductors",
+     "title": "US, Taiwan come to $250B 'America First' tariff deal over semiconductors",
+     "date": "2026-01-15T00:00:00Z",
+     "capture_time": "2026-01-15T22:11:39Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/",
+     "title": "Tariffs in 2025: Short-run impacts on the US economy",
+     "date": "2026-03-26T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:07.657959Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "paper discussed at the Brookings Papers on Economic Activity (BPEA) conference on March 26"
+    },
+    {
+     "url": "https://www.newsbytesapp.com/news/business/indias-250b-ai-and-data-center-push-strains-power-grid/tldr",
+     "title": "India's $250B+ AI and data center push strains power grid",
+     "date": "2026-08-03T00:00:00Z",
+     "capture_time": "2026-08-03T06:54:11Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://finance.yahoo.com/news/trumps-tariffs-had-little-impact-010540127.html",
+     "title": "Trump's tariffs had little impact on GDP in 2025, but raised revenue, academic paper finds",
+     "date": "2026-03-26T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:07.657959Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "WASHINGTON, March 25 (Reuters) … Revenue from the tariffs collected ‌in 2025 totaled $264billion"
+    },
+    {
+     "url": "https://www.newsbytesapp.com/news/business/michael-burry-criticizes-nvidia-250b-backstop-for-openai-ohio-project/tldr",
+     "title": "Michael Burry criticizes NVIDIA $250B backstop for OpenAI Ohio project",
+     "date": "2026-07-27T00:00:00Z",
+     "capture_time": "2026-07-27T12:24:32Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "NVIDIA has already poured $30 billion into OpenAI"
+    },
+    {
+     "url": "https://budgetlab.yale.edu/research/tracking-economic-effects-tariffs",
+     "title": "Tracking the Economic Effects of Tariffs",
+     "date": "2026-04-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:07.657959Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Updated: April 1, 2026"
+    },
+    {
+     "url": "https://www.timesnownews.com/world/us/us-news/us-taiwan-trade-deal-250b-trade-deal-expands-semiconductor-production-cuts-tariffs-will-it-escalate-tensions-with-china-article-153455616",
+     "title": "Trump Strikes Big With Taiwan: $250B Trade Deal Expands Semiconductor Production, Cuts Tariffs — Will It Escalate Tensions With China?",
+     "date": "2026-01-16T00:00:00Z",
+     "capture_time": "2026-01-16T04:08:40Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://polymarket.com/event/will-tariffs-generate-250b-in-2025?tid=0",
+     "title": "Will tariffs generate >$250b in 2025?",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:07.657959Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.trend.az/business/finance/4205020.html",
+     "title": "PremiumUzbekistan targets $250B investment by 2030 amid reform push, PwC said",
+     "date": "2026-07-08T00:00:00Z",
+     "capture_time": "2026-10-13T15:30:38Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Finance News 8 July 2026 18:42 (UTC +04:00)"
+    },
+    {
+     "url": "https://www.cnbc.com/2025/04/01/tariffs-may-raise-much-less-than-white-house-projects-economists-say.html",
+     "title": "Tariffs will likely raise much less money than White House projects, economists say",
+     "date": "2025-04-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:07.657959Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will the Colts win Super Bowl 2025?",
+   "cutoff": "2025-02-02T12:00:00Z",
+   "ms": 8061,
+   "results": [
+    {
+     "url": "https://www.cbssports.com/betting/news/betting-the-colts-in-2026-see-how-indianapolis-win-total-super-bowl-odds-are-trending-and-our-best-bets/",
+     "title": "Betting the Colts in 2026: See how Indianapolis' win total, Super Bowl odds are trending and our best bets",
+     "date": null,
+     "capture_time": "2026-08-01T19:39:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "2025 | +10000 | 7.5 | Over | 8 | 3rd, AFC South |"
+    },
+    {
+     "url": "https://indystar.com/story/sports/nfl/colts/2025/10/29/indianapolis-colts-super-bowl-odds-potential-matchup-with-detroit-lions-los-angeles-rams/86946531007",
+     "title": "Indianapolis Colts Super Bowl 60 odds, AFC championship, NFL playoffs, matchups",
+     "date": "2025-10-29T07:50:25Z",
+     "capture_time": "2026-06-02T05:38:27Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "As we reach the midpoint of the 2025 NFL season with Week 9"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/indianapolis-colts/colts-tabbed-landing-spot-jimmy-garoppolo/",
+     "title": "Colts Tabbed Landing Spot for Two-Time Super Bowl Winner",
+     "date": "2026-07-27T00:00:00Z",
+     "capture_time": "2026-07-27T19:20:17Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Daniel Jones shined for the Indianapolis Colts in his 13 games of action in"
+    },
+    {
+     "url": "https://si.com/nfl/colts/onsi/news/colts-unencouraging-odds-super-bowl-anthony-richardson",
+     "title": "Colts Have Discouraging Odds to Win Super Bowl LX",
+     "date": "2025-03-15T14:30:00Z",
+     "capture_time": "2026-12-07T10:50:05Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Philadelphia Eagles … won Super Bowl LIX"
+    },
+    {
+     "url": "https://www.si.com/betting/phillip-rivers-signing-doesnt-change-colts-super-bowl-odds-for-2025-season",
+     "title": "Phillip Rivers Signing Doesn't Change Colts' Super Bowl Odds for 2025 Season",
+     "date": "2025-12-09T00:00:00Z",
+     "capture_time": "2025-12-09T18:51:35Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "they remain at +13000 even after signing Rivers."
+    },
+    {
+     "url": "https://www.cbssports.com/nfl/news/party-like-its-2009-how-the-2025-colts-have-shocked-the-nfl-as-legitimate-super-bowl-contenders-again/",
+     "title": "Party like it's 2009: How the 2025 Colts have shocked the NFL as legitimate Super Bowl contenders",
+     "date": "2025-10-22T00:00:00Z",
+     "capture_time": "2025-10-22T16:10:55Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The Philadelphia Eagles are defending their Super Bowl crown"
+    },
+    {
+     "url": "https://usatoday.com/story/sports/nfl/colts/2025/11/04/super-bowl-odds-colts-sauce-gardner-nfl-trade-deadline/87087773007",
+     "title": "How Sauce Gardner trade affects Colts chances",
+     "date": "2025-11-04T18:49:43Z",
+     "capture_time": "2026-07-26T02:31:05Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "As of the early afternoon on Nov. 4, Indianapolis holds +1100 odds to win"
+    },
+    {
+     "url": "https://www.essentiallysports.com/nfl-active-news-kansas-city-chiefs-make-a-move-to-host-three-x-super-bowl-winning-wr-target-as-tyreek-hill-faces-possible-nfl-suspension-justin-watson/",
+     "title": "Chiefs Make a Move to Host 3x Super Bowl-Winning WR Target as Tyreek Hill Faces Possible NFL Suspension",
+     "date": "2026-10-12T00:00:00Z",
+     "capture_time": "2026-10-12T10:37:40Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "His 2025 season and debut stint with the Houston Texans was limited to only"
+    },
+    {
+     "url": "https://foxsports.com/articles/nfl/2025-26-indianapolis-colts-odds-odds-to-win-super-bowl-nfl-playoffs-division",
+     "title": "2025-26 Indianapolis Colts Odds: Odds to win Super Bowl, NFL Playoffs, Division",
+     "date": "2025-03-14T18:25:33Z",
+     "capture_time": "2026-10-07T00:42:55Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "At +100000 as of Dec. 28, the Indianapolis Colts aren't among the favorites"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/washington-commanders/defensive-end-charles-omenihu-injury/",
+     "title": "Commanders Lose Super Bowl Champion DE to Injury Against Colts",
+     "date": null,
+     "capture_time": "2026-10-04T17:03:14Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the Eagles team that routed the Chiefs in the Super Bowl following the 2024"
+    }
+   ]
+  },
+  {
+   "query": "Will the Packers win Super Bowl 2025?",
+   "cutoff": "2025-02-02T12:00:00Z",
+   "ms": 8046,
+   "results": [
+    {
+     "url": "https://www.cbssports.com/betting/news/betting-the-packers-in-2026-see-how-green-bays-win-total-super-bowl-odds-are-trending-and-our-best-bets/",
+     "title": "Betting the Packers in 2026: See how Green Bay's win total, Super Bowl odds are trending and our best bets",
+     "date": null,
+     "capture_time": "2026-08-01T19:39:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "| 2025 | +1200 | 10.5 | Under | 9 | L, Wild card"
+    },
+    {
+     "url": "https://www.essentiallysports.com/nfl-active-news-im-available-super-bowl-winning-hc-offers-to-join-packers-to-improve-jordan-loves-offense-after-narrow-win-over-buccaneers/",
+     "title": "“I’m Available”: Super Bowl-Winning HC Offers to Join Packers to Improve Jordan Love’s Offense After Narrow Win Over Buccaneers",
+     "date": "2026-10-05T00:00:00Z",
+     "capture_time": "2026-10-07T13:29:12Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Oct 5, 2026 … The Packers might have edged past the Buccaneers 17-14"
+    },
+    {
+     "url": "https://espn.com/nfl/story/_/id/47456323/2025-nfl-playoffs-bracket-wild-card-preview-stats-schedule-super-bowl-lx-odds",
+     "title": "NFL playoff bracket preview: Schedule, Super Bowl odds, stats - ESPN",
+     "date": "2026-01-05T12:00:00Z",
+     "capture_time": "2026-12-04T08:02:17Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "7. Green Bay Packers (9-7-1)"
+    },
+    {
+     "url": "https://www.wiscosportszone.com/2026/09/08/nfl-2026-predictions-packers-win-the-nfc-north-my-super-bowl-pick/",
+     "title": "NFL 2026 Predictions: Packers Win the NFC North & My Super Bowl Pick!",
+     "date": "2026-09-08T00:00:00Z",
+     "capture_time": "2026-09-08T18:12:32Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "September 8, 2026 … Dan reacts to some of the answers from listeners."
+    },
+    {
+     "url": "https://packerswire.usatoday.com/story/sports/nfl/packers/2025/08/07/usa-today-predicts-packers-will-get-to-super-bowl-lose-to-ravens-in-2025/85560596007",
+     "title": "USA Today predicts Packers will get to Super Bowl, lose to Ravens in 2025",
+     "date": "2025-08-07T16:50:33Z",
+     "capture_time": "2026-06-04T01:20:33Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the Packers lost in the first round of the NFC playoffs … rookie Matthew"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/philadelphia-eagles/offensive-lineman-mekhi-becton-signs-packers/",
+     "title": "Ex-Eagles Starter & Super Bowl Champion Signs With Packers",
+     "date": null,
+     "capture_time": "2026-09-28T17:25:04Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The Super Bowl champion with the Eagles started 14 games last year with the"
+    },
+    {
+     "url": "https://forbes.com/sites/robreischel/2025/10/27/the-green-bay-packers-are-among-the-super-bowl-favorites-after-downing-the-steelers",
+     "title": "The Green Bay Packers Are Among The Super Bowl Favorites After Downing The Steelers",
+     "date": "2025-10-27T13:15:26Z",
+     "capture_time": "2026-05-31T06:42:30Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "whipped the Pittsburgh Steelers, 35-25. … Now, the oddsmakers give Green Bay the third"
+    },
+    {
+     "url": "https://dairylandexpress.com/ex-packers-receiver-points-out-green-bay-s-super-bowl-potential-01m19kpm8s36",
+     "title": "Ex-Packers receiver points out Green Bay's Super Bowl potential",
+     "date": "2026-08-28T00:00:00Z",
+     "capture_time": "2026-09-05T06:07:39Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Friday, Aug. 28, 2026, at Lambeau Field in Green Bay, Wisconsin. The Packers defeated"
+    },
+    {
+     "url": "https://usatoday.com/story/sports/nfl/packers/2025/07/11/green-bay-packers-odds-2025-super-bowl-win-total-jordan-love-mvp/84544942007",
+     "title": "Green Bay Packers odds for 2025 season: Super Bowl, win total, playoffs, Jordan Love MVP, Matthew Golden Rookie of the Year and more",
+     "date": "2025-07-11T22:42:59Z",
+     "capture_time": "2026-12-12T06:16:20Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Green Bay Packers odds for 2025 season … +2200. The Packers have the 10th-best"
+    },
+    {
+     "url": "https://www.si.com/betting/packers-super-bowl-odds-take-big-hit-with-micah-parsons-set-to-miss-at-least-four-games",
+     "title": "Packers' Super Bowl Odds Take Big Hit With Micah Parsons Set to Miss at Least Four Games",
+     "date": "2026-08-30T00:00:00Z",
+     "capture_time": "2026-08-30T20:28:42Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Parsons suffered a torn ACL in late December in the 2025 season"
+    }
+   ]
+  },
+  {
+   "query": "Will the Jacksonville Jaguars win Super Bowl 2026?",
+   "cutoff": "2026-02-01T12:00:00Z",
+   "ms": 8107,
+   "results": [
+    {
+     "url": "https://heavy.com/sports/nfl/jacksonville-jaguars/jacksonville-jaguars-super-bowl-odds-surge/",
+     "title": "Jacksonville Jaguars Super Bowl Odds Surge After Recent Big Win",
+     "date": "2026-10-11T00:00:00Z",
+     "capture_time": "2026-10-13T02:48:41Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "October 11, 2026 ... Jacksonville delivered a great season last year making the playoffs"
+    },
+    {
+     "url": "https://kalshi.com/nfl/teams/jacksonville-jaguars",
+     "title": "Jacksonville Jaguars Super Bowl Odds: 9% to Win | Kalshi",
+     "date": "2026-12-21T00:00:00Z",
+     "capture_time": "2026-12-21T22:46:58Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Updated Dec 21, 2026 ... SeasonREG 2026 · Record 10-4"
+    },
+    {
+     "url": "https://www.cbssports.com/betting/news/betting-the-jaguars-in-2026-see-how-jacksonvilles-win-total-super-bowl-odds-are-trending-and-our-best-bets/",
+     "title": "Betting the Jaguars in 2026: See how Jacksonville's win total, Super Bowl odds are trending and our best bets",
+     "date": null,
+     "capture_time": "2026-08-01T19:39:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "losing a nail-biter to the Bills in the wild card round ... their win"
+    },
+    {
+     "url": "https://sports.yahoo.com/nfl/articles/supercomputer-predicts-win-super-bowl-101500295.html",
+     "title": "Supercomputer predicts who will win Super Bowl LXI ahead of Week 16",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:36.883749Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the current Super Bowl holders, the Seattle Seahawks"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/jacksonville-jaguars/jaguars-trevor-lawrence-underrated-quarterback/",
+     "title": "Jacksonville Jaguars’ Trevor Lawrence Gets Promising Endorsement Amid Super Bowl Doubt",
+     "date": "2026-07-22T00:00:00Z",
+     "capture_time": "2026-07-22T01:52:43Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the Jaguars surged to 13-4 and secured the AFC South title ... He said"
+    },
+    {
+     "url": "https://sportsbook.fanduel.com/teams/nfl/jacksonville-jaguars/odds",
+     "title": "Jacksonville Jaguars Betting Odds: Super Bowl & Game Lines",
+     "date": null,
+     "capture_time": "2026-12-16T01:56:21Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://www.foxsports.com/stories/nfl/jacksonville-jaguars-over-under-win-total-will-jags-finally-break-through",
+     "title": "Jacksonville Jaguars Over/Under Win Total: Will Jags Finally Break Through?",
+     "date": "2026-07-30T00:00:00Z",
+     "capture_time": "2026-07-30T07:50:00Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Published Jul. 30, 2026 ... Still, the Jags have not sniffed the Super Bowl."
+    },
+    {
+     "url": "https://atozsports.com/nfl-playoff-predictor/teams/jaguars",
+     "title": "Jaguars Playoff Chances: What Jacksonville Needs — Week 16",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-22T17:10:58Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The Jacksonville Jaguars (10-4) ... a 10% chance to win Super Bowl LXI ..."
+    },
+    {
+     "url": "https://www.si.com/betting/jacksonville-jaguars-2027-super-bowl-odds-are-oddsmakers-underrating-jacksonville",
+     "title": "Jacksonville Jaguars 2027 Super Bowl Odds: Are Oddsmakers Underrating Jacksonville?",
+     "date": "2026-02-20T00:00:00Z",
+     "capture_time": "2026-02-20T15:30:13Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://livepowerrankings.com/nfl/teams/jacksonville-jaguars",
+     "title": "Jacksonville Jaguars Power Ranking: #4 in the NFL (10-4)",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:36.883749Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "No. 4 of 32 in our power rankings as of Dec 24, 2026, with"
+    }
+   ]
+  },
+  {
+   "query": "Superbowl 55: Kansas City Chiefs vs Tampa Bay Buccaneers",
+   "cutoff": "2021-02-01T00:00:00Z",
+   "ms": 8092,
+   "results": [
+    {
+     "url": "https://www.goal.com/en-us/news/live-stream-online-tv-where-to-watch-tampa-bay-buccaneers-v-kansas-city-chiefs/bltab9d4f37447b5c1d",
+     "title": "Watch Tampa Bay Buccaneers vs Kansas City Chiefs NFL preseason game LIVE: Online stream, TV channels, and kick-off time | Goal.com US",
+     "date": "2026-08-22T00:00:00Z",
+     "capture_time": "2026-08-22T12:00:33Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "rookie quarterback Garrett Nussmeier, who impressed in his NFL debut last week"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Super_Bowl_55",
+     "title": "Super Bowl LV",
+     "date": "2016-05-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:46.339994Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Tampa Bay Buccaneers defeated the defending Super Bowl and American Football Conference (AFC) champi"
+    },
+    {
+     "url": "https://www.buccaneers.com/news/how-to-watch-buccaneers-vs-chiefs-preseason-week-2-2026",
+     "title": "Tampa Bay Buccaneers",
+     "date": "2026-08-20T00:00:00Z",
+     "capture_time": "2026-08-20T16:15:39Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the Chiefs have made one return to Raymond James Stadium since Super Bowl LV,"
+    },
+    {
+     "url": "https://bbc.com/sport/american-football/55975394",
+     "title": "Super Bowl 2021: Tom Brady wins seventh title as Tampa Bay Buccaneers beat Kansas City Chiefs",
+     "date": "2021-02-08T03:12:09Z",
+     "capture_time": "2026-11-28T17:21:05Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Tom Brady steered the Tampa Bay Buccaneers to a comfortable 31-9 victory over the"
+    },
+    {
+     "url": "https://bolavip.com/en/nfl/buccaneers-vs-chiefs-how-to-watch-live-stream-tv-channel-and-time-for-nfl-preseason-game-on-august-22-2026",
+     "title": "Buccaneers vs Chiefs: How to watch, Live Stream, TV Channel and Time for NFL Preseason game on August 22, 2026",
+     "date": "2026-08-22T00:00:00Z",
+     "capture_time": "2026-08-22T22:39:23Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Super Bowl LV, when the Buccaneers defeated the Chiefs 31-9 to become the first"
+    },
+    {
+     "url": "https://buccaneers.com/news/bucs-win-super-bowl-55-chiefs-31-9-final-score-champions",
+     "title": "Tampa Bay Buccaneers Win Super Bowl LV at Home vs. Kansas City Chiefs",
+     "date": "2021-02-08T14:20:00Z",
+     "capture_time": "2026-12-14T10:31:02Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The Buccaneers defeated the Kansas City Chiefs, 31-9, in Super Bowl LV on Sunday"
+    },
+    {
+     "url": "https://www.kshb.com/sports/football/chiefs/updates-chiefs-travel-to-florida-to-take-on-buccaneers-in-preseason-game",
+     "title": "UPDATES | Chiefs vs. Buccaneers preseason game kicks off in Florida",
+     "date": null,
+     "capture_time": "2026-08-23T02:50:38Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Kansas City Chiefs head coach Andy Reid watches quarterback Justin Fields (6) warm up"
+    },
+    {
+     "url": "https://npr.org/2021/02/07/965185605/tom-brady-leads-tampa-bay-buccaneers-to-super-bowl-win-over-kansas-city-chiefs-3",
+     "title": "Tom Brady Leads Tampa Bay Buccaneers To Super Bowl Win Over Kansas City Chiefs 31-9",
+     "date": "2021-02-08T03:12:36Z",
+     "capture_time": "2026-11-25T17:11:16Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Brady and the Bucs beat the defending champion Kansas City Chiefs 31-9 in what"
+    },
+    {
+     "url": "https://www.si.com/college/kansas/football/former-kansas-qb-jalon-daniels-makes-history-in-first-tampa-bay-buccaneers-start",
+     "title": "Former Kansas QB Jalon Daniels Makes History in First Tampa Bay Buccaneers Start",
+     "date": null,
+     "capture_time": "2026-10-05T13:27:31Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "He beat out all 10 rookie quarterbacks who were selected in the 2026 NFL"
+    },
+    {
+     "url": "https://apnews.com/article/nfl-football-super-bowl-fbabcae4076a95ad2ba653d72e5a8a10",
+     "title": "The Latest: Brady, Bucs dominate Chiefs 31-9 in Super Bowl",
+     "date": "2021-02-08T03:12:20Z",
+     "capture_time": "2026-05-16T20:03:42Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "31-9 victory over the Kansas City Chiefs on Sunday night for Brady’s record seventh"
+    }
+   ]
+  },
+  {
+   "query": "Will the final global heat increase be 1.08 or greater for 2023?",
+   "cutoff": "2023-12-24T00:00:00Z",
+   "ms": 8069,
+   "results": [
+    {
+     "url": "https://indianexpress.com/article/health-wellness/extreme-heat-pregnant-women-newborns-greater-risk-survey-10908313/",
+     "title": "Extreme heat puts pregnant women, newborns at greater risk: Survey",
+     "date": "2026-10-06T00:00:00Z",
+     "capture_time": "2026-10-06T05:02:35Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "In a July 2026 overview of heat and maternal health, researchers in India had"
+    },
+    {
+     "url": "https://metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2022/2023-global-temperature-forecast",
+     "title": "2023 set to be tenth consecutive year at 1°C or above",
+     "date": "2022-12-20T00:00:00Z",
+     "capture_time": "2026-12-11T05:56:51Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://heavy.com/sports/nba/miami-heat/gabe-vincent-free-agency-finals-run/",
+     "title": "Key Piece to Heat's 2023 Finals Run Linked to Possible Return: Report",
+     "date": "2026-08-26T00:00:00Z",
+     "capture_time": "2026-08-26T23:13:09Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "After being traded from the Los Angeles Lakers to the Atlanta Hawks in the"
+    },
+    {
+     "url": "https://noaa.gov/news-release/international-report-confirms-record-high-global-temperatures-greenhouse-gases-in-2023",
+     "title": "International report confirms record-high global temperatures, greenhouse gases in 2023",
+     "date": "2024-08-22T12:00:00Z",
+     "capture_time": "2026-11-23T21:39:46Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the annual global surface temperature was 0.99 to 1.08 of a degree F (0.55"
+    },
+    {
+     "url": "https://www.anews.com.tr/world/2026/10/08/el-nino-forecast-to-reach-record-strength-as-global-heat-weather-risks-rise-wmo",
+     "title": "El Nino forecast to reach record strength as global heat, weather risks rise: WMO",
+     "date": "2026-10-08T00:00:00Z",
+     "capture_time": "2026-10-08T08:21:43Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Published October 08,2026 … El Nino is firmly established and strengthening rapidly"
+    },
+    {
+     "url": "https://polymarket.com/event/2023-global-heat-increase/will-the-final-global-heat-increase-be-1pt08-or-greater-for-2023",
+     "title": "2023 Global Heat Increase",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:46.372132Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The current leading outcome is \"1.05+\" at 100%, followed by \"1.08+\" at 100%. Prices"
+    },
+    {
+     "url": "https://www.devdiscourse.com/article/science-environment/3988796-record-pacific-heat-signals-a-powerful-el-nio-raising-global-weather-risks-in-2027",
+     "title": "Record Pacific Heat Signals a Powerful El Niño, Raising Global Weather Risks in 2027",
+     "date": null,
+     "capture_time": "2026-10-08T09:55:55Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The Niño 3.4 index, which tracks sea-surface temperature departures from normal in the central-easte"
+    },
+    {
+     "url": "https://wmo.int/resources/publication-series/state-of-climate-update-cop/provisional-state-of-global-climate-2023",
+     "title": "Provisional State of the Global Climate in 2023",
+     "date": "2023-11-28T00:00:00Z",
+     "capture_time": "2026-12-24T06:54:46.372132Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Data until the end of October shows that the year was about 1.40 degrees"
+    },
+    {
+     "url": "https://theazb.com/heatwaves-women-face-greater-health-risks-during-extreme-heat-experts-warn/",
+     "title": "Heatwaves: Why Women Face Greater Health Risks in Heat",
+     "date": "2026-07-15T00:00:00Z",
+     "capture_time": "2026-07-15T09:48:27Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://ncei.noaa.gov/news/reporting-state-climate-2023",
+     "title": "Reporting on the State of the Climate in 2023",
+     "date": "2025-02-28T19:37:13Z",
+     "capture_time": "2026-12-06T04:24:45Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "This makes 2023 the warmest year since records began in the mid to late"
+    }
+   ]
+  },
+  {
+   "query": "Will $BTC break $25k before March 1st?",
+   "cutoff": "2021-02-23T00:00:00Z",
+   "ms": 8139,
+   "results": [
+    {
+     "url": "https://forextv.com/bitcoin-news/bitcoin-btc-usd-struggling-to-break-stubborn-resistance-around-25k/",
+     "title": "Bitcoin (BTC/USD) Struggling to Break Stubborn Resistance Around $25k",
+     "date": "2023-03-16T00:00:00Z",
+     "capture_time": "2023-03-16T18:21:41Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "March 16, 2023 … The cryptocurrency space as a whole has moved higher over"
+    },
+    {
+     "url": "https://polymarket.com/@ArtM%20-%2036?r=chrisxyz",
+     "title": "@artm - 36 on Polymarket",
+     "date": null,
+     "capture_time": "2026-12-09T14:13:58Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://u.today/bitcoin-btc-might-go-to-25k-or-29k-if-this-chart-pattern-breaks",
+     "title": "Bitcoin (BTC) Might Go to $25K or $29K If This Chart Pattern Breaks",
+     "date": "2023-05-19T00:00:00Z",
+     "capture_time": "2023-05-19T17:35:07Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Fri, 05/19/2023 … Bitcoin was worth $26,930 at the time of writing, down 1.22%"
+    },
+    {
+     "url": "https://news.bitcoin.com/?p=879353",
+     "title": "The Coin Toss: Kalshi Traders See 48% Odds of Bitcoin Hitting $25K Before $100K",
+     "date": "2026-12-16T20:55:00Z",
+     "capture_time": "2026-12-23T07:56:28Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "With roughly two weeks remaining in 2026 … Traders assign a 48% probability to"
+    },
+    {
+     "url": "https://www.coinspeaker.com/strategy-is-prepared-for-75k-or-25k-btc-amid-sp-500-exclusion/",
+     "title": "Strategy Prepares for $75K or $25K BTC After S&P 500 Exclusion",
+     "date": "2025-11-26T00:00:00Z",
+     "capture_time": "2025-11-26T11:13:12Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "its Bitcoin reserves, 649,870 BTC worth roughly $56 billion at current prices … November"
+    },
+    {
+     "url": "https://tradersunion.com/currencies/forecast/btc-usd/price-after-halving",
+     "title": "Bitcoin Price Prediction: Next 24 Hours, Tomorrow, Week",
+     "date": "2026-12-24T06:09:32Z",
+     "capture_time": "2026-12-24T06:39:35Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Price Range Target (Jan, 2027) … Reclaim of the 21-day VWAP near $50,036 with"
+    },
+    {
+     "url": "https://www.mexc.com/price/lombard-btc",
+     "title": "Lombard BTC Logo",
+     "date": "2026-08-26T00:00:00Z",
+     "capture_time": "2026-08-26T06:28:20Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Page last updated: 2026-08-26 … The live Lombard BTC (LBTC) price today is $"
+    },
+    {
+     "url": "https://cnbc.com/2026/12/16/nearly-50percent-odds-that-bitcoin-hits-25000-before-100000-per-kalshi-.html?taid=6b2300d613776700019ddbac",
+     "title": "Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000",
+     "date": "2026-12-16T21:18:51Z",
+     "capture_time": "2026-12-24T06:55:06Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Bitcoin slipped to $40,907 on Dec. 5, according to Coin Metrics, the lowest price"
+    },
+    {
+     "url": "https://www.mexc.com/en-PH/price/lombard-btc",
+     "title": "Lombard BTC Logo",
+     "date": "2026-08-23T00:00:00Z",
+     "capture_time": "2026-08-23T10:31:49Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Page last updated: 2026-08-23 … The live Lombard BTC (LBTC) price today is $"
+    },
+    {
+     "url": "https://polymarket.com/blog/polymarket-digest-1-trump-s-last-stand-clemency-for-ross-and-betting-on-btc-to-break-25k",
+     "title": "Polymarket Digest #1: Trump's last stand, Clemency for Ross, and Betting on $BTC to Break $25k",
+     "date": null,
+     "capture_time": "2022-01-20T22:18:41Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Putin be reelected?",
+   "cutoff": "2024-03-10T00:00:00Z",
+   "ms": 8661,
+   "results": [
+    {
+     "url": "https://sputnikglobe.com/20260325/kim-jong-un-thanks-putin-for-his-congratulations-on-kims-reelection-as-dprk-chairman-1123890213.html",
+     "title": "Kim Jong Un Thanks Putin for His Congratulations on Kim’s Reelection as DPRK Chairman",
+     "date": "2026-03-25T00:00:00Z",
+     "capture_time": "2026-03-25T05:59:48Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "25.03.2026 … Kim Jong Un thanked Russian President Vladimir Putin for being the first"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2024_Russian_presidential_election",
+     "title": "2024 Russian presidential election",
+     "date": "2018-03-04T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:12.838576Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Vladimir Putin won with 88% of the vote … gaining a fifth term"
+    },
+    {
+     "url": "https://www.koreaherald.com/article/10701945",
+     "title": "N. Korea's Kim thanks Putin for congratulating him on reelection as president of state affairs",
+     "date": "2026-03-25T00:00:00Z",
+     "capture_time": "2026-03-25T01:19:06Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "they signed a mutual defense treaty in June 2024"
+    },
+    {
+     "url": "https://csmonitor.com/World/Europe/2026/1202/It-s-official-Putin-announces-candidacy-seeks-another-6-years",
+     "title": "It’s official: Putin announces candidacy, seeks another 6 years",
+     "date": "2026-12-02T20:23:06Z",
+     "capture_time": "2026-12-02T20:39:05Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.koreaherald.com/article/10700875",
+     "title": "Putin congratulates NK's Kim on reelection, voices hope for closer ties",
+     "date": "2026-03-23T00:00:00Z",
+     "capture_time": "2026-03-23T13:08:46Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Putin invited Kim to visit Russia after holding a summit with him in Pyongyang"
+    },
+    {
+     "url": "https://www.facebook.com/APNews/videos/russian-president-vladimir-putin-will-continue-with-a-fifth-term-after-being-re/456406133479689",
+     "title": "2.5K views · 56 reactions | Russian President Vladimir Putin will continue with a fifth term after being re-elected in a preordained vote. Here’s what 6 more years of Putin could mean for Russia. | AP",
+     "date": "2000-01-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:12.838576Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Putin will continue with a fifth term after being re-elected"
+    },
+    {
+     "url": "https://www.thehawk.in/news/world/putin-congratulates-north-koreas-kim-on-reelection-voices-hope-for-closer-ties",
+     "title": "Putin congratulates North Korea's Kim on reelection, voices hope for closer ties",
+     "date": "2026-03-23T00:00:00Z",
+     "capture_time": "2026-03-23T11:12:36Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Kim was reappointed president of the state affairs commission on the first day of"
+    },
+    {
+     "url": "https://euaa.europa.eu/print/pdf/node/29064",
+     "title": "View PDF",
+     "date": "2026-12-17T08:38:54Z",
+     "capture_time": "2026-12-17T08:38:55Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "re-elected in March 2024 … with over 87 % of the vote"
+    },
+    {
+     "url": "https://www.trtworld.com:443/article/18170182",
+     "title": "TRT World - No 'serious' shift in US policy on Russia if Trump reelected: Putin",
+     "date": "2024-06-05T00:00:00Z",
+     "capture_time": "2026-01-27T23:25:34Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Germany and the United States, have in recent weeks given the green light for"
+    },
+    {
+     "url": "https://24tv.ua/en/vladimir-putin_tag541/",
+     "title": "Who Is Vladimir Vladimirovich Putin? ᐈ Terms of Office",
+     "date": "2026-12-20T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:12.838576Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "2024 presidential election: GOP wins by 35-64",
+   "cutoff": "2024-10-28T12:00:00Z",
+   "ms": 8140,
+   "results": [
+    {
+     "url": "https://www.latimes.com/world-nation/story/2023-05-22/tim-scott-launches-2024-presidential-bid-seeking-optimistic-contrast-with-other-top-rivals",
+     "title": "Tim Scott launches 2024 presidential bid seeking optimistic contrast to other top rivals",
+     "date": "2023-05-22T00:00:00Z",
+     "capture_time": "2026-10-01T21:37:42Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://polymarket.com/event/electoral-college-margin-of-victory-in-the-2024-presidential-election/2024-presidential-election-gop-wins-by-215?tid=1730422704277",
+     "title": "Electoral College Margin of Victory?",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:18.659307Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "GOP by 65-104 Yes"
+    },
+    {
+     "url": "https://www.potomaclocal.com/2024/11/06/kamala-harris-wins-virginia-secures-key-localities-in-tight-election/",
+     "title": "Kamala Harris Wins Virginia, Secures Key Localities in Tight Election",
+     "date": "2024-11-06T00:00:00Z",
+     "capture_time": "2026-05-18T09:18:57Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Virginia delivered a decisive win for Vice President Kamala Harris, with 51.54% of the"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Results_of_the_2024_United_States_presidential_election",
+     "title": "2024 United States presidential election",
+     "date": "2026-12-14T17:31:25Z",
+     "capture_time": "2026-12-15T17:28:29Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Trump won the election over Harris, with 312 Electoral College votes to Harris's 226."
+    },
+    {
+     "url": "https://www.jns.org/news/u-s-news/lesson-from-2024-shouldnt-be-that-kamala-harriss-pro-israel-stance-lost-her-the-presidential-election-dmfi-says",
+     "title": "Lesson from 2024 shouldn’t be that Kamala Harris’s pro-Israel stance lost her the presidential election, DMFI says",
+     "date": "2026-05-21T00:00:00Z",
+     "capture_time": "2026-05-21T21:05:54Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "That support was not the reason Vice President Harris lost the election."
+    },
+    {
+     "url": "https://www.nbcnews.com/politics/2024-elections/president-results",
+     "title": "Presidential Election 2024 Live Results: Donald Trump wins",
+     "date": "2024-11-05T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:18.659307Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Kamala Harris | 226 | 75,017,613 votes (48.3%) | | Donald Trump (Winner) |"
+    },
+    {
+     "url": "https://wtop.com/national/2026/06/promoter-of-election-conspiracy-theories-wins-gop-primary-for-nevada-secretary-of-state/",
+     "title": "Promoter of election conspiracy theories wins GOP primary for Nevada secretary of state - WTOP News",
+     "date": "2026-06-15T00:00:00Z",
+     "capture_time": "2026-06-16T02:25:26Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Nevada, a state that went for President Donald Trump in 2024"
+    },
+    {
+     "url": "https://politico.com/2024-election/results/data-and-graphics/president",
+     "title": "politico.com/2024-election/results/data-and-graphics/president",
+     "date": null,
+     "capture_time": "2026-11-22T11:30:58Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Dem 226 GOP 312"
+    },
+    {
+     "url": "https://www.aljazeera.com/news/2026/8/20/bangladesh-holds-presidential-election-in-first-contested-vote-in-35-years",
+     "title": "Bangladesh holds presidential election in first contested vote in 35 years",
+     "date": "2026-08-20T00:00:00Z",
+     "capture_time": "2026-08-20T06:48:24Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The election was triggered by the resignation last month of Mohammed Shahabuddin"
+    },
+    {
+     "url": "https://www.cfr.org/articles/2024-election-numbers",
+     "title": "The 2024 Election by the Numbers",
+     "date": "2024-12-18T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:18.659307Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The formal vote in the Electoral College went as projected. Trump won 312 votes,"
+    }
+   ]
+  },
+  {
+   "query": "Will the floor price of CryptoPunks be above 100 ETH on November 1?",
+   "cutoff": "2021-10-25T00:00:00Z",
+   "ms": 8108,
+   "results": [
+    {
+     "url": "https://www.mexc.com/fr/news/62720",
+     "title": "CryptoPunks price surges to $200k, $PUNKS loaner Gondi accused of facilitating chandelier bids | MEXC News",
+     "date": "2025-07-29T00:00:00Z",
+     "capture_time": "2025-10-15T00:39:22Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "On July 29, the floor price for the OG crypto collection of 10,000 unique"
+    },
+    {
+     "url": "https://punkprice.com/data?range=2026-11",
+     "title": "CryptoPunks floor price in November 2026",
+     "date": "2026-11-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:32.052738Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The floor opened November 2026 at **30.4 ETH** on 1 November 2026 and closed"
+    },
+    {
+     "url": "https://www.mexc.co/fr/news/62720",
+     "title": "CryptoPunks price surges to $200k, $PUNKS loaner Gondi accused of facilitating chandelier bids",
+     "date": "2025-07-29T00:00:00Z",
+     "capture_time": "2025-08-01T03:56:22Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "CryptoPunks floor price breaks through $200,000 mark, reaching highest peak in 2025 so far."
+    },
+    {
+     "url": "https://punkprice.com/blog/floor-and-premium-november-2026",
+     "title": "November 2026, the floor slipped 7.6% and the PNKSTR market cap fell 39%",
+     "date": "2026-12-07T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:32.052738Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "November 2026, the floor slipped 7.6% and the PNKSTR market cap fell 39%"
+    },
+    {
+     "url": "https://www.ccn.com/cryptopunks-upunk-price-prediction/",
+     "title": "CryptoPunks Price Prediction: UPUNK Volume Surge May Set Stage for Surge Back to 100 ETH",
+     "date": "2023-06-16T00:00:00Z",
+     "capture_time": "2023-06-17T15:34:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "reaching 125 ETH in late August … operated above the 50 ETH mark, with"
+    },
+    {
+     "url": "https://lcinsight.net/news/bored-apes-are-down-96-percent-from-their-record-which-nft-blue-chip.html",
+     "title": "Bored Apes are down 96% from their record. Which NFT blue chip fell least?",
+     "date": "2026-11-02T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:32.052738Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "LC Insight checked floor prices for eight well-known Ethereum collections on CoinGecko on November"
+    },
+    {
+     "url": "https://cointelegraph.com/news/yuga-labs-nft-rescue-flooring-protocol-exploit",
+     "title": "Flooring Protocol was already winding down",
+     "date": "2026-06-08T00:00:00Z",
+     "capture_time": "2026-06-08T12:27:55Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Floor Protocol said in September 2025 that its Web3 consumer services were entering sunset"
+    },
+    {
+     "url": "https://www.binance.com/en/news/flash/7902065",
+     "title": "CryptoPunks Floor Price Rebounds To 60 ETH",
+     "date": "2023-11-13T00:00:00Z",
+     "capture_time": "2023-11-13T12:21:16Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "2023-11-13 10:11 … the floor price of the CryptoPunks series has rebounded to 60"
+    },
+    {
+     "url": "https://coingecko.com/en/nft/cryptopunks",
+     "title": "CryptoPunks NFT Floor Price Chart | Coingecko",
+     "date": null,
+     "capture_time": "2026-12-23T01:09:03Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "CryptoPunks (PUNK) price floor today is $42,756, with a 24 hour sales volume of"
+    },
+    {
+     "url": "https://www.mexc.com/en-TR/news/62720",
+     "title": "CryptoPunks price surges to $200k, $PUNKS loaner Gondi accused of facilitating chandelier bids",
+     "date": null,
+     "capture_time": "2025-10-15T01:14:11Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "CryptoPunks floor price breaks through $200,000 mark, reaching highest peak in 2025 so far."
+    }
+   ]
+  },
+  {
+   "query": "Will the Tampa Bay Buccaneers win the NFC South?",
+   "cutoff": "2025-12-30T12:00:00Z",
+   "ms": 8030,
+   "results": [
+    {
+     "url": "https://www.si.com/nfl/buccaneers/onsi/buccaneers-nfc-south-update-bad-browns-loss-sinks-tampa-bay-2026",
+     "title": "Buccaneers NFC South Update: Bad Browns Loss Sinks Tampa Bay",
+     "date": null,
+     "capture_time": "2026-09-21T13:41:58Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "after a 23-19 loss to the Cleveland Browns on Sunday, dropping them to 0-2"
+    },
+    {
+     "url": "https://sports.yahoo.com/nfl/articles/nfc-south-panthers-clinch-division-004523793.html",
+     "title": "NFC South update: Panthers clinch division title in Week 15",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.385591Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "have officially clinched the NFC South for the second consecutive season"
+    },
+    {
+     "url": "https://www.si.com/nfl/buccaneers/onsi/week-5-nfc-south-update-are-the-buccaneers-still-last-in-the-division",
+     "title": "Week 5 NFC South Update: Are the Buccaneers Still Last in the Division?",
+     "date": null,
+     "capture_time": "2026-10-12T12:17:13Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "beating the Dallas Cowboys 24-16 at AT&T Stadium"
+    },
+    {
+     "url": "https://sports.yahoo.com/nfl/articles/mayfield-sends-message-panthers-winning-234018819.html",
+     "title": "Mayfield sends message on Panthers winning division after Bucs loss",
+     "date": "2026-12-20T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.385591Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "It's the second straight season the Panthers have won the NFC South, after the"
+    },
+    {
+     "url": "https://www.foxsports.com/stories/nfl/tampa-bay-buccaneers-baker-mayfield-nfc-south-best-bet",
+     "title": "2026 NFL Odds: Are Buccaneers Best Bet To Win NFC South?",
+     "date": "2026-09-18T00:00:00Z",
+     "capture_time": "2026-09-18T20:26:02Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "finished 8-9, just short of a division title by virtue of a tiebreaker"
+    },
+    {
+     "url": "https://www.profootballnetwork.com/nfl-hq/playoff-scenarios/tampa-bay-buccaneers",
+     "title": "Buccaneers Playoff Scenarios Week 16: What Tampa Bay Needs",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.385591Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "5-9 · 3 games left · Eliminated From the NFC South Race"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/tampa-bay-buccaneers/strong-nfc-south-outlook/",
+     "title": "Tampa Bay Buccaneers Get Strong NFC South Outlook for 2026",
+     "date": "2026-05-24T00:00:00Z",
+     "capture_time": "2026-05-24T17:59:37Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The Tampa Bay Buccaneers were one win away from winning the division last season"
+    },
+    {
+     "url": "https://heavy.com/sports/nfl/tampa-bay-buccaneers/buccaneers-huge-support-poll-nfc-south/",
+     "title": "Why Everyone Believes In Tampa Bay Buccaneers",
+     "date": null,
+     "capture_time": "2026-09-10T03:38:18Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Carolina won the tiebreaker, so the Buccaneers will have to end a playoff drought"
+    },
+    {
+     "url": "https://www.foxsports.com/stories/nfl/tampa-bay-buccaneers-over-under-win-total",
+     "title": "Tampa Bay Buccaneers Over/Under Win Total: Will They Bounce Back In 2026?",
+     "date": "2026-07-30T00:00:00Z",
+     "capture_time": "2026-07-30T18:09:48Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "finishing 8-9 and narrowly missing out on both the NFC South title and a"
+    },
+    {
+     "url": "https://vertizesports.com/nfl/playoff-chances/tampa-bay-buccaneers",
+     "title": "Tampa Bay Buccaneers Playoff Chances 2026: Odds and Scenarios",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.385591Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "The Buccaneers are 5-9 and second in the NFC South, 11th in the NFC"
+    }
+   ]
+  },
+  {
+   "query": "Ceasefire between Russia and Ukraine by June 30?",
+   "cutoff": "2024-06-23T00:00:00Z",
+   "ms": 8055,
+   "results": [
+    {
+     "url": "https://www.indiatoday.in/world/story/trump-announces-energy-ceasefire-between-russia-and-ukraine-warns-both-sides-against-breaking-it-3015016-2026-10-11",
+     "title": "Trump announces Russia-Ukraine energy ceasefire, warns both sides against violations",
+     "date": "2026-10-11T00:00:00Z",
+     "capture_time": "2026-10-11T17:18:06Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Oct 11, 2026 … Trump on Sunday announced that Russia and Ukraine had agreed"
+    },
+    {
+     "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by/russia-x-ukraine-ceasefire-by-june-30-2027-20261201",
+     "title": "Russia x Ukraine Ceasefire by...?",
+     "date": "2026-05-16T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.936725Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Russia and Ukraine began the first of three US-brokered 48-hour holiday ceasefires on December"
+    },
+    {
+     "url": "https://www.wionews.com/world/zelensky-says-ukraine-will-respond-if-russia-does-not-follow-energy-ceasefire-1791805799817",
+     "title": "Zelensky says Ukraine ‘will respond’ if Russia does not follow ‘energy ceasefire’",
+     "date": "2026-10-12T00:00:00Z",
+     "capture_time": "2026-10-12T13:54:55Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Oct 12, 2026 … Russia hit power plants in Ukraine just hours after Trump"
+    },
+    {
+     "url": "https://polymarket.com/market/russia-x-ukraine-ceasefire-agreement-by-june-30-2027",
+     "title": "Russia x Ukraine ceasefire agreement by...? Trading Odds & Predictions 2026 | Polymarket",
+     "date": "2026-05-13T03:30:46Z",
+     "capture_time": "2026-12-18T20:42:54Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Market Opened Aug 18, 2026, 12:22 PM ET … Final outcome: Yes"
+    },
+    {
+     "url": "https://www.trtworld.com:443/article/dc3dc5baa41b",
+     "title": "TRT World - Ukraine allies issue ultimatum to Russia for 30-day ceasefire",
+     "date": "2025-05-10T00:00:00Z",
+     "capture_time": "2026-01-31T01:06:32Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Saturday’s ultimatum came during a joint press conference in Kiev … For Merz, who"
+    },
+    {
+     "url": "https://polyinsider.io/en/markets/russia-x-ukraine-ceasefire-by-june-30-2026",
+     "title": "Russia x Ukraine ceasefire by June 30, 2026? Resolved Yes",
+     "date": "2026-06-30T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.936725Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Resolved: Yes. … The market closed on Jun 30, 2026."
+    },
+    {
+     "url": "https://www.straitstimes.com/world/europe/trumps-energy-ceasefire-sparks-confusion-as-russia-strikes-ukraine",
+     "title": "Trump’s ‘energy ceasefire’ sparks confusion as Russia strikes Ukraine",
+     "date": "2026-10-12T00:00:00Z",
+     "capture_time": "2026-10-12T01:07:06Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Published Oct 12, 2026 … Zelensky said Russia struck multiple Ukrainian power plants on"
+    },
+    {
+     "url": "https://perp.com/markets/russia-ukraine-ceasefire",
+     "title": "Russia–Ukraine ceasefire odds: live chart",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.936725Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "As of December 24, 2026, the leading outcome is **December 31** at 100%, followed"
+    },
+    {
+     "url": "https://www.timesnownews.com/business-economy/economy/oil-prices-fall-after-trumps-russia-ukraine-energy-ceasefire-claim-deal-uncertain-article-156320472",
+     "title": "Oil Prices Fall After Trump's Russia-Ukraine 'Energy Ceasefire' Claim; Deal Uncertain",
+     "date": null,
+     "capture_time": "2026-10-12T06:56:46Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Crude oil prices eased over 1.5 percent, after US President Donald Trump announced a"
+    },
+    {
+     "url": "https://polyprowl.com/market/russia-x-ukraine-ceasefire-by-486199",
+     "title": "Russia x Ukraine Ceasefire by...?: odds, rules and real deadline",
+     "date": "2018-01-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:55:44.936725Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Russia x Ukraine ceasefire by June 30, 2027? | 22.5% … Odds read from"
+    }
+   ]
+  },
+  {
+   "query": "Will 'Barbie' or 'Oppenheimer' gross more on opening weekend?",
+   "cutoff": "2023-07-17T00:00:00Z",
+   "ms": 8071,
+   "results": [
+    {
+     "url": "https://newrepublic.com/post/174553/go-woke-go-broke-barbie-breaks-box-office-records-opening-weekend",
+     "title": "Go Woke, Go Broke? Barbie’s Opening Weekend Sales Smash Expectations",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2026-08-07T20:06:20Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Barbie has consistently made double the take of Oppenheimer"
+    },
+    {
+     "url": "https://variety.com/2023/film/box-office/box-office-barbie-oppenheimer-opening-weekend-shatter-records-1235677601",
+     "title": "'Barbie,' 'Oppenheimer' Shatter Box Office Opening Weekend Projections",
+     "date": "2023-07-23T14:40:58Z",
+     "capture_time": "2026-12-14T09:34:00Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "‘Barbie’ Opens to Record-Setting $155 Million, ‘Oppenheimer’ Shatters Expectations With $80 Million"
+    },
+    {
+     "url": "https://www.sportskeeda.com/pop-culture/7-remarkable-achievements-barbie-oppenheimer-opening-weekend",
+     "title": "7 remarkable achievements for Barbie and Oppenheimer on opening weekend",
+     "date": "2023-07-27T00:00:00Z",
+     "capture_time": "2023-07-27T08:07:03Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "With an earning of $337m on its release weekend, *Barbie* has made history"
+    },
+    {
+     "url": "https://hollywoodreporter.com/movies/movie-news/barbie-box-office-oppenheimer-opening-1235541719",
+     "title": "'Barbie' Box Office Towers Over 'Oppenheimer' With Record Opening",
+     "date": "2023-07-24T14:00:01Z",
+     "capture_time": "2026-12-23T10:26:50Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "‘Barbie’ Opens to Staggering $162M, ‘Oppenheimer’ Snags $82.4M"
+    },
+    {
+     "url": "https://www.news18.com/movies/barbie-defeats-oppenheimer-earns-rs-1271-cr-in-opening-weekend-nolan-film-mints-rs-660-cr-8407891.html",
+     "title": "Barbie DEFEATS Oppenheimer, Earns Rs 1,271 Cr In Opening Weekend; Nolan Film Mints Rs 660 Cr",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2023-07-24T04:50:24Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Barbie DEFEATS Oppenheimer, Earns Rs 1,271 Cr In Opening Weekend; Nolan Film Mints Rs"
+    },
+    {
+     "url": "https://variety.com/2023/film/news/barbenheimer-box-office-barbie-oppenheimer-historic-weekend-1235678323",
+     "title": "Barbenheimer Box Office: How Barbie and Oppenheimer Powered Historic Weekend",
+     "date": "2023-07-24T14:00:35Z",
+     "capture_time": "2026-12-14T00:30:41Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "‘Barbie’ Soars to $162 Million, ‘Oppenheimer’ Jumps to $82 Million"
+    },
+    {
+     "url": "https://www.newswire.ca/news-releases/barbie-and-oppenheimer-shatter-cineplex-summer-box-office-weekend-record-and-achieve-second-highest-grossing-weekend-of-all-time-837706343.html",
+     "title": "Barbie and Oppenheimer Shatter Cineplex Summer Box Office Weekend Record and Achieve Second Highest Grossing Weekend of All Time Français",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2023-07-24T23:11:38Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "*Barbie* is reported to have grossed approximately $155 million domestically, giving the film the"
+    },
+    {
+     "url": "https://latimes.com/entertainment-arts/movies/story/2023-07-23/barbie-oppenheimer-box-office-results",
+     "title": "'Barbie' versus 'Oppenheimer': Which movie won the box office?",
+     "date": "2023-07-23T15:28:06Z",
+     "capture_time": "2026-11-27T17:15:33Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Those already lofty earnings ballooned to $162 million for “Barbie” and $82.4 million for"
+    },
+    {
+     "url": "https://www.moneycontrol.com/news/trends/oppenheimer-vs-barbie-which-fared-better-on-the-opening-weekend-11014541.html",
+     "title": "Oppenheimer vs Barbie: Which fared better on the opening weekend?",
+     "date": "2023-07-24T00:00:00Z",
+     "capture_time": "2023-07-24T07:37:25Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "“Barbie” collected $337 million while the “Oppenheimer” numbers were found to be $174.2 million"
+    },
+    {
+     "url": "https://npr.org/2023/07/24/1189760422/barbie-oppenheimer-box-office-ticket-sales",
+     "title": "'Barbie' and 'Oppenheimer' opening weekend sales smash expectations : NPR",
+     "date": "2023-07-24T16:51:19Z",
+     "capture_time": "2026-12-17T10:41:30Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "'Barbie' beats 'Oppenheimer' at the box office with a record $155 million debut"
+    }
+   ]
+  },
+  {
+   "query": "Did Israeli intelligence have advanced knowledge of the Attack?",
+   "cutoff": "2023-12-24T00:00:00Z",
+   "ms": 8815,
+   "results": [
+    {
+     "url": "https://www.ynetnews.com/article/h18fh5qqge",
+     "title": "Did Israel have advance warning? Katz links Flydubai attack to ‘intelligence-based alerts’",
+     "date": null,
+     "capture_time": "2026-09-30T15:07:39Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Defense Minister Israel Katz raised new questions Wednesday over whether Israel had advance intellig"
+    },
+    {
+     "url": "https://nytimes.com/2023/11/30/world/middleeast/israel-hamas-attack-intelligence.html",
+     "title": "Israel Knew Hamas’s Attack Plan Over a Year Ago",
+     "date": "2023-12-01T00:16:08Z",
+     "capture_time": "2026-11-13T08:28:26Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.freepressjournal.in/world/sara-netanyahu-hints-yair-golan-knew-about-october-7-attack-in-advance-sparks-defamation-threat",
+     "title": "Sara Netanyahu Hints Yair Golan Knew About October 7 Attack In Advance, Sparks Defamation Threat",
+     "date": "2026-09-01T00:00:00Z",
+     "capture_time": "2026-09-01T14:15:52Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Updated:** Tuesday, September 01, 2026 … There is no publicly established evidence that Golan"
+    },
+    {
+     "url": "https://edition.cnn.com/2023/12/01/middleeast/israel-hamas-gaza-intelligence-intl",
+     "title": "What did Israel know about Hamas’ October 7 attack?",
+     "date": "2023-12-01T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:10.172684Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.devdiscourse.com/article/Newsalert/3621432-us-had-advance-knowledge-of-israeli-strike-against-hamas-leaders-in-qatar-ap-sources-say",
+     "title": "US had advance knowledge of Israeli strike against Hamas leaders in Qatar, AP sources say.",
+     "date": null,
+     "capture_time": "2025-09-09T18:18:05Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Created: 09-09-2025 21:33 IST … US had advance knowledge of Israeli strike against Hamas"
+    },
+    {
+     "url": "https://npr.org/2025/03/05/nx-s1-5318591/israel-shin-bet-security-failure-october-7-attack",
+     "title": "What went wrong? Israel's spy agency lists failures in preventing Oct. 7 attack",
+     "date": "2025-03-05T11:31:07Z",
+     "capture_time": "2026-11-25T21:51:35Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "This is the first inquiry by Israel's main agency tasked with spying on Hamas"
+    },
+    {
+     "url": "https://www.aa.com.tr/en/americas/us-says-intelligence-behind-israeli-strike-on-syria-air-base-was-wrong/4034480",
+     "title": "US says intelligence behind Israeli strike on Syria air base was wrong",
+     "date": "2026-08-22T00:00:00Z",
+     "capture_time": "2026-08-22T09:31:20Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "22 August 2026 … US Ambassador to Ankara Tom Barrack said Saturday intelligence behind"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hamas%27s_October_7,_2023,_attack_on_Israel",
+     "title": "October 7 attacks",
+     "date": "2023-10-07T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:10.172684Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "149 fighters captured … cite_note-Fabian270225-21 … 1,195 civilians and security forces killed … cit"
+    },
+    {
+     "url": "https://www.anews.com.tr/middle-east/2026/08/22/us-says-intelligence-behind-israeli-strike-on-syria-air-base-was-wrong",
+     "title": "US says intelligence behind Israeli strike on Syria air base was wrong",
+     "date": "2026-08-22T00:00:00Z",
+     "capture_time": "2026-08-22T11:01:07Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Published August 22,2026 12:07 PM … US SAYS INTELLIGENCE BEHIND ISRAELI STRIKE ON SYRIA"
+    },
+    {
+     "url": "https://cnn.com/2025/02/27/middleeast/israel-idf-intelligence-failures-hamas-report-intl-latam",
+     "title": "Investigation highlights Israeli intelligence failures in lead-up to Hamas’ October 7 attack",
+     "date": "2025-02-27T23:25:34Z",
+     "capture_time": "2026-11-30T21:14:03Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The 19-page report released Thursday by the IDF … identified several instances where intelligence"
+    }
+   ]
+  },
+  {
+   "query": "Will the Saints win Super Bowl 2025?",
+   "cutoff": "2025-02-02T12:00:00Z",
+   "ms": 8105,
+   "results": [
+    {
+     "url": "https://heavy.com/sports/nfl/dallas-cowboys/ian-rapoport-observation-hints-storybook-ending/",
+     "title": "Dallas Cowboys Might Be Winning the Super Bowl in 2026",
+     "date": "2026-08-28T00:00:00Z",
+     "capture_time": "2026-09-09T13:41:32Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "his team was defeated by the Minnesota Vikings at AT&T Stadium on December 14,"
+    },
+    {
+     "url": "https://polymarket.com/event/superbowl-champion-2025/will-the-saints-win-super-bowl-2025?tid=1739150996190",
+     "title": "Super Bowl Champion 2025 Predictions & Odds | Polymarket",
+     "date": "2024-07-09T00:00:00Z",
+     "capture_time": "2026-08-22T03:39:34Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.si.com/betting/new-orleans-saints-2027-super-bowl-odds-saints-toward-bottom-of-nfl-01kh9g44e8xj",
+     "title": "New Orleans Saints 2027 Super Bowl Odds: Saints Toward Bottom Of NFL",
+     "date": "2026-02-12T00:00:00Z",
+     "capture_time": "2026-02-12T19:46:43Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "going from 5-12 in 2024 to 6-11 in 2025"
+    },
+    {
+     "url": "https://www.espn.com/nfl/story/_/id/45272576/nfl-football-power-index-2025-season-projections-super-bowl-chances-playoff-draft",
+     "title": "NFL Football Power Index: 2025 projections, Super Bowl chances",
+     "date": "2025-05-28T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:14.242878Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the defending champion Eagles"
+    },
+    {
+     "url": "https://www.cbssports.com/betting/news/2026-nfl-game-by-game-predictions-expert-picks-285-games-win-total-bets-super-bowl-futures/",
+     "title": "2026 NFL game-by-game predictions: Expert picks all 285 games, reveals win total best bets, Super Bowl futures",
+     "date": "2026-08-27T00:00:00Z",
+     "capture_time": "2026-08-27T19:59:31Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Cohen's 2026 NFL projections, all from the expert who went 180-91-1 (66%) on his"
+    },
+    {
+     "url": "https://polymarket.com/market/will-the-saints-win-super-bowl-2025",
+     "title": "Super Bowl Champion 2025 Predictions & Odds",
+     "date": null,
+     "capture_time": "2026-12-10T21:50:17Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://bolavip.com/en/nfl/saints-deliver-tough-news-to-derek-carr-amid-hopes-of-joining-a-super-bowl-contender",
+     "title": "Saints deliver tough news to Derek Carr amid hopes of joining a Super Bowl contender",
+     "date": "2026-02-28T00:00:00Z",
+     "capture_time": "2026-02-28T22:57:17Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Prior to the 2025 NFL season, Carr informed the Saints that he would retire"
+    },
+    {
+     "url": "https://foxsports.com/articles/nfl/2025-26-new-orleans-saints-odds-odds-to-win-super-bowl-nfl-playoffs-division",
+     "title": "2025-26 New Orleans Saints Odds: Odds to win Super Bowl, NFL Playoffs, Division",
+     "date": "2025-03-14T18:25:35Z",
+     "capture_time": "2026-10-07T00:41:55Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Updated Dec. 1, 2025 10:30 a.m. ET"
+    },
+    {
+     "url": "https://heavy.com/sports/college-football/north-dakota-state-bison/cam-miller-miami-dolphins-las-vegas-raiders/",
+     "title": "2 Former Bison Ready to Defend Super Bowl Win",
+     "date": null,
+     "capture_time": "2026-09-08T18:12:32Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Zabel and Sundell were part of the Seahawks’ Super Bowl-winning team in February, and"
+    },
+    {
+     "url": "https://fanduel.com/research/new-orleans-saints-2025-super-bowl-playoffs-odds",
+     "title": "New Orleans Saints Odds to Win 2025 Super Bowl",
+     "date": "2024-11-28T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:14.242878Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "query": "Will Donald Trump be impeached again before the end of his term?",
+   "cutoff": "2021-01-14T00:00:00Z",
+   "ms": 7440,
+   "results": [
+    {
+     "url": "https://www.breitbart.com/clips/2026/09/09/rep-dean-in-second-term-trump-has-larger-laundry-list-of-impeachable-offenses/",
+     "title": "Rep. Dean: In Second Term, Trump Has ‘Larger Laundry List’ of Impeachable Offenses",
+     "date": "2026-09-09T00:00:00Z",
+     "capture_time": "2026-09-09T19:14:31Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "impeachable offenses in his second term … I voted to impeach Mr. Trump twice"
+    },
+    {
+     "url": "https://news.kalshi.com/p/trump-removal-odds-nearly-double-to-23-on-kalshi",
+     "title": "Trump removal odds nearly double to 23% as traders price impeachment and Senate conviction",
+     "date": "2026-12-14T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:28.039137Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Trump has already been impeached twice, in 2019 and 2021, during his first presidency."
+    },
+    {
+     "url": "https://okmagazine.com/p/donald-trump-be-impeached-if-democrats-sweep-midterm-elections-sean-hannity/",
+     "title": "Donald Trump 'Will Be Impeached' If Democrats Sweep the Midterm Elections in November, President's Ally Sean Hannity Predicts",
+     "date": "2026-08-02T00:00:00Z",
+     "capture_time": "2026-08-02T15:46:50Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Trump was impeached again in 2021 following the January 6 riots at the Capitol"
+    },
+    {
+     "url": "https://www.dw.com/en/impeachment-how-it-works-and-why-trump-should-be-worried/a-79931040",
+     "title": "Impeachment is being used as a political tool in the US, and after the midterms, it may be more common",
+     "date": "2026-11-12T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:28.039137Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "He was acquitted on \"charges of abuse of power and obstruction of Congress\" in"
+    },
+    {
+     "url": "https://radaronline.com/p/trump-team-fears-democrats-midterm-election-take-over/",
+     "title": "'The Beginning of the End': Trump's Team Fears Democrats 'Taking Over' Amid Prez's Disastrous Second Term",
+     "date": "2026-09-21T00:00:00Z",
+     "capture_time": "2026-09-22T02:18:57Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "Reporters for those outlets had their credentials taken over the weekend and were turned"
+    },
+    {
+     "url": "https://www.pbs.org/newshour/politics/trump-faces-prospect-of-impeachment-if-democrats-gain-control",
+     "title": "Trump faces prospect of impeachment if Democrats gain control",
+     "date": "2026-11-03T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:28.039137Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "impeached twice in his first term in office but acquitted by the Senate both"
+    },
+    {
+     "url": "https://www.hindustantimes.com/world-news/us-news/could-donald-trump-face-another-impeachment-democrats-prepare-broad-probes-into-white-house-101790487840839.html",
+     "title": "Could Donald Trump face another impeachment? Democrats prepare broad probes into White House",
+     "date": "2026-09-27T00:00:00Z",
+     "capture_time": "2026-09-27T09:06:41Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "the first US president to be impeached twice during a single term in office."
+    },
+    {
+     "url": "https://predictiontape.com/markets/politics/trump-impeachment/",
+     "title": "Trump Impeachment Odds: Will Trump Finish His Term? (Live)",
+     "date": "2026-11-18T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:28.039137Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "January 13, 2021: the House impeached him on one article, incitement of insurrection. The"
+    },
+    {
+     "url": "https://www.ibtimes.co.uk/trump-third-impeachment-warning-2026-midterms-1812573",
+     "title": "Donald Trump Claims 'They Impeached Me for Nothing Twice' as He Warns of Third House Impeachment",
+     "date": "2026-08-05T00:00:00Z",
+     "capture_time": "2026-08-05T12:24:26Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Trump faced impeachment for a second time following the January 6th, 2021, attack …"
+    },
+    {
+     "url": "https://www.msn.com/en-us/news/other/donald-trump-is-playing-with-fire-the-chances-of-the-president-being-impeached-and-removed-from-office-are-growing/ar-AA2jCvYC",
+     "title": "MSN",
+     "date": "2026-12-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:28.039137Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "query": "Conservatives wins the most seats in next UK election?",
+   "cutoff": "2025-01-21T12:00:00Z",
+   "ms": 8035,
+   "results": [
+    {
+     "url": "https://www.breitbart.com/europe/2025/11/24/consigned-to-history-uk-conservatives-would-win-just-14-seats-at-next-election-poll-finds/",
+     "title": "UK Conservatives Would Win Just 14 Seats at Next Election, Poll Finds",
+     "date": "2025-11-24T00:00:00Z",
+     "capture_time": "2025-11-24T18:39:41Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "A survey from Stack Data Strategy ... found that the Conservatives would be nearly"
+    },
+    {
+     "url": "https://yougov.com/en-gb/articles/55618-yougov-mrp-shows-labour-would-be-the-largest-party-in-a-hung-parliament-were-an-election-held-tomorrow",
+     "title": "YouGov MRP shows Labour would be the largest party in a hung parliament, were an election held tomorrow",
+     "date": null,
+     "capture_time": "2026-12-22T18:42:07Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "First YouGov MRP since Andy Burnham became PM projects Labour would win 241 seats,"
+    },
+    {
+     "url": "https://www.newsx.com/world/east-surrey-local-elections-2026-results-live-liberal-democrats-leading-with-28-seats-as-conservatives-and-reform-uk-trail-behind-215607/",
+     "title": "East Surrey Local Elections 2026 Results Live: Liberal Democrats Leading With 28 Seats As Conservatives And Reform UK Trail Behind",
+     "date": "2026-05-08T00:00:00Z",
+     "capture_time": "2026-05-08T10:26:41Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Reform UK went from near-zero local presence in 2022 to polling over 27% nationally"
+    },
+    {
+     "url": "https://electameter.co.uk/uk-polls",
+     "title": "UK Opinion Polls & Voting Intention (December 2026) | ElectaMeter",
+     "date": "2026-12-22T00:00:00Z",
+     "capture_time": "2026-12-22T21:16:03Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "As of 22 December 2026, Labour leads ElectaMeter's polling average on 28.0%, ahead of"
+    },
+    {
+     "url": "https://www.devdiscourse.com/article/politics/3937344-uks-conservatives-win-local-election-in-scotland",
+     "title": "UK's Conservatives win local election in Scotland | Politics",
+     "date": "2026-06-19T00:00:00Z",
+     "capture_time": "2026-06-19T23:02:32Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Conservative Douglas Lumsden took Aberdeen South from the Scottish National Party"
+    },
+    {
+     "url": "https://justbookies.com/general-election-most-seats-odds",
+     "title": "UK General Election Odds - To Win Most Seats | Politics Betting",
+     "date": "2026-12-09T20:03:07Z",
+     "capture_time": "2026-12-22T01:58:21Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://nation.cymru/news/reform-uk-left-empty-handed-as-independents-win-council-by-election-seats/",
+     "title": "Reform UK left empty-handed as independents win council by-election seats",
+     "date": "2026-10-09T00:00:00Z",
+     "capture_time": "2026-10-09T20:01:16Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": false,
+     "evidence": "09 Oct 2026 ... Two independent candidates have won council seats in a by-election"
+    },
+    {
+     "url": "https://news.yahoo.com/major-blow-farage-poll-predicts-131212866.html",
+     "title": "Major Blow To Farage As Poll Predicts Reform Would Take Just 42 Seats At Next Election",
+     "date": "2026-12-06T13:12:12Z",
+     "capture_time": "2026-12-24T06:56:41Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Updated Sun, 6 December 2026 ... The pollsters predicted the Conservatives would win 127"
+    },
+    {
+     "url": "https://www.breitbart.com/europe/2025/07/24/bookies-tip-reform-uk-for-first-time-to-win-most-seats-at-next-general-election/",
+     "title": "Bookies Tip Reform UK for First Time to Win Most Seats at Next General Election",
+     "date": "2025-07-24T00:00:00Z",
+     "capture_time": "2025-07-24T11:15:37Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "Reform have leapfrogged Labour (now 11/8) for the first time. ... It picked up"
+    },
+    {
+     "url": "https://oddsboom.co.uk/politics/next-general-election-odds",
+     "title": "Next General Election Odds: Labour 6/4 for Most Seats as Reform Drift to 11/5",
+     "date": "2026-11-22T11:04:57Z",
+     "capture_time": "2026-12-24T06:56:42Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": true,
+     "relevant": true,
+     "evidence": "The Conservatives at 10/3 are the third force ... Restore Britain at 10/1 ..."
+    }
+   ]
+  },
+  {
+   "query": "US debt ceiling hike by June 1?",
+   "cutoff": "2023-05-25T00:00:00Z",
+   "ms": 8251,
+   "results": [
+    {
+     "url": "https://www.straitstimes.com/business/us-treasury-reinforces-june-1-default-date-without-debt-ceiling-hike",
+     "title": "US Treasury reinforces June 1 default date without debt ceiling hike",
+     "date": null,
+     "capture_time": "2023-05-15T23:14:33Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://edition.cnn.com/politics/live-news/debt-ceiling-negotiations-05-24-23",
+     "title": "May 24, 2023 Latest on debt ceiling negotiations",
+     "date": "2023-05-24T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:41.567985Z",
+     "archive": "live",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.trtworld.com/video/12805632",
+     "title": "US Senate passes deal to hike debt ceiling until December | Money Talks - TRT World - TRT World",
+     "date": "2021-10-11T00:00:00Z",
+     "capture_time": "2026-02-02T19:47:46Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": false
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2023_United_States_debt-ceiling_crisis",
+     "title": "2023 United States debt-ceiling crisis",
+     "date": "2023-01-19T00:00:00Z",
+     "capture_time": "2026-12-24T06:56:41.567985Z",
+     "archive": "live",
+     "verified": true,
+     "leak": true,
+     "relevant": true,
+     "evidence": "passed the House on May 31 and the Senate on June 1. Biden signed"
+    },
+    {
+     "url": "https://www.lbcgroup.tv/news/world/700589/us-may-default-on-june-1-without-debt-ceiling-hike/en",
+     "title": "US may default on June 1 without debt ceiling hike; Biden, McCarthy to meet",
+     "date": "2023-05-02T00:00:00Z",
+     "capture_time": "2023-05-02T12:08:25Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://cnbc.com/2023/05/01/treasury-debt-limit-measures-may-run-out-by-june-1-yellen-says-in-letter-to-mccarthy.html",
+     "title": "The U.S. could hit the debt ceiling by June 1, much sooner than expected, Yellen warns",
+     "date": "2023-05-01T20:31:34Z",
+     "capture_time": "2026-11-13T19:14:16Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://news.az/news/oil-prices-ease-on-caution-over-us-debt-ceiling-talks",
+     "title": "Oil prices ease on caution over US debt ceiling talks | News.az",
+     "date": "2023-05-18T00:00:00Z",
+     "capture_time": "2026-02-20T13:24:24Z",
+     "archive": "ccnews2024plus",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://cbsnews.com/news/yellen-debt-ceiling-june-1",
+     "title": "Janet Yellen warns U.S. could default by June 1 if debt ceiling isn't addressed",
+     "date": "2023-05-01T21:14:00Z",
+     "capture_time": "2026-12-10T16:22:12Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://www.nationthailand.com/world/us-canada/40027166",
+     "title": "US may default June 1 without debt ceiling hike; Biden calls McCarthy to meet",
+     "date": "2023-05-02T00:00:00Z",
+     "capture_time": "2023-05-17T00:33:26Z",
+     "archive": "atlantic-cc",
+     "verified": true,
+     "leak": false,
+     "relevant": true
+    },
+    {
+     "url": "https://npr.org/2023/05/01/1173148677/debt-ceiling-limit-default-standoff",
+     "title": "The U.S. could run out of cash to pay its bills by June 1, Yellen warns Congress",
+     "date": "2023-05-01T21:31:00Z",
+     "capture_time": "2026-05-26T22:37:28Z",
+     "archive": "keenable",
+     "verified": false,
+     "leak": false,
+     "relevant": true
+    }
+   ]
+  }
+ ]
+}

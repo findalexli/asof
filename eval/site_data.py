@@ -60,12 +60,18 @@ def main():
     corpus = Corpus(a.corpus, a.text)
 
     def ask(cutoff):
-        body = {"query": FED["query"], "snapshot_as_of": cutoff, "max_results": 5}
+        body = {"query": FED["query"], "snapshot_as_of": cutoff, "max_results": 15}
         r = httpx.post(
-            f"{a.api}/v1/search", json=body, headers={"authorization": f"Bearer {a.key}"}, timeout=120
+            f"{a.api}/v1/search",
+            json=body,
+            headers={"authorization": f"Bearer {a.key}"} if a.key else None,
+            timeout=120,
         )
         keep = ("title", "url", "date", "capture_time", "verified")
-        return [{k: x[k] for k in keep} for x in r.raise_for_status().json()["results"]]
+        found = {}  # one copy of a story is enough
+        for x in r.raise_for_status().json()["results"]:
+            found.setdefault(re.sub(r"\W", "", x["title"].lower()), {k: x[k] for k in keep})
+        return list(found.values())[:5]
 
     months: dict[str, int] = {}
     for name, pages, _, _ in corpus.parts:

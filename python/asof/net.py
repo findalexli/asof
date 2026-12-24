@@ -48,9 +48,13 @@ class Limiter:
 
 
 class Http:
-    def __init__(self, user_agent: str, rps: dict[str, float], retry_seconds: float = 15):
+    def __init__(
+        self, user_agent: str, rps: dict[str, float], retry_seconds: float = 15, ipv4_only: bool = False
+    ):
         self.client = httpx.AsyncClient(
-            http2=True, timeout=httpx.Timeout(30, connect=15), headers={"User-Agent": user_agent}
+            transport=httpx.AsyncHTTPTransport(http2=True, local_address="0.0.0.0" if ipv4_only else None),
+            timeout=httpx.Timeout(30, connect=15),
+            headers={"User-Agent": user_agent},
         )
         self.limits = {domain: Limiter(r) for domain, r in rps.items()}
         self.retry_seconds = retry_seconds

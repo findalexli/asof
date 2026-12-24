@@ -16,6 +16,7 @@ class Found:
     title: str | None
     text: str
     saved: datetime
+    published: datetime | None = None
 
 
 async def keenable(http: Http, key: str | None, query: str, cutoff: datetime | None) -> list[Found]:
@@ -29,9 +30,12 @@ async def keenable(http: Http, key: str | None, query: str, cutoff: datetime | N
     found = []
     for x in r.json().get("results", []):
         text = "\n".join(filter(None, (x.get("description"), x.get("snippet"))))
-        if text and x.get("acquired_at"):
-            saved = datetime.fromisoformat(x["acquired_at"])
-            found.append(
-                Found(x["url"], x.get("title"), text, saved if saved.tzinfo else saved.replace(tzinfo=UTC))
-            )
+        saved = time(x.get("acquired_at"))
+        if text and saved:
+            found.append(Found(x["url"], x.get("title"), text, saved, time(x.get("published_at"))))
     return found
+
+
+def time(text: str | None) -> datetime | None:
+    t = datetime.fromisoformat(text) if text else None
+    return t.replace(tzinfo=UTC) if t and not t.tzinfo else t

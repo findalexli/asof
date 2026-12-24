@@ -50,7 +50,7 @@ class Services:
             "archive.org": s.wayback_rps,
             "arquivo.pt": s.arquivo_rps,
         }
-        self.http = Http(s.user_agent, rates)
+        self.http = Http(s.user_agent, rates, ipv4_only=s.ipv4_only)
         self.corpus = open_corpus(s)
         cache = Cache(s.data_dir / "cache.db")
         self.fetcher = Fetcher(

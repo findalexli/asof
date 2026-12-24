@@ -1,9 +1,12 @@
+import asyncio
 from datetime import UTC, datetime
 
 import pytest
 from asof._engine import PartWriter, seal
 from asof.api import create_app
 from asof.config import Settings
+from asof.fetch import Fetched
+from asof.keenable import Found
 from fastapi.testclient import TestClient
 
 
@@ -23,7 +26,9 @@ def api(tmp_path):
     )
     w.finish()
     seal(tmp_path / "corpus")
-    settings = Settings(_env_file=None, data_dir=tmp_path, api_keys=["k"], rate_limit_per_min=20)
+    settings = Settings(
+        _env_file=None, data_dir=tmp_path, api_keys=["k"], rate_limit_per_min=20, live_seconds=0.3
+    )
     with TestClient(create_app(settings), headers={"authorization": "Bearer k"}) as client:
         yield client
 
@@ -37,6 +42,61 @@ def test_search(api):
     assert "Fed weighs rate cut" in before and "Fed cuts rates" not in before
     assert "Fed cuts rates" in after and "Fed weighs rate cut" not in after
     assert len(before) == 3  # one from a.com, and at most two of the five from b.com
+
+
+def test_hybrid_mixes_in_the_live_engine(api, monkeypatch):
+    saved = datetime(2024, 9, 1, tzinfo=UTC)
+
+    async def keenable(http, key, query, cutoff):
+        return [
+            Found(
+                "https://c.com/new", "Powell", "A cut is likely, he says.", datetime(2024, 9, 10, tzinfo=UTC)
+            ),
+            Found("https://d.com/late", "Rates", "The Fed cut.", datetime(2024, 9, 18, tzinfo=UTC)),
+            Found("https://a.com/fed", "Fed cuts rates", "The Fed cut.", datetime(2024, 9, 1, tzinfo=UTC)),
+            Found(
+                "https://e.com/dated-later", "Rates", "The Fed cut.", saved, datetime(2024, 9, 18, tzinfo=UTC)
+            ),
+        ]
+
+    monkeypatch.setattr("asof.search.keenable", keenable)
+    body = {"query": "Fed rates", "snapshot_as_of": "2024-09-11T00:00:00Z", "max_results": 9}
+    results = api.post("/v1/search", json=body).json()["results"]
+    found = {r["url"]: r for r in results}
+    assert results[0]["url"] == "https://a.com/fed"  # in both lists
+    assert results[0]["title"] == "Fed weighs rate cut"  # our copy, not the engine's text
+    assert not found["https://c.com/new"]["verified"] and results[1]["url"] == "https://c.com/new"
+    assert "https://d.com/late" not in found and "https://e.com/dated-later" not in found
+
+
+def test_live_pages_that_load_slowly_keep_the_engines_text(api, monkeypatch):
+    async def keenable(http, key, query, cutoff):
+        saved = datetime(2024, 9, 10, tzinfo=UTC)
+        return [
+            Found("https://fast.com/", "Fast", "Old.", saved),
+            Found("https://slow.com/", "Slow", "Old.", saved),
+        ]
+
+    async def fetch(self, url, cutoff):
+        await asyncio.sleep(0 if "fast" in url else 60)
+        return Fetched(url, "ok", final_url=url, title="Fast", content="New.")
+
+    monkeypatch.setattr("asof.search.keenable", keenable)
+    monkeypatch.setattr("asof.fetch.Fetcher.fetch", fetch)
+    results = api.post("/v1/search", json={"query": "x", "max_content_chars": 99}).json()["results"]
+    found = {r["url"]: (r["archive"], r["content"]) for r in results}
+    assert found["https://fast.com/"] == ("live", "# Fast\n\nNew.")
+    assert found["https://slow.com/"] == ("keenable", "# Slow\n\nOld.")
+
+
+def test_long_headlines_are_cut(tmp_path):
+    w = PartWriter(tmp_path / "corpus", "2024", "test")
+    w.add([("https://a.com/x", "# " + "rates " * 900, at(2024, 9, 1), None)])
+    w.finish()
+    seal(tmp_path / "corpus")
+    with TestClient(create_app(Settings(_env_file=None, data_dir=tmp_path, allow_anonymous=True))) as api:
+        result = api.post("/v1/search", json={"query": "rates", "mode": "index"}).json()["results"][0]
+    assert len(result["title"]) == 300 and result["snippet"].startswith("rates")
 
 
 def test_fetch_reads_the_corpus(api):

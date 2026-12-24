@@ -150,7 +150,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <table id="compare">
 <thead><tr><th scope="col"></th><th scope="col">How far back</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th><th scope="col">Its own leak check</th></tr></thead>
 <tbody>
-<tr class="us"><th scope="row">open-timetravel</th><td data-l="How far back">August 2016</td><td data-l="Searches">207 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.12% of pages, 200 queries</td></tr>
+<tr class="us"><th scope="row">open-timetravel</th><td data-l="How far back">August 2016</td><td data-l="Searches">207 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.2% of pages, 200 queries</td></tr>
 <tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back">365 days</td><td data-l="Searches">Its web index</td><td data-l="1,000 searches">$5</td><td data-l="Leak check"><a href="https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine">0.21 to 0.44% of pages</a>, 3,000 queries</td></tr>
 <tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back">5 months; more on enterprise plans</td><td data-l="Searches">400 billion stored page versions</td><td data-l="1,000 searches">Not published; 100 trial requests</td><td data-l="Leak check">None published</td></tr>
 <tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back">Not stated</td><td data-l="Searches">200 billion web pages</td><td data-l="1,000 searches">$1, access through sales</td><td data-l="Leak check"><a href="https://parallel.ai/blog/parallel-for-model-labs">None confirmed</a> in 224,550 results</td></tr>
@@ -159,7 +159,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 </tbody>
 </table>
 <p>The hosted services cover far more of the web than this does, and they need no setup. Perplexity also knows the publication date of about 99% of the pages it returns, against about 85% here. Use this one if you need years of unbroken news history, want to run millions of searches, or want to see exactly how it works.</p>
-<p class="note">From each company’s own documentation, read on December 21, 2026. Every leak check used different queries and a different judge, so the last column can’t rank them. Ours was measured on version 0.1, before the search engine was rewritten. This project is not affiliated with any of them.</p>
+<p class="note">From each company’s own documentation, read on December 21, 2026. Every leak check used different queries and a different judge, so the last column can’t rank them. This project is not affiliated with any of them.</p>
 
 <h2>Read one page as of a date</h2>
 <p>The fetch API returns the last copy saved by a given moment, from Common Crawl, the Wayback Machine, Arquivo.pt or Wikipedia’s own history. Here is the Wikipedia part, running in your browser. Try <span id="examples"></span>.</p>
@@ -181,7 +181,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <p>Fetching works the same way. If an archived page redirects, the target is looked up again as of the date, because archives will happily redirect you to a later copy.</p>
 
 <h2>How it fits on one PC</h2>
-<p>A page takes about 1.3 KB, text and search index together. That is the average over the 149 million pages converted to this format so far.</p>
+<p id="size"></p>
 <p>Pages are stored by month, in order of their address, so the pages of one site sit next to each other and their shared menus and phrases are stored once. A month is two files, and the bigger one is plain compressed text you can read with <code>zstdcat</code>. The word index is written for this one job and skips almost everything that can’t reach the top results.</p>
 
 <h2>Run it</h2>
@@ -223,6 +223,7 @@ fedQuestion(data.fed);
 leakRates(data.leaks);
 wikipedia();
 corpus(data.months);
+size(data);
 
 function searchList(topics) {
   const list = $('list'), line = $('cutoff'), date = $('date');
@@ -329,12 +330,14 @@ function fedQuestion({query, decided, asked, ordinary, asof}) {
   $('question').textContent = query;
   $('asked').textContent = fmt({month: 'long', day: 'numeric', year: 'numeric'}).format(new Date(asked));
   const when = r => iso(r.date ?? r.capture_time);
-  const late = results => results.filter(r => when(r) > decided).length;
+  const late = r => when(r) >= decided;
+  const note = r => when(r) > decided ? ', after the decision' : late(r) ? ', the day of the decision' : '';
   const column = (title, results) => el('div', {}, el('h3', {textContent: title}),
-    el('ol', {}, ...results.map(r => el('li', {className: when(r) > decided ? 'after' : ''}, r.title,
-      el('small', {textContent: `${host(r.url)}, ${day(when(r))}${when(r) > decided ? ', after the decision' : ''}${r.verified ? '' : ' (date not confirmed by an archive)'}`})))));
+    el('ol', {}, ...results.map(r => el('li', {className: late(r) ? 'after' : ''}, r.title,
+      el('small', {textContent: `${host(r.url)}, ${day(when(r))}${note(r)}${r.verified ? '' : ' (date not confirmed by an archive)'}`})))));
   $('fed').append(column('Ordinary search', ordinary), column('As of Sep 11, 2024', asof));
-  $('tally').textContent = `${late(ordinary)} of the ${ordinary.length} ordinary results came from after the decision. ${late(asof) || 'None'} of the ${asof.length} as-of results did.`;
+  const count = results => `${results.filter(late).length || 'None'} of the ${results.length}`;
+  $('tally').textContent = `${count(ordinary)} ordinary results are from the day of the decision or later. ${count(asof)} as-of results are.`;
 }
 
 function leakRates({markets_index, markets_hybrid, headlines_hybrid, markets_hybrid_no_cutoff}) {
@@ -351,6 +354,10 @@ function leakRates({markets_index, markets_hybrid, headlines_hybrid, markets_hyb
       ours('Prediction markets, no cutoff', markets_hybrid_no_cutoff)));
 }
 
+function size({speed, disk}) {
+  const gb = b => Math.round(b / 1e9), per = b => Math.round(b / speed.pages), ms = run => Math.round(speed[run].median_ms);
+  $('size').textContent = `${(speed.pages / 1e6).toFixed(1)} million pages take ${gb(disk.index + disk.text)} GB: ${per(disk.text)} bytes a page for the text and ${per(disk.index)} for everything needed to search it. The engine finds and reads the ten best results among all of them in ${ms('second run')} ms, or ${ms('first run')} ms when the files have to come from disk.`;
+}
 
 function wikipedia() {
   const say = (...x) => $('revision').replaceChildren(...x);

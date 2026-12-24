@@ -10,8 +10,8 @@ Parallel Lookback, General Reasoning BackSearch and Epochal Time Portal.
 
 [![A list of headlines about OpenAI. A red line marks November 17, 2023, and every headline saved after it is blacked out.](docs/og.png)](https://lishengzhi.com/open-timetravel/)
 
-It covers ten years of news, about 207 million pages, and runs on one desktop PC. A page takes about 1.3 KB on
-disk, full text and search index together.
+It covers ten years of news and runs on one desktop PC: 207 million pages in 256 GB, full text and search index
+together. Finding the ten best takes the engine about 55 ms.
 
 ## Quick start
 
@@ -85,13 +85,18 @@ A month is two files.
 
 ```
 data/corpus/
-  2024-09.index       word index, dictionary, URLs, dates        335 bytes a page
-  2024-09.text.zst    the text of every page, as plain zstd      943 bytes a page
+  2024-09.index       word index, dictionary, URLs, dates        328 bytes a page
+  2024-09.text.zst    the text of every page, as plain zstd      911 bytes a page
   lifespans           which months belong, and when copies were replaced
 ```
 
-The sizes are averages over 149 million pages, September 2020 to October 2026. The older months are still being
-converted to this format, which should bring the full corpus to about 264 GB.
+The full corpus is 206.6 million pages, August 2016 to October 2026. The engine finds and
+reads the ten best results in 55 ms (90% finish within 98 ms), or 222 ms (441 ms) when the files have to come from disk. That is the
+median of 100 searches, each with its own cutoff, on a 16-core PC that was busy with other work
+([eval/speed.py](eval/speed.py)).
+
+Through the API, with page text in the reply and several searches at a time, the median was 0.37 s from the corpus
+alone and 1.4 to 1.6 s with live search on (`median_ms` in [eval/results](eval/results)).
 
 `zstdcat 2024-09.text.zst` prints the month. The text can be on another, slower disk (`ASOF_TEXT_DIR`): only
 the pages that are returned are read from it.
@@ -117,14 +122,26 @@ does much more than we needed.
 
 ## Does it leak?
 
-This is being measured again. The rates published with
-[version 0.1](https://github.com/findalexli/open-timetravel/tree/v0.1.0#readme) came from a search engine that has
-since been replaced, so they aren't repeated here. Search speed on the full corpus will be added at the same time.
+| | Pages with a leak | 95% interval |
+|---|---|---|
+| Prediction markets, corpus only | 0 of 1,000 | 0 to 0.38% |
+| Prediction markets, corpus and live search | 0 of 1,000 | 0 to 0.38% |
+| News headlines, corpus and live search | 2 of 1,000 | 0.05 to 0.73% |
+| Prediction markets, no cutoff | 249 of 300 | 78 to 87% |
 
-[eval/leaks.py](eval/leaks.py) is the test. It searches 100 settled prediction markets as of a week before they
-closed, and 100 news headlines as of two days before the article was saved. A language model then reads every page
-that comes back and flags anything nobody could have known yet. Run without a cutoff, the same questions show
-whether the judge catches leaks when they are there.
+[eval/leaks.py](eval/leaks.py) searches 100 settled prediction markets as of a week before they closed, and 100
+news headlines as of two days before the article was saved. A language model then reads every page that comes back
+and flags anything nobody could have known yet. The last row runs 30 of the markets without a cutoff, to show that
+the judge catches leaks when they are there. The live search engine refused 5 of the 230 requests in the last three
+rows, so those searches used the corpus alone.
+
+One of the two flagged pages is a real leak: text from the live search engine that is newer than the date the
+engine gives it. The other is a typo. A page saved in January 2019 says "late 2019", and
+[so does the Wayback Machine's copy](https://web.archive.org/web/20190203005133/https://www.kenya-today.com/news/breaking-hon-moses-kuria-resigns-as-gatundu-south-mp)
+from that February. A third of the results with live search on are vouched for only by that engine. They are marked
+`"verified": false`, and `strict` leaves them out.
+
+Every search and verdict is in [eval/results](eval/results).
 
 ## Build the full corpus
 
@@ -149,7 +166,7 @@ To put the API on the internet from the same machine, see [scripts/serve-public.
 ## Limits
 
 - Publishers that block Common Crawl are mostly missing.
-- Some pages have no publication date. All have a save time, which is what the cutoff uses.
+- About 15% of the pages it returns have no publication date. All have a save time, which is what the cutoff uses.
 - Archive timestamps are trusted. A page stamped too early gets through unless its own text mentions a later date.
 - The datasets left out near-duplicates, so some copies of a page that existed are not here.
 - Only English is stemmed. Other languages are indexed word for word.
