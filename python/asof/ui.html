@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>asof</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1160px;margin:0 auto;padding:20px;color:#111;font:16px/1.5 Arial,sans-serif}
+form{display:flex;flex-wrap:wrap;gap:8px}
+input,button{height:42px;padding:0 10px;border:1.5px solid #111;border-radius:0;font:inherit}
+input[name=query]{flex:1 1 320px}
+button{padding:0 18px;background:#d9230f;border-color:#d9230f;color:#fff;font-weight:bold;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;margin-top:20px}
+ol{margin:0;padding:0;list-style:none}
+li{margin-bottom:20px}
+li button{all:unset;color:#1434cb;font-size:18px;line-height:1.35;text-decoration:underline;cursor:pointer}
+small{display:block;color:#666;font-size:14px}
+article{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<form>
+  <input name="query" placeholder="Search" aria-label="Query" required autofocus>
+  <input name="date" type="date" aria-label="As of" required>
+  <input name="key" type="password" placeholder="API key" aria-label="API key" size="12">
+  <button>Search as of this date</button>
+</form>
+<main><div><p id="status" role="status"></p><ol id="results"></ol></div><article id="page"></article></main>
+<script type="module">
+const form = document.forms[0], $ = id => document.getElementById(id);
+for (const name of ['date', 'key']) form[name].value = localStorage[name] ?? '';
+
+async function post(path, body) {
+  const headers = {'content-type': 'application/json', authorization: `Bearer ${form.key.value}`};
+  const snapshot_as_of = `${form.date.value}T00:00:00Z`;
+  const r = await fetch(path, {method: 'POST', headers, body: JSON.stringify({snapshot_as_of, ...body})});
+  const answer = await r.json();
+  if (!r.ok) throw Error(answer.detail);
+  return answer;
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  for (const name of ['date', 'key']) localStorage[name] = form[name].value;
+  $('results').replaceChildren();
+  $('page').textContent = '';
+  $('status').textContent = 'Searching…';
+  try {
+    const {results, took_ms} = await post('/v1/search', {query: form.query.value, mode: 'index', max_results: 20});
+    $('status').textContent = `${results.length} pages saved before ${form.date.value}, in ${took_ms} ms`;
+    for (const r of results) {
+      const li = document.createElement('li'), open = document.createElement('button'), info = document.createElement('small');
+      open.textContent = r.title;
+      open.onclick = () => read(r.url);
+      info.textContent = `${new URL(r.url).hostname}, saved ${r.capture_time.slice(0, 10)}`;
+      li.append(open, info, r.snippet.slice(0, 240));
+      $('results').append(li);
+    }
+  } catch (error) {
+    $('status').textContent = error.message;
+  }
+};
+
+async function read(url) {
+  $('page').textContent = 'Loading…';
+  try {
+    const page = (await post('/v1/fetch', {urls: [url], freshness: 'fast'})).results[0];
+    $('page').textContent = page.content ?? page.error;
+  } catch (error) {
+    $('page').textContent = error.message;
+  }
+}
+</script>
+</html>

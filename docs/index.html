@@ -159,7 +159,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 </tbody>
 </table>
 <p>The hosted services cover far more of the web than this does, and they need no setup. Perplexity also knows the publication date of about 99% of the pages it returns, against about 85% here. Use this one if you need years of unbroken news history, want to run millions of searches, or want to see exactly how it works.</p>
-<p class="note">From each company’s own documentation, read on December 21, 2026. Every leak check used different queries and a different judge, so the last column can’t rank them. This project is not affiliated with any of them.</p>
+<p class="note">From each company’s own documentation, read on December 21, 2026. Every leak check used different queries and a different judge, so the last column can’t rank them. Ours was measured on version 0.1, before the search engine was rewritten. This project is not affiliated with any of them.</p>
 
 <h2>Read one page as of a date</h2>
 <p>The fetch API returns the last copy saved by a given moment, from Common Crawl, the Wayback Machine, Arquivo.pt or Wikipedia’s own history. Here is the Wikipedia part, running in your browser. Try <span id="examples"></span>.</p>
@@ -176,22 +176,23 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <p id="month" class="note"></p>
 
 <h2>How the cutoff works</h2>
-<p>News pages are edited after they’re published, so a publication date isn’t enough. Every copy in the index carries the time it was saved. A search only considers copies from before its date, and when a page was saved more than once it reads the last copy from before then.</p>
+<p>News pages are edited after they’re published. When a page was saved more than once, each copy counts from the moment it was saved until the next one, and a search sees whichever copy was current on its date.</p>
+<p>Later pages can’t influence earlier results, not even indirectly. How rare a word is, which decides how much it counts, is worked out only from pages saved by the date.</p>
 <p>Fetching works the same way. If an archived page redirects, the target is looked up again as of the date, because archives will happily redirect you to a later copy.</p>
 
+<h2>How it fits on one PC</h2>
+<p>A page takes about 1.3 KB, text and search index together. That is the average over the 149 million pages converted to this format so far.</p>
+<p>Pages are stored by month, in order of their address, so the pages of one site sit next to each other and their shared menus and phrases are stored once. A month is two files, and the bigger one is plain compressed text you can read with <code>zstdcat</code>. The word index is written for this one job and skips almost everything that can’t reach the top results.</p>
+
 <h2>Run it</h2>
-<p>This indexes about 20,000 news pages from January 2024 and searches them as of January 10. You need <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<p>This indexes 20,000 news pages from January 2024 and searches them as of January 10. You need <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">Rust</a>.</p>
 <pre>git clone https://github.com/findalexli/open-timetravel
 cd open-timetravel
-uv venv -p 3.13 && uv pip install -e '.[ingest]'
-export ASOF_DATA_DIR=$PWD/data ASOF_ALLOW_ANONYMOUS=true
+uv sync --extra ingest
 
-.venv/bin/asof ingest-atlantic --months 2024-01 --max-units 2 --workers 2
-.venv/bin/asof serve --port 8080 &
-
-curl -s localhost:8080/v1/search -H 'content-type: application/json' \
-  -d '{"query": "Federal Reserve interest rates",
-       "snapshot_as_of": "2024-01-10T00:00:00Z", "mode": "index"}'</pre>
+uv run asof ingest 2024-01 --limit 20000
+uv run asof search "Federal Reserve interest rates" \
+  --as-of 2024-01-10T00:00:00Z --mode index</pre>
 <p>The <a href="https://github.com/findalexli/open-timetravel#readme">README</a> covers the HTTP API and building the full corpus.</p>
 
 <h2>What it can’t do</h2>
@@ -349,6 +350,7 @@ function leakRates({markets_index, markets_hybrid, headlines_hybrid, markets_hyb
       ours('News headlines, corpus and live search', headlines_hybrid),
       ours('Prediction markets, no cutoff', markets_hybrid_no_cutoff)));
 }
+
 
 function wikipedia() {
   const say = (...x) => $('revision').replaceChildren(...x);

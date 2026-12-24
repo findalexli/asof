@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv venv -p ${{ matrix.python }} && uv pip install -e '.[dev]'
-      - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
-      - run: .venv/bin/pytest -q
+      - uses: Swatinem/rust-cache@v2
+      - run: uv sync --python ${{ matrix.python }}
+      - run: cargo fmt --check && cargo clippy --release -- -D warnings
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest -q

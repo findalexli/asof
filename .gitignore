@@ -1,8 +1,8 @@
+.env
 .venv/
 __pycache__/
-*.pyc
-data/
-.env
-.env.production
-.pytest_cache/
-run/
+*.so
+/data/
+/run/
+/target/
+uv.lock

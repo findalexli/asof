@@ -1,0 +1,31 @@
+[package]
+name = "asof-engine"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.91"
+license = "MIT"
+description = "Compact full-text search over a corpus of dated page copies"
+
+[lib]
+name = "_engine"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+memmap2 = "0.9"
+mimalloc = { version = "0.1", default-features = false }
+pyo3 = { version = "0.27", features = ["abi3-py311", "anyhow"] }
+rayon = "1"
+rust-stemmers = "1.2"
+rustc-hash = "2"
+url = "2"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+zstd = "0.13"
+
+[features]
+extension-module = ["pyo3/extension-module"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = 1
