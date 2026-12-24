@@ -74,7 +74,7 @@ pub fn unpack(bytes: &[u8], at: &mut usize, values: &mut [u32; BLOCK]) {
 /// Knowing the width when compiling makes this several times faster.
 fn unpack_width<const W: usize>(packed: &[u8], values: &mut [u32; BLOCK]) {
     // 8 numbers take exactly W bytes.
-    for (bytes, out) in packed.chunks_exact(W).zip(values.as_chunks_mut::<8>().0) {
+    for (bytes, out) in packed.as_chunks::<W>().0.iter().zip(values.as_chunks_mut::<8>().0) {
         let mut word = [0u8; 40];
         word[..W].copy_from_slice(bytes);
         for (i, v) in out.iter_mut().enumerate() {
