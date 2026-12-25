@@ -80,17 +80,6 @@ impl Corpus {
         Ok(hits.into_iter().map(|h| Page::new(h.page, h.passage, h.score)).collect())
     }
 
-    /// (score, best passage) for (text, saved) pairs from elsewhere, on the same scale as `search`.
-    fn score(
-        &self,
-        py: Python<'_>,
-        query: &str,
-        cutoff: i64,
-        pages: Vec<(String, i64)>,
-    ) -> Vec<(f32, String)> {
-        py.detach(|| self.0.score(query, cutoff, &pages))
-    }
-
     /// The copy of `url` visible at `cutoff`, or None.
     fn get(&self, py: Python<'_>, url: &str, cutoff: i64) -> Result<Option<Page>> {
         let page = py.detach(|| self.0.get(url, cutoff))?;

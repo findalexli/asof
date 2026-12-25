@@ -30,7 +30,6 @@ def main() -> None:
         c = commands.add_parser(name)
         c.add_argument(what)
         c.add_argument("--as-of", help="RFC 3339 time, e.g. 2024-09-11T00:00:00Z")
-    commands.choices["search"].add_argument("--mode", choices=["hybrid", "index"], default="hybrid")
 
     a = p.parse_args()
     logging.basicConfig(format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
@@ -66,7 +65,7 @@ def serve(settings: Settings, host: str, port: int) -> None:
 
 
 async def ask(settings: Settings, a) -> None:
-    from .api import Services
+    from .api import NO_CORPUS, Services
     from .search import as_result
     from .times import parse_cutoff
 
@@ -75,8 +74,10 @@ async def ask(settings: Settings, a) -> None:
     async with Services(settings).running() as services:
         if a.command == "fetch":
             out = (await services.fetcher.fetch(a.url, cutoff)).as_dict()
+        elif not services.corpus:
+            raise SystemExit(NO_CORPUS)
         else:
-            hits = await services.search.search(a.query, cutoff, mode=a.mode)
+            hits = await services.search.search(a.query, now)
             out = [as_result(h, now, 300, 0) for h in hits]
     print(json.dumps(out, indent=2, ensure_ascii=False))
 

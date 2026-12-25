@@ -2,8 +2,8 @@
 
     python eval/site_data.py data/corpus --api http://localhost:8080
 
-The page's searches run here against the corpus. The Fed question also runs in hybrid mode through the
-API, with and without a cutoff. Everything else is read from results/.
+The page's searches run here against the corpus. The Fed question also runs through the API, with and
+without a cutoff. Everything else is read from results/.
 """
 
 import argparse
@@ -67,7 +67,7 @@ def main():
             headers={"authorization": f"Bearer {a.key}"} if a.key else None,
             timeout=120,
         )
-        keep = ("title", "url", "date", "capture_time", "verified")
+        keep = ("title", "url", "date", "capture_time")
         found = {}  # one copy of a story is enough
         for x in r.raise_for_status().json()["results"]:
             found.setdefault(re.sub(r"\W", "", x["title"].lower()), {k: x[k] for k in keep})
@@ -80,7 +80,7 @@ def main():
     def result(name):
         return json.loads((HERE / f"results/{name}.json").read_text())
 
-    leaks = ("markets_index", "headlines_hybrid", "markets_hybrid", "markets_hybrid_no_cutoff")
+    leaks = ("markets", "headlines", "markets_no_cutoff")
     out = {
         "topics": [topic(corpus, *t) for t in TOPICS],
         "fed": FED

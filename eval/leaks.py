@@ -4,7 +4,7 @@ A language model reads every page a search returns and flags any that says somet
 known at the cutoff. It also marks which pages are relevant. With --no-cutoff the same questions are
 searched normally, to check that the judge does find leaks when they are there.
 
-    python eval/leaks.py markets --mode index
+    python eval/leaks.py markets
     python eval/leaks.py headlines
     python eval/leaks.py markets --no-cutoff --n 30
 
@@ -77,7 +77,6 @@ def summarize(rows: list[dict]) -> dict:
         "pages_with_leak": share(sum(x["leak"] for x in pages), len(pages)),
         "queries_with_leak": share(sum(any(x["leak"] for x in r["results"]) for r in rows), len(rows)),
         "pages_with_date": share(sum(x["date"] is not None for x in pages), len(pages)),
-        "pages_unverified": share(sum(not x["verified"] for x in pages), len(pages)),
         "relevant_per_query": round(sum(x["relevant"] for x in pages) / len(rows), 2),
         "queries_with_relevant": share(
             sum(any(x["relevant"] for x in r["results"]) for r in rows), len(rows)
@@ -89,7 +88,6 @@ def summarize(rows: list[dict]) -> dict:
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("queries", choices=["markets", "headlines"])
-    p.add_argument("--mode", choices=["hybrid", "index"], default="hybrid")
     p.add_argument("--no-cutoff", action="store_true")
     p.add_argument("--n", type=int, default=100)
     p.add_argument("--api", default="http://localhost:8080")
@@ -101,7 +99,7 @@ def main():
     )
 
     def run(q: dict) -> dict:
-        body = {"query": q["query"], "mode": a.mode, "max_content_chars": 6000}
+        body = {"query": q["query"], "max_content_chars": 6000}
         if not a.no_cutoff:
             body["snapshot_as_of"] = q["cutoff"]
         start = time.monotonic()
@@ -111,7 +109,7 @@ def main():
         results = reply.json()["results"]
         verdicts = judge(q["query"], q["cutoff"], results) if results else []
         pages = [
-            {k: r[k] for k in ("url", "title", "date", "capture_time", "archive", "verified")}
+            {k: r[k] for k in ("url", "title", "date", "capture_time", "archive")}
             | {"leak": v["leak"], "relevant": v["relevant"]}
             | ({"evidence": " ".join(v["evidence"].split()[:14])[:100]} if v["leak"] else {})
             for r, v in zip(results, verdicts, strict=True)
@@ -123,7 +121,7 @@ def main():
     with ThreadPoolExecutor(a.workers) as pool:
         rows = list(pool.map(run, map(json.loads, lines)))
     summary = summarize(rows)
-    name = f"leaks_{a.queries}_{a.mode}{'_no_cutoff' if a.no_cutoff else ''}.json"
+    name = f"leaks_{a.queries}{'_no_cutoff' if a.no_cutoff else ''}.json"
     (HERE / "results" / name).write_text(
         json.dumps({"summary": summary, "judge": MODEL, "rows": rows}, indent=1, ensure_ascii=False)
     )

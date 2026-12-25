@@ -44,7 +44,7 @@ form.onsubmit = async e => {
   $('page').textContent = '';
   $('status').textContent = 'Searching…';
   try {
-    const {results, took_ms} = await post('/v1/search', {query: form.query.value, mode: 'index', max_results: 20});
+    const {results, took_ms} = await post('/v1/search', {query: form.query.value, max_results: 20});
     $('status').textContent = `${results.length} pages saved before ${form.date.value}, in ${took_ms} ms`;
     for (const r of results) {
       const li = document.createElement('li'), open = document.createElement('button'), info = document.createElement('small');

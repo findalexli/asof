@@ -45,7 +45,7 @@ tunnel() {
 
 watchdog() {
   local failed=0
-  local search='{"query":"weather","snapshot_as_of":"2024-01-01T00:00:00Z","mode":"index"}'
+  local search='{"query":"weather","snapshot_as_of":"2024-01-01T00:00:00Z"}'
   while sleep 300; do
     if curl -sf -m 120 -o /dev/null -H "authorization: Bearer $(cat "$KEY_FILE")" \
       -H 'content-type: application/json' -d "$search" "$LOCAL/v1/search"; then

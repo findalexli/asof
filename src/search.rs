@@ -19,8 +19,8 @@ use rustc_hash::FxHashMap;
 
 use crate::corpus::{Corpus, Page};
 use crate::part::Part;
-use crate::postings::{Entry, List, impact, length_code};
-use crate::text::{Language, in_headline, title, words};
+use crate::postings::{Entry, List, impact};
+use crate::text::{Language, in_headline};
 use crate::url;
 
 const WINDOW: usize = 2048;
@@ -52,7 +52,6 @@ pub fn recency(saved: i64, cutoff: i64) -> f64 {
 
 /// A query term: its share of the score and where its postings are in each part.
 struct Term {
-    text: String,
     headline: bool, // matches or does not, however often the word occurs
     weight: f64,
     entries: Vec<Option<Entry>>,
@@ -137,7 +136,7 @@ impl Corpus {
                 let on: usize = found.iter().flatten().map(|(_, n)| n).sum();
                 let rarity = (((pages - on) as f64 + 0.5) / (on as f64 + 0.5)).ln_1p();
                 let weight = if on == 0 { 0.0 } else { rarity * if headline { HEADLINE } else { 1.0 } };
-                Term { text, headline, weight, entries: found.into_iter().map(|f| Some(f?.0)).collect() }
+                Term { headline, weight, entries: found.into_iter().map(|f| Some(f?.0)).collect() }
             })
             .collect();
         terms.retain(|t| t.weight > 0.0);
@@ -273,27 +272,6 @@ impl Corpus {
             }
         }
     }
-
-    /// Score pages found elsewhere, given as (text, saved), exactly as if they were in the corpus.
-    pub fn score(&self, query: &str, cutoff: i64, pages: &[(String, i64)]) -> Vec<(f32, String)> {
-        let language = Language::default();
-        let wanted = language.query(query);
-        let (terms, unit) = self.terms(&wanted, cutoff);
-        pages
-            .iter()
-            .map(|(text, saved)| {
-                let (counts, length) = count(&language, text);
-                let penalty = self.penalties[length_code(length) as usize];
-                let share = |t: &Term| {
-                    counts
-                        .get(&t.text)
-                        .map_or(0, |n| (t.weight * matches(t.headline, *n, penalty) as f64) as u64)
-                };
-                let aged = (terms.iter().map(share).sum::<u64>() as f64 * recency(*saved, cutoff)) as u64;
-                ((aged as f64 * unit) as f32, language.best_passage(text, &wanted))
-            })
-            .collect()
-    }
 }
 
 /// The score a page must reach to be among the best, shared by all threads.
@@ -315,18 +293,4 @@ impl Bar {
             self.score.fetch_max(best.peek().unwrap().0.0, Ordering::Relaxed);
         }
     }
-}
-
-/// Term counts and length of a text, as writer.rs puts them in the index.
-fn count(language: &Language, text: &str) -> (FxHashMap<String, u32>, usize) {
-    let (mut counts, mut length) = (FxHashMap::default(), 0);
-    words(title(text), |w| *counts.entry(in_headline(&language.stem(w))).or_insert(0) += 1);
-    words(text, |w| {
-        if !language.is_stopword(w) {
-            *counts.entry(language.stem(w)).or_insert(0) += 1;
-            length += 1;
-        }
-    });
-    counts.values_mut().for_each(|n| *n = (*n).min(255));
-    (counts, length)
 }

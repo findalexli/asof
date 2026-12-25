@@ -26,10 +26,6 @@ class Settings(BaseSettings):
     arquivo_rps: float = 2
     wikipedia_rps: float = 10
 
-    # Hybrid search
-    keenable_api_key: str | None = None  # without a key, the rate-limited public endpoint is used
-    live_seconds: float = 8  # after this, only the corpus answers
-
     # Ranking
     rerank_model: str | None = None  # e.g. BAAI/bge-reranker-v2-m3; needs the "rerank" extra
     rerank_seconds: float = 30  # after this, results keep their BM25 order

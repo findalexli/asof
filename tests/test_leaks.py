@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
 import pytest
-from asof.leaks import date_from_text, later_dates, reads_as_later
+from asof.leaks import date_from_text, later_dates
 
 SAVED = datetime(2024, 8, 3, 12, tzinfo=UTC)
 CUTOFF = datetime(2026, 10, 1, tzinfo=UTC)
@@ -19,12 +19,6 @@ def test_dates_reported_after_the_cutoff_are_flagged():
 def test_planned_dates_are_not():
     found = later_dates("The runoff will be held on 25 October 2026.", CUTOFF)
     assert not found["suspicious"] and found["future_mentions"] == 1
-
-
-def test_text_with_an_unproven_timestamp_is_held_to_a_stricter_rule():
-    assert reads_as_later("Will X win? Resolved · No", CUTOFF)
-    assert reads_as_later("The vote is due on October 2, 2026", CUTOFF)
-    assert not reads_as_later("The market opens Monday", CUTOFF)
 
 
 @pytest.mark.parametrize(

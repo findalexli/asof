@@ -23,7 +23,7 @@ git clone https://github.com/findalexli/asof
 cd asof
 uv sync --extra ingest
 uv run asof ingest 2024-01 --limit 20000
-uv run asof search "Federal Reserve interest rates" --as-of 2024-01-10T00:00:00Z --mode index
+uv run asof search "Federal Reserve interest rates" --as-of 2024-01-10T00:00:00Z
 ```
 
 `fetch` needs no corpus, because it reads public web archives:
@@ -38,8 +38,7 @@ uv run asof fetch https://en.wikipedia.org/wiki/ChatGPT --as-of 2022-12-08T00:00
 ASOF_ALLOW_ANONYMOUS=true uv run asof serve    # http://localhost:8080 also has a search page
 curl localhost:8080/v1/search -H 'content-type: application/json' -d '{
   "query": "Federal Reserve interest rates",
-  "snapshot_as_of": "2024-01-10T00:00:00Z",
-  "mode": "index"
+  "snapshot_as_of": "2024-01-10T00:00:00Z"
 }'
 ```
 
@@ -49,15 +48,13 @@ curl localhost:8080/v1/search -H 'content-type: application/json' -d '{
 |---|---|---|
 | `query` | | |
 | `snapshot_as_of` | now | RFC 3339 time with a time zone |
-| `mode` | `hybrid` | `index` searches only your corpus; `hybrid` adds a live search engine |
 | `max_results` | 10 | up to 50 |
 | `search_domain_filter` | | list of sites, subdomains included |
-| `strict` | `false` | drop results that are unverified or mention later dates |
+| `strict` | `false` | drop results that mention later dates |
 | `max_snippet_chars`, `max_content_chars` | 600, 0 | set the second to get page text with each result |
 
 Each result has a `title`, `url`, `snippet`, `date` (published, if known), `capture_time` (when this copy was
-saved), `archive` and `leak_signals` (dates after the cutoff found in the text). `verified` is false when only
-the live search engine vouches for the date.
+saved), `archive` and `leak_signals` (dates after the cutoff found in the text).
 
 `POST /v1/fetch` takes up to 20 `urls` and a `snapshot_as_of`, and returns each page's last copy at that time
 from your corpus, Common Crawl, the Wayback Machine, Arquivo.pt or Wikipedia's history. `"freshness": "fast"`
@@ -95,8 +92,8 @@ reads the ten best results in 55 ms (90% finish within 98 ms), or 222 ms (441 ms
 median of 100 searches, each with its own cutoff, on a 16-core PC that was busy with other work
 ([eval/speed.py](eval/speed.py)).
 
-Through the API, with page text in the reply and several searches at a time, the median was 0.37 s from the corpus
-alone and 1.4 to 1.6 s with live search on (`median_ms` in [eval/results](eval/results)).
+Through the API, with page text in the reply and several searches at a time, the median was 0.37 s (`median_ms` in
+[eval/results](eval/results/leaks_markets.json)).
 
 `zstdcat 2024-09.text.zst` prints the month. The text can be on another, slower disk (`ASOF_TEXT_DIR`): only
 the pages that are returned are read from it.
@@ -115,7 +112,7 @@ does much more than we needed.
 | [src/search.rs](src/search.rs) | finding the best pages |
 | [src/corpus.rs](src/corpus.rs) | lifespans, looking up a URL |
 | [src/writer.rs](src/writer.rs) | building a month |
-| [python/asof/search.py](python/asof/search.py) | combining the corpus, live search and an optional reranker |
+| [python/asof/search.py](python/asof/search.py) | searching the corpus, with an optional reranker |
 | [python/asof/fetch.py](python/asof/fetch.py) | reading a URL as of a date |
 | [python/asof/archives/](python/asof/archives) | one small client per archive |
 | [tests/test_engine.py](tests/test_engine.py) | the claims above, checked against a slow and obvious model |
@@ -124,22 +121,21 @@ does much more than we needed.
 
 | | Pages with a leak | 95% interval |
 |---|---|---|
-| Prediction markets, corpus only | 0 of 1,000 | 0 to 0.38% |
-| Prediction markets, corpus and live search | 0 of 1,000 | 0 to 0.38% |
-| News headlines, corpus and live search | 2 of 1,000 | 0.05 to 0.73% |
-| Prediction markets, no cutoff | 249 of 300 | 78 to 87% |
+| Prediction markets | 0 of 1,000 | 0 to 0.38% |
+| News headlines | 1 of 660 | 0.03 to 0.85% |
+| Prediction markets, no cutoff | 135 of 155 | 81 to 91% |
 
 [eval/leaks.py](eval/leaks.py) searches 100 settled prediction markets as of a week before they closed, and 100
 news headlines as of two days before the article was saved. A language model then reads every page that comes back
 and flags anything nobody could have known yet. The last row runs 30 of the markets without a cutoff, to show that
-the judge catches leaks when they are there. The live search engine refused 5 of the 230 requests in the last three
-rows, so those searches used the corpus alone.
+the judge catches leaks when they are there.
 
-One of the two flagged pages is a real leak: text from the live search engine that is newer than the date the
-engine gives it. The other is a typo. A page saved in January 2019 says "late 2019", and
+The one flagged page is a typo. It was saved in January 2019 and says "late 2019", and
 [so does the Wayback Machine's copy](https://web.archive.org/web/20190203005133/https://www.kenya-today.com/news/breaking-hon-moses-kuria-resigns-as-gatundu-south-mp)
-from that February. A third of the results with live search on are vouched for only by that engine. They are marked
-`"verified": false`, and `strict` leaves them out.
+from that February.
+
+The last two rows were measured with version 0.2, which also asked a live search engine. They count only the pages
+that came from the corpus.
 
 Every search and verdict is in [eval/results](eval/results).
 
@@ -166,7 +162,7 @@ To put the API on the internet from the same machine, see [scripts/serve-public.
 ## Limits
 
 - Publishers that block Common Crawl are mostly missing.
-- About 15% of the pages it returns have no publication date. All have a save time, which is what the cutoff uses.
+- About 12% of the pages it returns have no publication date. All have a save time, which is what the cutoff uses.
 - Archive timestamps are trusted. A page stamped too early gets through unless its own text mentions a later date.
 - The datasets left out near-duplicates, so some copies of a page that existed are not here.
 - Only English is stemmed. Other languages are indexed word for word.

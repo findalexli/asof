@@ -174,17 +174,6 @@ def test_a_word_on_every_page_still_finds_them(tmp_path):
     assert len(corpus.search("quartz", 2, 6000)) == 5000
 
 
-def test_pages_from_elsewhere_score_like_pages_in_the_corpus(tmp_path):
-    rows = [
-        (f"https://a.com/{i}", f"# Bank {i} the\n\nbank rate cut {'filler ' * i}", i * DAY)
-        for i in range(1, 30)
-    ]
-    corpus = build(tmp_path, {"1": rows})
-    hits = corpus.search("the bank rate", 40 * DAY, 30)
-    again = corpus.score("the bank rate", 40 * DAY, [(h.text, h.saved) for h in hits])
-    assert [s for s, _ in again] == [h.score for h in hits]
-
-
 def test_sites(tmp_path):
     hosts = ["example.com", "news.example.com", "example.community", "notexample.com"]
     rows = [(f"https://{h}/{i}", f"same words {i}", 1) for h in hosts for i in range(5)]

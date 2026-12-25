@@ -20,12 +20,13 @@ from .net import Http
 from .search import Search, as_result
 from .times import CutoffError, iso, parse_cutoff
 
+NO_CORPUS = "nothing to search yet: build a corpus with `asof ingest`"
+
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
     snapshot_as_of: str | None = None
     max_results: int = Field(10, ge=1, le=50)
-    mode: Literal["hybrid", "index"] = "hybrid"
     search_domain_filter: list[str] = Field([], max_length=20)
     strict: bool = False
     max_snippet_chars: int = Field(600, ge=50, le=20_000)
@@ -56,7 +57,7 @@ class Services:
         self.fetcher = Fetcher(
             self.http, [a(self.http) for a in archives if a.name in s.archives], cache, self.corpus
         )
-        self.search = Search(s, self.corpus, self.fetcher)
+        self.search = Search(s, self.corpus)
 
     @asynccontextmanager
     async def running(self):
@@ -106,15 +107,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/v1/search", dependencies=[Depends(caller)])
     async def search(q: SearchRequest) -> dict:
-        start, now = time.monotonic(), cutoff_of(q.snapshot_as_of)
-        cutoff = now if q.snapshot_as_of else None
-        hits = await services.search.search(
-            q.query, cutoff, q.max_results, q.mode, q.search_domain_filter, q.strict
-        )
+        start, cutoff = time.monotonic(), cutoff_of(q.snapshot_as_of)
+        if not services.corpus:
+            raise HTTPException(503, NO_CORPUS)
+        hits = await services.search.search(q.query, cutoff, q.max_results, q.search_domain_filter, q.strict)
         return {
             "query": q.query,
-            "snapshot_as_of": iso(cutoff),
-            "results": [as_result(h, now, q.max_snippet_chars, q.max_content_chars) for h in hits],
+            "snapshot_as_of": iso(cutoff) if q.snapshot_as_of else None,
+            "results": [as_result(h, cutoff, q.max_snippet_chars, q.max_content_chars) for h in hits],
             "took_ms": round(1000 * (time.monotonic() - start)),
         }
 

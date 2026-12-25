@@ -23,9 +23,6 @@ AGO = re.compile(r"\b(\d{1,2})\s+(minute|min|hour|day)s?\s+ago\b", re.I)
 PLANNED = re.compile(
     r"\b(will|scheduled|expected|due|upcoming|planned|until|deadline|by|on or before|ends?|expires?)\b", re.I
 )
-SETTLED = re.compile(
-    r"\b(resolved\s*[·|:\-]?\s*(yes|no)?|market (has )?(closed|resolved)|final (score|result)s?)\b", re.I
-)
 
 
 def _date(y, m, d) -> datetime | None:
@@ -48,22 +45,16 @@ def dates_in(text: str) -> list[tuple[int, str, datetime]]:
     return sorted(found)
 
 
-def later_dates(text: str, cutoff: datetime, slack: timedelta = timedelta(days=2)) -> dict:
+def later_dates(text: str, cutoff: datetime) -> dict:
     """Dates after the cutoff, split into reported ones and ones the text describes as still to come."""
     reported, planned = [], 0
     for at, words, date in dates_in(text[:200_000]):
-        if date > cutoff + slack:
+        if date > cutoff + timedelta(days=2):  # time zones, and tomorrow's paper
             if PLANNED.search(text[max(0, at - 60) : at]):
                 planned += 1
             else:
                 reported.append(words)
     return {"later_dates": reported[:5], "future_mentions": planned, "suspicious": len(reported) >= 2}
-
-
-def reads_as_later(text: str, cutoff: datetime) -> bool:
-    """Whether text whose timestamp we cannot check mentions anything after the cutoff or a final outcome."""
-    found = later_dates(text, cutoff, slack=timedelta(0))
-    return bool(found["later_dates"] or found["future_mentions"] or SETTLED.search(text))
 
 
 def date_from_text(text: str, saved: datetime) -> datetime | None:
