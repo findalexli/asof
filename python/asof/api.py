@@ -16,6 +16,7 @@ from .archives.wikipedia import Wikipedia
 from .cache import Cache
 from .config import Settings
 from .fetch import Fetcher
+from .mcp import Tools
 from .net import Http
 from .search import Search, as_result
 from .times import CutoffError, iso, parse_cutoff
@@ -79,13 +80,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if not s.api_keys and not s.allow_anonymous:
         raise SystemExit("set ASOF_API_KEYS, or ASOF_ALLOW_ANONYMOUS=true for local use")
     services = Services(s)
-
-    @asynccontextmanager
-    async def lifespan(app: FastAPI):
-        async with services.running():
-            yield
-
-    app = FastAPI(title="asof", lifespan=lifespan)
     used: dict[str, tuple[float, float]] = {}  # caller: (requests left, when that was true)
 
     def caller(request: Request, authorization: Annotated[str, Header()] = "") -> None:
@@ -98,6 +92,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if left < 1:
             raise HTTPException(429, "rate limit exceeded", {"Retry-After": "1"})
         used[who] = (left - 1, now)
+
+    tools = Tools(services, lambda request: caller(request, request.headers.get("authorization", "")))
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        async with services.running(), tools.running():
+            yield
+
+    app = FastAPI(title="asof", lifespan=lifespan)
+    app.mount("/mcp", tools)
 
     def cutoff_of(value: str | None):
         try:

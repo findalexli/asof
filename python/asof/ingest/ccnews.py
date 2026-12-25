@@ -30,7 +30,7 @@ PUBLISHED = re.compile(
 )
 
 
-def rows(month: str, folder: Path, every: int = 1, workers: int = 2) -> Iterator[tuple]:
+def rows(month: str, folder: Path, every: int = 1, workers: int = 4) -> Iterator[tuple]:
     """Pages of a month, from one in `every` of its files."""
     files = listing(month)[::every]
     if not files:

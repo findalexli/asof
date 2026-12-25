@@ -10,6 +10,7 @@ dependencies = [
   "fastapi>=0.115",
   "htmldate>=1.9",
   "httpx[http2]>=0.27",
+  "mcp>=2.4",
   "mwparserfromhell>=0.6",
   "pydantic-settings>=2.3",
   "surt>=0.3",

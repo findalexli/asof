@@ -97,3 +97,27 @@ def test_strict_leaves_out_pages_that_mention_later_dates(tmp_path):
         body = {"query": "rates", "snapshot_as_of": "2024-09-11T00:00:00Z", "max_results": 20, "strict": True}
         results = api.post("/v1/search", json=body).json()["results"]
     assert len(results) == 20 and not any(r["leak_signals"]["suspicious"] for r in results)
+
+
+def test_an_agent_cannot_see_past_the_date_in_the_address(api):
+    def ask(date, method, **params):
+        body = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+        headers = {"accept": "application/json, text/event-stream", "mcp-protocol-version": "2025-06-18"}
+        return api.post(f"/mcp/{date}", json=body, headers=headers)
+
+    def call(date, name, **arguments):
+        return ask(date, "tools/call", name=name, arguments=arguments).json()["result"]["content"][0]["text"]
+
+    before, after = "2024-09-11T00:00:00Z", "2024-09-19T00:00:00Z"
+    tools = ask(before, "tools/list").json()["result"]["tools"]
+    assert [t["name"] for t in tools] == ["search", "read"]
+    assert not any("date" in p or "time" in p for t in tools for p in t["inputSchema"]["properties"])
+
+    assert "Fed weighs rate cut" in call(before, "search", query="Fed rates")
+    assert "Fed cuts rates" not in call(before, "search", query="Fed rates")
+    assert "may cut rates" in call(before, "read", url="https://a.com/fed")
+    assert "The Fed cut rates" in call(after, "read", url="https://a.com/fed")
+    assert "Nothing found" in call("2024-01-01T00:00:00Z", "search", query="Fed rates")
+
+    assert ask("yesterday", "tools/list").status_code == 400
+    assert api.post(f"/mcp/{before}", json={}, headers={"authorization": "Bearer wrong"}).status_code == 401
