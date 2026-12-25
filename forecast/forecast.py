@@ -17,6 +17,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote
 
 INSTRUCTIONS = """You forecast real events. It is {day}, 00:00 UTC, and nothing after that has happened yet.
 {means}
@@ -42,6 +43,8 @@ ANSWER = {
     "required": ["probability", "why"],
 }
 TOOLS = ["mcp__asof__search", "mcp__asof__read"]
+# News sites report the odds the model is compared with, so pages that mention them are kept from it.
+WITHOUT = ["polymarket", "kalshi", "predictit", "prediction market", "betting market", "betting odds"]
 
 
 def ask(question: dict, at: str, api: str | None, model: str, effort: str) -> tuple[dict, list[dict]]:
@@ -50,7 +53,8 @@ def ask(question: dict, at: str, api: str | None, model: str, effort: str) -> tu
         f"Question: {question['question']}\n\nRules:\n{question['rules']}\n\n"
         f"Opened {question['opened'][:10]}, scheduled to end {question['ends'][:10]}."
     )
-    servers = {"asof": {"type": "http", "url": f"{api}/mcp/{at.replace('+00:00', 'Z')}"}} if api else {}
+    address = f"{api}/mcp/{at.replace('+00:00', 'Z')}?without={quote(','.join(WITHOUT))}"
+    servers = {"asof": {"type": "http", "url": address}} if api else {}
     command = [
         *("claude", "-p", "--model", model, "--effort", effort),
         *("--system-prompt", INSTRUCTIONS.format(day=at[:10], means=SEARCH if api else MEMORY)),
@@ -88,6 +92,8 @@ def read_and_searched(said: list[dict], at: str) -> dict:
                 call = calls[part["tool_use_id"]]
                 body = part["content"]
                 text = body if isinstance(body, str) else "".join(b.get("text", "") for b in body)
+                shown = "" if text.startswith("Could not read") else text.lower()
+                assert not any(w in shown for w in WITHOUT), "a page with betting odds was shown"
                 for saved in re.findall(r"^saved (\S{16})", text, re.M):
                     assert saved <= at[:16], f"a page saved {saved} was shown as of {at}"
                 if call["name"] == TOOLS[0]:

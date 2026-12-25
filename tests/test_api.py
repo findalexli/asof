@@ -121,5 +121,10 @@ def test_an_agent_cannot_see_past_the_date_in_the_address(api):
     assert "Fed weighs rate cut" in call(before, "search", query="Fed rates", days=30)
     assert "Nothing found" in call("2025-09-11T00:00:00Z", "search", query="Fed rates", days=30)
 
+    blocked = call(f"{before}?without=polymarket,May%20Cut", "search", query="Fed rates")
+    assert "Fed rates note" in blocked and "Fed weighs rate cut" not in blocked
+    assert "blocked" in call(f"{before}?without=may%20cut", "read", url="https://a.com/fed")
+    assert "Fed weighs rate cut" in call(f"{before}?without=polymarket", "search", query="Fed rates")
+
     assert ask("yesterday", "tools/list").status_code == 400
     assert api.post(f"/mcp/{before}", json={}, headers={"authorization": "Bearer wrong"}).status_code == 401

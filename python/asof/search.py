@@ -36,16 +36,23 @@ class Search:
         sites: list[str] | None = None,
         strict: bool = False,
         days: int | None = None,
+        without: tuple[str, ...] = (),
     ) -> list[Hit]:
         """The best pages that were visible at the cutoff, or of those saved in the last `days` before it.
 
-        `strict` leaves out pages that mention later dates.
+        `strict` leaves out pages that mention later dates, `without` those that contain any of these words.
         """
+
+        def wanted(h: Hit) -> bool:
+            if mentions(h.url + h.text, without):
+                return False
+            return not (strict and leaks.later_dates(h.text, cutoff)["suspicious"])
+
         since = unix(cutoff) - days * 86_400 if days else 0
         limit = 60 if self.reranker else max_results
         while True:
             found = await asyncio.to_thread(self._from_corpus, query, cutoff, limit, sites or [], since)
-            hits = [h for h in found if not (strict and leaks.later_dates(h.text, cutoff)["suspicious"])]
+            hits = [h for h in found if wanted(h)]
             if len(hits) >= max_results or len(found) < limit:
                 break
             limit *= 4
@@ -70,6 +77,11 @@ class Search:
         for h, s in zip(hits, scores, strict=True):
             h.score = s * recency(unix(h.saved), unix(cutoff))
         return sorted((h for h in hits if h.score >= 0.05), key=lambda h: h.score, reverse=True)
+
+
+def mentions(text: str, words: tuple[str, ...]) -> bool:
+    text = text.lower() if words else ""
+    return any(w in text for w in words)
 
 
 def unix(t: datetime) -> int:

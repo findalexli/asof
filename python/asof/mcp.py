@@ -1,7 +1,8 @@
 """Search and read as tools for an agent, over the Model Context Protocol.
 
 The date is in the address, http://localhost:8080/mcp/2024-09-11T00:00:00Z, which whoever runs the agent sets. The
-tools have no date to fill in, so the agent cannot ask for anything later.
+tools have no date to fill in, so the agent cannot ask for anything later. Adding ?without=polymarket,kalshi keeps pages
+that contain one of these words from it.
 """
 
 from collections.abc import Callable
@@ -14,7 +15,7 @@ from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from .search import as_result
+from .search import as_result, mentions
 from .times import CutoffError, parse_cutoff
 
 PAGE_CHARS = 12_000
@@ -68,6 +69,8 @@ class Tools:
         try:
             self.allow(request)
             scope["cutoff"] = parse_cutoff(scope["path"].rsplit("/", 1)[-1])
+            words = request.query_params.get("without", "").lower().split(",")
+            scope["without"] = tuple(w.strip() for w in words if w.strip())
         except HTTPException as e:
             return await JSONResponse({"detail": e.detail}, e.status_code, e.headers)(scope, receive, send)
         except CutoffError as e:
@@ -79,11 +82,14 @@ class Tools:
 
     async def _call(self, context, params) -> t.CallToolResult:
         tool = {"search": self._search, "read": self._read}[params.name]
-        answer = await tool(context.request.scope["cutoff"], **(params.arguments or {}))
+        scope = context.request.scope
+        answer = await tool(scope["cutoff"], scope["without"], **(params.arguments or {}))
         return t.CallToolResult(content=[t.TextContent(type="text", text=answer)])
 
-    async def _search(self, cutoff, query: str, days: int | None = None, max_results: int = 8) -> str:
-        hits = await self.services.search.search(query, cutoff, max_results, days=days)
+    async def _search(
+        self, cutoff, without, query: str, days: int | None = None, max_results: int = 8
+    ) -> str:
+        hits = await self.services.search.search(query, cutoff, max_results, days=days, without=without)
         found = [as_result(h, cutoff, 500, 0) for h in hits]
         return (
             "\n\n".join(
@@ -95,10 +101,12 @@ class Tools:
             or "Nothing found."
         )
 
-    async def _read(self, cutoff, url: str) -> str:
+    async def _read(self, cutoff, without, url: str) -> str:
         page = await self.services.fetcher.fetch(url, cutoff)
         if page.status != "ok":
             return f"Could not read it: {page.error}"
+        if mentions(url + page.content, without):
+            return "Could not read it: this page is blocked here."
         text = page.content[:PAGE_CHARS]
         more = (
             f"\n\n[{len(page.content) - PAGE_CHARS} more characters]"

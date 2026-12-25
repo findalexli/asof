@@ -42,6 +42,12 @@ def test_a_page_from_after_the_date_stops_the_run():
         )
 
 
+def test_a_page_with_betting_odds_stops_the_run():
+    odds = PAGE + " Polymarket puts it at 84%."
+    with pytest.raises(AssertionError, match="betting odds"):
+        forecast.read_and_searched(said("mcp__asof__read", {"url": "u"}, odds), "2026-11-17T00:00:00+00:00")
+
+
 def test_scores():
     rows = [
         {"id": "a", "topic": "x", "outcome": 1, "search": 0.9, "memory": 0.5, "market": 0.8},
