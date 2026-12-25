@@ -151,10 +151,10 @@ def test_reasons_that_repeat_their_source_are_found(tmp_path):
     file = tmp_path / "t.jsonl"
     file.write_text("\n".join(map(json.dumps, said("mcp__asof__read", {"url": "u"}, text))))
     assert site_data.copied(
-        "She said prices were still rising too quickly and that she would act again soon.", file
+        "She said prices were still rising too quickly and that she would act again soon.", [file]
     )
     assert not site_data.copied(
-        "The governor worries about prices, which makes another step likely this winter.", file
+        "The governor worries about prices, which makes another step likely this winter.", [file]
     )
 
 

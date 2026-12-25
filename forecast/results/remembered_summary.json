@@ -1,16 +1,17 @@
 {
- "asked": 107,
- "all": {
-  "forecasts": 107,
+ "main: every question, its dates averaged": {
   "questions": 107,
+  "stories": 65,
   "memory": {
    "brier": 0.0909,
    "interval": [
     0.0606,
     0.1257
    ],
-   "log": 0.3074,
-   "right_side": 0.916
+   "interval by day": [
+    0.0614,
+    0.1155
+   ]
   },
   "market": {
    "brier": 0.1738,
@@ -18,28 +19,42 @@
     0.1364,
     0.2126
    ],
-   "log": 0.5164,
-   "right_side": 0.729
+   "interval by day": [
+    0.1277,
+    0.2348
+   ]
   },
   "memory minus market": {
    "brier": -0.0829,
    "interval": [
     -0.1257,
     -0.0406
-   ]
+   ],
+   "interval by day": [
+    -0.1408,
+    -0.0386
+   ],
+   "chance": 0.0005
   }
  },
- "date 1": {
-  "forecasts": 107,
+ "missing": {
+  "not settled": 0,
+  "no market price": 0,
+  "not answered": 0
+ },
+ "first date": {
   "questions": 107,
+  "stories": 65,
   "memory": {
    "brier": 0.0909,
    "interval": [
     0.0606,
     0.1257
    ],
-   "log": 0.3074,
-   "right_side": 0.916
+   "interval by day": [
+    0.0614,
+    0.1155
+   ]
   },
   "market": {
    "brier": 0.1738,
@@ -47,28 +62,37 @@
     0.1364,
     0.2126
    ],
-   "log": 0.5164,
-   "right_side": 0.729
+   "interval by day": [
+    0.1277,
+    0.2348
+   ]
   },
   "memory minus market": {
    "brier": -0.0829,
    "interval": [
     -0.1257,
     -0.0406
-   ]
+   ],
+   "interval by day": [
+    -0.1408,
+    -0.0386
+   ],
+   "chance": 0.0005
   }
  },
- "market between 20% and 80%": {
-  "forecasts": 62,
+ "first date, market between 20% and 80%": {
   "questions": 62,
+  "stories": 41,
   "memory": {
    "brier": 0.1264,
    "interval": [
     0.0847,
     0.175
    ],
-   "log": 0.4064,
-   "right_side": 0.887
+   "interval by day": [
+    0.0841,
+    0.1635
+   ]
   },
   "market": {
    "brier": 0.2224,
@@ -76,18 +100,67 @@
     0.1916,
     0.2561
    ],
-   "log": 0.6372,
-   "right_side": 0.629
+   "interval by day": [
+    0.1894,
+    0.2574
+   ]
   },
   "memory minus market": {
    "brier": -0.0961,
    "interval": [
     -0.1445,
     -0.0437
-   ]
+   ],
+   "interval by day": [
+    -0.1431,
+    -0.0612
+   ],
+   "chance": 0.0007
   }
  },
- "calibration": {
+ "first date, opened before November 2026": {
+  "questions": 107,
+  "stories": 65,
+  "memory": {
+   "brier": 0.0909,
+   "interval": [
+    0.0606,
+    0.1257
+   ],
+   "interval by day": [
+    0.0614,
+    0.1155
+   ]
+  },
+  "market": {
+   "brier": 0.1738,
+   "interval": [
+    0.1364,
+    0.2126
+   ],
+   "interval by day": [
+    0.1277,
+    0.2348
+   ]
+  },
+  "memory minus market": {
+   "brier": -0.0829,
+   "interval": [
+    -0.1257,
+    -0.0406
+   ],
+   "interval by day": [
+    -0.1408,
+    -0.0386
+   ],
+   "chance": 0.0005
+  }
+ },
+ "first date, opened since": {
+  "questions": 0
+ },
+ "yes": 0.495,
+ "calibration, all dates": {
   "memory": [
    {
     "said": 0.084,

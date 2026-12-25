@@ -25,10 +25,10 @@ def words(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
-def copied(why: str, transcript: Path, run: int = 12) -> str | None:
+def copied(why: str, transcripts: list[Path], run: int = 12) -> str | None:
     """A run of words in `why` that also stands in what the tools returned."""
     read = []
-    for m in map(json.loads, transcript.read_text().splitlines()):
+    for m in (json.loads(line) for t in transcripts for line in t.read_text().splitlines()):
         for part in m["message"]["content"] if m["type"] == "user" else []:
             if isinstance(part, dict) and part.get("type") == "tool_result":
                 read += words(json.dumps(part["content"], ensure_ascii=False))
@@ -69,9 +69,25 @@ def earlier(day: str, days: int) -> str:
     return (date.fromisoformat(day) - timedelta(days=days)).isoformat()
 
 
+def score(name: str) -> dict:
+    """A summary written by score.py, with the wider of its two intervals."""
+
+    def widest(x):
+        if not isinstance(x, dict):
+            return x
+        x = {k: widest(v) for k, v in x.items()}
+        if by_day := x.pop("interval by day", None):
+            x["interval"] = max(x["interval"], by_day, key=lambda i: i[1] - i[0])
+        return x
+
+    return widest(json.loads((HERE / f"results/{name}_summary.json").read_text()))
+
+
 def main() -> None:
-    questions = lines(HERE / "questions/clean.jsonl")
-    results = {(r["id"], r["at"], r["search"]): r for r in lines(HERE / "results/clean.jsonl")}
+    questions = [q for q in lines(HERE / "questions/test.jsonl") if q["outcome"] is not None]
+    results = {}
+    for r in lines(HERE / "results/test.jsonl"):
+        results.setdefault((r["id"], r["at"], r["search"]), r)  # the first run
     out = []
     for q in questions:
         asked = []
@@ -79,7 +95,9 @@ def main() -> None:
             news, memory = (results.get((q["id"], x["at"], s)) for s in (True, False))
             if not news or not memory:
                 continue
-            stolen = copied(news["why"], TRANSCRIPTS / f"{q['id']}-{x['at'][:10]}-search.jsonl")
+            kept = list(TRANSCRIPTS.glob(f"{q['id']}-{x['at'][:10]}-search*.jsonl"))
+            assert kept, f"no transcript for {q['question']}"
+            stolen = copied(news["why"], kept)
             asked.append(
                 {
                     "at": x["at"][:10],
@@ -112,9 +130,7 @@ def main() -> None:
     commit = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
     ).stdout.strip()
-    scores = {
-        n: json.loads((HERE / f"results/{n}_summary.json").read_text()) for n in ("clean", "remembered")
-    }
+    scores = {n: score(n) for n in ("test", "dates", "remembered")}
     opened = {r["id"]: r for r in lines(HERE / "results/open.jsonl")}
     sealed = [
         {k: q[k] for k in ("question", "url", "outcome")}
