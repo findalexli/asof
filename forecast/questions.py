@@ -30,45 +30,19 @@ import httpx
 
 GAMMA, DATA = "https://gamma-api.polymarket.com", "https://data-api.polymarket.com/v2"
 SKIP_TAGS = re.compile(
-    r"sports|esports|games|nfl|crypto|weather|stocks|up or down|hit price|tweet|mentions|finance updown|commodities"
+    r"sports|esports|games|\bnfl\b|crypto|weather|stocks|up or down|hit price|tweet|mentions|finance updown|commodities"
     r"|box office|pre-market|token|airdrop|app store|youtube|spotify|forex|equities",
     re.I,
 )
 SKIP_TITLES = re.compile(
-    r"\bvs\.? |price of|close above|how many|# of|largest company|market cap|FDV|posts|claude|fable", re.I
+    r"\bvs\.? |price of|close above|how many|# of|largest company|market cap|FDV|posts|claude|fable",
+    re.I,
 )
-BROAD = {
-    "Politics",
-    "Elections",
-    "World",
-    "Geopolitics",
-    "World Elections",
-    "Global Elections",
-    "Trump",
-    "Tech",
-}
-BROAD |= {
-    "Culture",
-    "Recurring",
-    "Economy",
-    "Main Election",
-    "Finance",
-    "Business",
-    "Military",
-    "Macro Indicators",
-}
-COUNTRIES = {
-    "Taiwan",
-    "Spain",
-    "Iran",
-    "Ukraine",
-    "Russia",
-    "Israel",
-    "Australia",
-    "Switzerland",
-    "Japan",
-    "China",
-}
+BROAD = set(
+    "Politics,Elections,World,Geopolitics,World Elections,Global Elections,Trump,Tech,Culture,Recurring,Economy,"
+    "Main Election,Finance,Business,Military,Macro Indicators".split(",")
+)
+COUNTRIES = set("Taiwan,Spain,Iran,Ukraine,Russia,Israel,Australia,Switzerland,Japan,China".split(","))
 http = httpx.Client(timeout=60, transport=httpx.HTTPTransport(local_address="0.0.0.0", retries=4))
 
 
