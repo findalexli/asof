@@ -17,6 +17,7 @@ def main() -> None:
         "--from", dest="dataset", choices=["atlantic-cc", "ccnews2024plus", "cc-news"], default="atlantic-cc"
     )
     c.add_argument("--every", type=int, default=1, help="cc-news only: read one in this many files")
+    c.add_argument("--since", default="", help="cc-news only: leave out what was saved before this day")
     c.add_argument("--replace", action="store_true", help="build months again that are already there")
     c.add_argument("--limit", type=int, help="only a sample: stop each month after this many pages")
     c.add_argument(
@@ -43,7 +44,7 @@ def main() -> None:
     if a.command == "ingest":
         from .ingest import ingest
 
-        ingest(settings, a.months, a.dataset, a.limit, a.level, a.every, a.replace)
+        ingest(settings, a.months, a.dataset, a.limit, a.level, a.every, a.since, a.replace)
     elif a.command == "dates":
         from .ingest.dates import build
 

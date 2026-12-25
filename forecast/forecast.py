@@ -1,7 +1,7 @@
 """Ask a Claude model for the probability of each question, as of each of its dates.
 
-    python forecast/forecast.py questions/clean.jsonl results/clean.jsonl --search http://localhost:8080
-    python forecast/forecast.py questions/clean.jsonl results/clean.jsonl
+    python forecast/forecast.py questions/test.jsonl --results results/test.jsonl --search http://localhost:8080
+    python forecast/forecast.py questions/test.jsonl --results results/test.jsonl
 
 With --search the model gets two tools, search and read, from asof's /mcp/<date> address, and no others. Without it,
 the model has only its memory. Runs through the `claude` command line; answers already in the results are kept.
@@ -10,11 +10,13 @@ the model has only its memory. Runs through the `claude` command line; answers a
 import argparse
 import json
 import os
+import random
 import re
 import subprocess
 import tempfile
 import threading
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
@@ -44,7 +46,15 @@ ANSWER = {
 }
 TOOLS = ["mcp__asof__search", "mcp__asof__read"]
 # News sites report the odds the model is compared with, so pages that mention them are kept from it.
-WITHOUT = ["polymarket", "kalshi", "predictit", "prediction market", "betting market", "betting odds"]
+WITHOUT = [
+    "polymarket",
+    "kalshi",
+    "predictit",
+    "prediction market",
+    "betting market",
+    "betting odds",
+    "metaculus",
+]
 
 
 def ask(question: dict, at: str, api: str | None, model: str, effort: str) -> tuple[dict, list[dict]]:
@@ -107,14 +117,19 @@ def read_and_searched(said: list[dict], at: str) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("questions", type=Path)
-    p.add_argument("results", type=Path)
+    p.add_argument("questions", type=Path, nargs="+")
+    p.add_argument("--results", type=Path, required=True)
     p.add_argument(
         "--search", metavar="API", help="address of an asof API; without it the model has no tools"
     )
     p.add_argument("--model", default="claude-opus-5-6")
     p.add_argument("--effort", default="medium")
-    p.add_argument("--first", type=int, help="only the first so many questions")
+    p.add_argument(
+        "--at", help="ask as of this day instead, such as 2026-12-25: without search, a test of memory"
+    )
+    p.add_argument("--dates", type=int, help="only the first so many dates of each question")
+    p.add_argument("--runs", type=int, default=1, help="ask each question this many times")
+    p.add_argument("--sample", type=int, help="only a random so many questions")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument(
         "--transcripts", type=Path, default=Path("data/forecasts"), help="article text; not for sharing"
@@ -128,9 +143,14 @@ def main() -> None:
     a.results.parent.mkdir(parents=True, exist_ok=True)
     a.transcripts.mkdir(parents=True, exist_ok=True)
     known = [json.loads(line) for line in a.results.read_text().splitlines()] if a.results.exists() else []
-    done = {(r["id"], r["at"]) for r in known if all(r[k] == v for k, v in setting.items())}
-    questions = [json.loads(line) for line in a.questions.read_text().splitlines()][: a.first]
-    todo = [(q, x["at"]) for q in questions for x in q["ask"] if (q["id"], x["at"]) not in done]
+    done = Counter((r["id"], r["at"]) for r in known if all(r[k] == v for k, v in setting.items()))
+    questions = [json.loads(line) for f in a.questions for line in f.read_text().splitlines()]
+    if a.sample:
+        questions = random.Random(0).sample(questions, a.sample)
+    asked = [(q, x["at"]) for q in questions for x in q["ask"][: a.dates]]
+    if a.at:
+        asked = [(q, f"{a.at}T00:00:00+00:00") for q in questions if q["ends"][:10] < a.at]
+    todo = [(q, at) for q, at in asked for _ in range(a.runs - done[q["id"], at])]
     lock = threading.Lock()
 
     def run(job: tuple[dict, str]) -> None:
@@ -153,7 +173,7 @@ def main() -> None:
             "tokens_out": used["output_tokens"],
             "commit": commit,
         }
-        name = f"{q['id']}-{at[:10]}-{'search' if a.search else 'memory'}.jsonl"
+        name = f"{q['id']}-{at[:10]}-{'search' if a.search else 'memory'}-{end['session_id'][:8]}.jsonl"
         (a.transcripts / name).write_text("\n".join(map(json.dumps, said)))
         with lock, a.results.open("a") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")

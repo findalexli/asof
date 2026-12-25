@@ -30,9 +30,10 @@ PUBLISHED = re.compile(
 )
 
 
-def rows(month: str, folder: Path, every: int = 1, workers: int = 4) -> Iterator[tuple]:
-    """Pages of a month, from one in `every` of its files."""
-    files = listing(month)[::every]
+def rows(month: str, folder: Path, every: int = 1, since: str = "", workers: int = 4) -> Iterator[tuple]:
+    """Pages of a month, from one in `every` of its files, leaving out those begun before the day `since`."""
+    began = re.compile(r"CC-NEWS-(\d{8})")
+    files = [f for f in listing(month) if began.search(f)[1] >= since.replace("-", "")][::every]
     if not files:
         raise SystemExit(f"Common Crawl lists no news files for {month}")
     folder = folder / month

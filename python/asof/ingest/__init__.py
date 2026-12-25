@@ -16,14 +16,24 @@ Row = tuple[str, str, int, int | None]  # url, Markdown text, saved, published
 
 
 def ingest(
-    settings, months: str, dataset: str, limit: int | None, level: int, every: int = 1, replace: bool = False
+    settings,
+    months: str,
+    dataset: str,
+    limit: int | None,
+    level: int,
+    every: int = 1,
+    since: str = "",
+    replace: bool = False,
 ) -> None:
     from . import atlantic, ccnews, ccnews2024plus
 
     read, suffix = {
         "atlantic-cc": (atlantic.rows, ""),
         "ccnews2024plus": (ccnews2024plus.rows, "-ccnews2024plus"),
-        "cc-news": (lambda month, ahead: ccnews.rows(month, settings.data_dir / "ccnews", every), "-cc-news"),
+        "cc-news": (
+            lambda month, ahead: ccnews.rows(month, settings.data_dir / "ccnews", every, since),
+            "-cc-news",
+        ),
     }[dataset]
     corpus, text = settings.corpus_dir, settings.text_dir
     dates = Dates(settings.data_dir / "dates")

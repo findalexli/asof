@@ -106,9 +106,9 @@ def test_ccnews_reads_each_file_once(tmp_path, monkeypatch):
         return f.getvalue()
 
     files = {
-        "a/1.warc.gz": warc("https://a.com/1", "200 OK"),
-        "a/2.warc.gz": warc("https://a.com/2", "404 Not Found"),
-        "a/3.warc.gz": warc("https://a.com/3", "200 OK"),
+        "a/CC-NEWS-20261101-1.warc.gz": warc("https://a.com/1", "200 OK"),
+        "a/CC-NEWS-20261102-2.warc.gz": warc("https://a.com/2", "404 Not Found"),
+        "a/CC-NEWS-20261103-3.warc.gz": warc("https://a.com/3", "200 OK"),
     }
     asked = []
 
@@ -127,3 +127,4 @@ def test_ccnews_reads_each_file_once(tmp_path, monkeypatch):
         ]
     assert len(asked) == 3
     assert [r[0] for r in ccnews.rows("2026-11", tmp_path, every=3)] == ["https://a.com/1"]
+    assert [r[0] for r in ccnews.rows("2026-11", tmp_path, since="2026-11-02")] == ["https://a.com/3"]

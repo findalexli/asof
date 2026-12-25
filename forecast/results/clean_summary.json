@@ -1,0 +1,790 @@
+{
+ "main: first date of each question": {
+  "questions": 90,
+  "stories": 59,
+  "memory": {
+   "brier": 0.2804,
+   "interval": [
+    0.2163,
+    0.3453
+   ],
+   "interval by day": [
+    0.1914,
+    0.3746
+   ]
+  },
+  "search": {
+   "brier": 0.2456,
+   "interval": [
+    0.1908,
+    0.3074
+   ],
+   "interval by day": [
+    0.1736,
+    0.328
+   ]
+  },
+  "market": {
+   "brier": 0.2316,
+   "interval": [
+    0.1872,
+    0.2829
+   ],
+   "interval by day": [
+    0.189,
+    0.2781
+   ]
+  },
+  "both": {
+   "brier": 0.2273,
+   "interval": [
+    0.181,
+    0.2797
+   ],
+   "interval by day": [
+    0.1738,
+    0.2883
+   ]
+  },
+  "search minus memory": {
+   "brier": -0.0348,
+   "interval": [
+    -0.0898,
+    0.0182
+   ],
+   "interval by day": [
+    -0.1035,
+    0.0252
+   ],
+   "chance": 0.2482
+  },
+  "search minus market": {
+   "brier": 0.014,
+   "interval": [
+    -0.0238,
+    0.0574
+   ],
+   "interval by day": [
+    -0.0352,
+    0.0652
+   ],
+   "chance": 0.5044
+  },
+  "memory minus market": {
+   "brier": 0.0488,
+   "interval": [
+    -0.0147,
+    0.1103
+   ],
+   "interval by day": [
+    -0.0352,
+    0.1353
+   ],
+   "chance": 0.1487
+  },
+  "both minus market": {
+   "brier": -0.0043,
+   "interval": [
+    -0.0234,
+    0.015
+   ],
+   "interval by day": [
+    -0.0288,
+    0.0207
+   ],
+   "chance": 0.6741
+  }
+ },
+ "missing": {
+  "not settled": 0,
+  "no market price": 0,
+  "not answered": 51
+ },
+ "all dates": {
+  "questions": 90,
+  "stories": 59,
+  "memory": {
+   "brier": 0.2849,
+   "interval": [
+    0.2189,
+    0.3529
+   ],
+   "interval by day": [
+    0.1914,
+    0.3831
+   ]
+  },
+  "search": {
+   "brier": 0.229,
+   "interval": [
+    0.1741,
+    0.2893
+   ],
+   "interval by day": [
+    0.1589,
+    0.3067
+   ]
+  },
+  "market": {
+   "brier": 0.1899,
+   "interval": [
+    0.1521,
+    0.2332
+   ],
+   "interval by day": [
+    0.1572,
+    0.2297
+   ]
+  },
+  "both": {
+   "brier": 0.1942,
+   "interval": [
+    0.155,
+    0.239
+   ],
+   "interval by day": [
+    0.1517,
+    0.2448
+   ]
+  },
+  "search minus memory": {
+   "brier": -0.0559,
+   "interval": [
+    -0.1105,
+    -0.0052
+   ],
+   "interval by day": [
+    -0.1244,
+    0.0029
+   ],
+   "chance": 0.0502
+  },
+  "search minus market": {
+   "brier": 0.0391,
+   "interval": [
+    -0.0055,
+    0.0872
+   ],
+   "interval by day": [
+    -0.0186,
+    0.1003
+   ],
+   "chance": 0.1045
+  },
+  "memory minus market": {
+   "brier": 0.095,
+   "interval": [
+    0.0306,
+    0.16
+   ],
+   "interval by day": [
+    0.0059,
+    0.182
+   ],
+   "chance": 0.0085
+  },
+  "both minus market": {
+   "brier": 0.0044,
+   "interval": [
+    -0.0154,
+    0.0242
+   ],
+   "interval by day": [
+    -0.0208,
+    0.0282
+   ],
+   "chance": 0.6778
+  }
+ },
+ "date 1, questions open at every date": {
+  "questions": 58,
+  "stories": 41,
+  "memory": {
+   "brier": 0.2455,
+   "interval": [
+    0.1717,
+    0.3283
+   ],
+   "interval by day": [
+    0.1426,
+    0.3693
+   ]
+  },
+  "search": {
+   "brier": 0.2657,
+   "interval": [
+    0.1894,
+    0.353
+   ],
+   "interval by day": [
+    0.1698,
+    0.3694
+   ]
+  },
+  "market": {
+   "brier": 0.2447,
+   "interval": [
+    0.1851,
+    0.3144
+   ],
+   "interval by day": [
+    0.1906,
+    0.2981
+   ]
+  },
+  "both": {
+   "brier": 0.2442,
+   "interval": [
+    0.1811,
+    0.3167
+   ],
+   "interval by day": [
+    0.1718,
+    0.3193
+   ]
+  },
+  "search minus memory": {
+   "brier": 0.0202,
+   "interval": [
+    -0.0247,
+    0.0668
+   ],
+   "interval by day": [
+    -0.0278,
+    0.0678
+   ],
+   "chance": 0.3974
+  },
+  "search minus market": {
+   "brier": 0.021,
+   "interval": [
+    -0.0304,
+    0.0785
+   ],
+   "interval by day": [
+    -0.0317,
+    0.0802
+   ],
+   "chance": 0.4621
+  },
+  "memory minus market": {
+   "brier": 0.0008,
+   "interval": [
+    -0.0656,
+    0.0723
+   ],
+   "interval by day": [
+    -0.0729,
+    0.0852
+   ],
+   "chance": 0.983
+  },
+  "both minus market": {
+   "brier": -0.0006,
+   "interval": [
+    -0.0268,
+    0.0244
+   ],
+   "interval by day": [
+    -0.0264,
+    0.0275
+   ],
+   "chance": 0.9698
+  }
+ },
+ "date 2, questions open at every date": {
+  "questions": 58,
+  "stories": 41,
+  "memory": {
+   "brier": 0.2595,
+   "interval": [
+    0.1752,
+    0.3529
+   ],
+   "interval by day": [
+    0.1451,
+    0.3945
+   ]
+  },
+  "search": {
+   "brier": 0.214,
+   "interval": [
+    0.1323,
+    0.3035
+   ],
+   "interval by day": [
+    0.1168,
+    0.3138
+   ]
+  },
+  "market": {
+   "brier": 0.1151,
+   "interval": [
+    0.0656,
+    0.1713
+   ],
+   "interval by day": [
+    0.0741,
+    0.1772
+   ]
+  },
+  "both": {
+   "brier": 0.1415,
+   "interval": [
+    0.0917,
+    0.1995
+   ],
+   "interval by day": [
+    0.0931,
+    0.1986
+   ]
+  },
+  "search minus memory": {
+   "brier": -0.0456,
+   "interval": [
+    -0.1124,
+    0.013
+   ],
+   "interval by day": [
+    -0.1312,
+    0.019
+   ],
+   "chance": 0.1707
+  },
+  "search minus market": {
+   "brier": 0.0989,
+   "interval": [
+    0.0202,
+    0.1845
+   ],
+   "interval by day": [
+    0.0016,
+    0.1954
+   ],
+   "chance": 0.022
+  },
+  "memory minus market": {
+   "brier": 0.1444,
+   "interval": [
+    0.0597,
+    0.2372
+   ],
+   "interval by day": [
+    0.0217,
+    0.2817
+   ],
+   "chance": 0.004
+  },
+  "both minus market": {
+   "brier": 0.0264,
+   "interval": [
+    -0.0052,
+    0.0577
+   ],
+   "interval by day": [
+    -0.0113,
+    0.0575
+   ],
+   "chance": 0.104
+  }
+ },
+ "first date, market between 20% and 80%": {
+  "questions": 65,
+  "stories": 40,
+  "memory": {
+   "brier": 0.2912,
+   "interval": [
+    0.2156,
+    0.3685
+   ],
+   "interval by day": [
+    0.2057,
+    0.3729
+   ]
+  },
+  "search": {
+   "brier": 0.2437,
+   "interval": [
+    0.1909,
+    0.3003
+   ],
+   "interval by day": [
+    0.1844,
+    0.3042
+   ]
+  },
+  "market": {
+   "brier": 0.2423,
+   "interval": [
+    0.2075,
+    0.278
+   ],
+   "interval by day": [
+    0.2041,
+    0.2722
+   ]
+  },
+  "both": {
+   "brier": 0.2325,
+   "interval": [
+    0.1921,
+    0.2732
+   ],
+   "interval by day": [
+    0.1913,
+    0.2717
+   ]
+  },
+  "search minus memory": {
+   "brier": -0.0475,
+   "interval": [
+    -0.1066,
+    0.0063
+   ],
+   "interval by day": [
+    -0.1058,
+    0.0039
+   ],
+   "chance": 0.1317
+  },
+  "search minus market": {
+   "brier": 0.0014,
+   "interval": [
+    -0.0408,
+    0.0474
+   ],
+   "interval by day": [
+    -0.0538,
+    0.0617
+   ],
+   "chance": 0.948
+  },
+  "memory minus market": {
+   "brier": 0.0489,
+   "interval": [
+    -0.0157,
+    0.1164
+   ],
+   "interval by day": [
+    -0.0318,
+    0.1345
+   ],
+   "chance": 0.1537
+  },
+  "both minus market": {
+   "brier": -0.0098,
+   "interval": [
+    -0.0322,
+    0.0135
+   ],
+   "interval by day": [
+    -0.0399,
+    0.0206
+   ],
+   "chance": 0.4049
+  }
+ },
+ "first date, opened before November 2026": {
+  "questions": 64,
+  "stories": 42,
+  "memory": {
+   "brier": 0.3208,
+   "interval": [
+    0.2433,
+    0.3969
+   ],
+   "interval by day": [
+    0.2065,
+    0.4234
+   ]
+  },
+  "search": {
+   "brier": 0.2634,
+   "interval": [
+    0.1937,
+    0.3428
+   ],
+   "interval by day": [
+    0.1762,
+    0.3579
+   ]
+  },
+  "market": {
+   "brier": 0.2218,
+   "interval": [
+    0.169,
+    0.2812
+   ],
+   "interval by day": [
+    0.1684,
+    0.281
+   ]
+  },
+  "both": {
+   "brier": 0.2296,
+   "interval": [
+    0.1732,
+    0.2954
+   ],
+   "interval by day": [
+    0.1657,
+    0.3008
+   ]
+  },
+  "search minus memory": {
+   "brier": -0.0574,
+   "interval": [
+    -0.1278,
+    0.0123
+   ],
+   "interval by day": [
+    -0.1498,
+    0.0382
+   ],
+   "chance": 0.146
+  },
+  "search minus market": {
+   "brier": 0.0416,
+   "interval": [
+    -0.0047,
+    0.0958
+   ],
+   "interval by day": [
+    -0.0182,
+    0.0987
+   ],
+   "chance": 0.1092
+  },
+  "memory minus market": {
+   "brier": 0.099,
+   "interval": [
+    0.0223,
+    0.1717
+   ],
+   "interval by day": [
+    -0.0161,
+    0.2101
+   ],
+   "chance": 0.019
+  },
+  "both minus market": {
+   "brier": 0.0078,
+   "interval": [
+    -0.0149,
+    0.0319
+   ],
+   "interval by day": [
+    -0.0216,
+    0.0356
+   ],
+   "chance": 0.5191
+  }
+ },
+ "first date, opened since": {
+  "questions": 26,
+  "stories": 21,
+  "memory": {
+   "brier": 0.181,
+   "interval": [
+    0.0826,
+    0.29
+   ],
+   "interval by day": [
+    0.0968,
+    0.3217
+   ]
+  },
+  "search": {
+   "brier": 0.2019,
+   "interval": [
+    0.1269,
+    0.2901
+   ],
+   "interval by day": [
+    0.1231,
+    0.3411
+   ]
+  },
+  "market": {
+   "brier": 0.2558,
+   "interval": [
+    0.1739,
+    0.3387
+   ],
+   "interval by day": [
+    0.1905,
+    0.3728
+   ]
+  },
+  "both": {
+   "brier": 0.2217,
+   "interval": [
+    0.1487,
+    0.3006
+   ],
+   "interval by day": [
+    0.153,
+    0.3436
+   ]
+  },
+  "search minus memory": {
+   "brier": 0.0209,
+   "interval": [
+    -0.0319,
+    0.069
+   ],
+   "interval by day": [
+    -0.0253,
+    0.0863
+   ],
+   "chance": 0.4524
+  },
+  "search minus market": {
+   "brier": -0.0539,
+   "interval": [
+    -0.1174,
+    0.0006
+   ],
+   "interval by day": [
+    -0.1135,
+    0.0199
+   ],
+   "chance": 0.082
+  },
+  "memory minus market": {
+   "brier": -0.0748,
+   "interval": [
+    -0.1644,
+    0.0062
+   ],
+   "interval by day": [
+    -0.1708,
+    0.0151
+   ],
+   "chance": 0.1022
+  },
+  "both minus market": {
+   "brier": -0.0342,
+   "interval": [
+    -0.0704,
+    -0.0037
+   ],
+   "interval by day": [
+    -0.0679,
+    0.0051
+   ],
+   "chance": 0.051
+  }
+ },
+ "yes": 0.444,
+ "calibration, all dates": {
+  "memory": [
+   {
+    "said": 0.078,
+    "happened": 0.343,
+    "n": 70
+   },
+   {
+    "said": 0.283,
+    "happened": 0.393,
+    "n": 28
+   },
+   {
+    "said": 0.493,
+    "happened": 0.5,
+    "n": 16
+   },
+   {
+    "said": 0.682,
+    "happened": 0.385,
+    "n": 13
+   },
+   {
+    "said": 0.895,
+    "happened": 0.714,
+    "n": 21
+   }
+  ],
+  "search": [
+   {
+    "said": 0.074,
+    "happened": 0.234,
+    "n": 47
+   },
+   {
+    "said": 0.304,
+    "happened": 0.455,
+    "n": 22
+   },
+   {
+    "said": 0.484,
+    "happened": 0.3,
+    "n": 30
+   },
+   {
+    "said": 0.669,
+    "happened": 0.625,
+    "n": 24
+   },
+   {
+    "said": 0.89,
+    "happened": 0.72,
+    "n": 25
+   }
+  ],
+  "market": [
+   {
+    "said": 0.074,
+    "happened": 0.167,
+    "n": 30
+   },
+   {
+    "said": 0.294,
+    "happened": 0.194,
+    "n": 31
+   },
+   {
+    "said": 0.491,
+    "happened": 0.452,
+    "n": 31
+   },
+   {
+    "said": 0.691,
+    "happened": 0.515,
+    "n": 33
+   },
+   {
+    "said": 0.917,
+    "happened": 0.913,
+    "n": 23
+   }
+  ],
+  "both": [
+   {
+    "said": 0.08,
+    "happened": 0.125,
+    "n": 32
+   },
+   {
+    "said": 0.317,
+    "happened": 0.312,
+    "n": 32
+   },
+   {
+    "said": 0.502,
+    "happened": 0.452,
+    "n": 42
+   },
+   {
+    "said": 0.694,
+    "happened": 0.609,
+    "n": 23
+   },
+   {
+    "said": 0.892,
+    "happened": 0.842,
+    "n": 19
+   }
+  ]
+ }
+}
