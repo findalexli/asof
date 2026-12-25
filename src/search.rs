@@ -38,6 +38,7 @@ pub struct Hit {
 pub struct Query<'a> {
     pub text: &'a str,
     pub cutoff: i64,
+    pub since: i64, // leaves out pages saved earlier
     pub limit: usize,
     pub sites: &'a [String],
     pub per_site: usize, // most results from one site, 0 for any number
@@ -75,7 +76,7 @@ impl Corpus {
         }
         let mut wide = q.limit * if q.per_site > 0 { 3 } else { 1 };
         let best = loop {
-            let found = self.top(&terms, &ranges, q.cutoff, wide);
+            let found = self.top(&terms, &ranges, q, wide);
             let exhausted = found.len() < wide;
             let kept = self.spread(found, q.per_site)?;
             if exhausted || kept.len() >= q.limit {
@@ -145,11 +146,11 @@ impl Corpus {
         (terms, unit)
     }
 
-    /// The pages to search in each part: none if it is from after the cutoff, else all or those of some sites.
+    /// The pages to search in each part: none if it is from another time, else all or those of some sites.
     fn page_ranges(&self, q: &Query) -> Result<Vec<Vec<Range<u32>>>> {
         let bounds: Vec<(String, String)> = q.sites.iter().map(|s| url::domain_range(s)).collect();
         let ranges = |p: &Part| {
-            if p.first as i64 > q.cutoff {
+            if p.first as i64 > q.cutoff || (p.last as i64) < q.since {
                 return Ok(vec![]);
             }
             if q.sites.is_empty() {
@@ -170,7 +171,7 @@ impl Corpus {
         self.parts.par_iter().map(ranges).collect()
     }
 
-    fn top(&self, terms: &[Term], ranges: &[Vec<Range<u32>>], cutoff: i64, limit: usize) -> Vec<Ranked> {
+    fn top(&self, terms: &[Term], ranges: &[Vec<Range<u32>>], q: &Query, limit: usize) -> Vec<Ranked> {
         if limit == 0 {
             return vec![];
         }
@@ -183,7 +184,7 @@ impl Corpus {
                 if i >= self.parts.len() {
                     return best.into_iter().map(|Reverse(r)| r).collect::<Vec<Ranked>>();
                 }
-                self.scan(i, terms, &ranges[i], cutoff, &bar, &mut best);
+                self.scan(i, terms, &ranges[i], q, &bar, &mut best);
             }
         })
         .concat();
@@ -197,7 +198,7 @@ impl Corpus {
         i: usize,
         terms: &[Term],
         ranges: &[Range<u32>],
-        cutoff: i64,
+        q: &Query,
         bar: &Bar,
         best: &mut BinaryHeap<Reverse<Ranked>>,
     ) {
@@ -212,7 +213,7 @@ impl Corpus {
             matches(t.headline, n, self.penalties[lengths[page as usize] as usize])
         };
         // Scores below are before age is taken into account. In this part, age leaves at most this share.
-        let youngest = recency((part.last as i64).min(cutoff), cutoff);
+        let youngest = recency((part.last as i64).min(q.cutoff), q.cutoff);
         let needed = || (bar.score.load(Ordering::Relaxed) as f64 / youngest) as u64;
 
         let mut sums = vec![0u64; WINDOW];
@@ -265,8 +266,9 @@ impl Corpus {
                 running.retain(|(_, score)| score + rest >= wanted);
             }
             for (page, score) in &running {
-                if *score >= needed() && self.is_visible(i, *page, cutoff) {
-                    let aged = (*score as f64 * recency(part.saved(*page) as i64, cutoff)) as u64;
+                let saved = part.saved(*page) as i64;
+                if *score >= needed() && saved >= q.since && self.is_visible(i, *page, q.cutoff) {
+                    let aged = (*score as f64 * recency(saved, q.cutoff)) as u64;
                     bar.offer(best, (aged, Reverse(i), Reverse(*page)));
                 }
             }

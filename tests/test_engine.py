@@ -144,6 +144,9 @@ def test_skipping_never_changes_the_result(tmp_path):
         full = [(p.url, p.score) for p in corpus.search(query, cutoff, 12_000)]
         for limit in (1, 10, 100):
             assert [(p.url, p.score) for p in corpus.search(query, cutoff, limit)] == full[:limit]
+        since = cutoff - rng.randrange(1, 300) * DAY
+        recent = [(p.url, p.score) for p in corpus.search(query, cutoff, 12_000) if p.saved >= since]
+        assert [(p.url, p.score) for p in corpus.search(query, cutoff, 30, since=since)] == recent[:30]
         seen, spread = {}, []
         for url, score in full:
             seen[site(url)] = seen.get(site(url), 0) + 1

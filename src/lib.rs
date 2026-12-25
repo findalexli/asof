@@ -64,8 +64,9 @@ impl Corpus {
     }
 
     /// The best `limit` pages visible at `cutoff`, with at most `per_site` from one site (0: any number).
-    /// `sites` limits the search to these domains and their subdomains.
-    #[pyo3(signature = (query, cutoff, limit=10, sites=vec![], per_site=0))]
+    /// `sites` limits the search to these domains and their subdomains, `since` to pages saved from then on.
+    #[pyo3(signature = (query, cutoff, limit=10, sites=vec![], per_site=0, since=0))]
+    #[allow(clippy::too_many_arguments)] // named by the caller
     fn search(
         &self,
         py: Python<'_>,
@@ -74,8 +75,9 @@ impl Corpus {
         limit: usize,
         sites: Vec<String>,
         per_site: usize,
+        since: i64,
     ) -> Result<Vec<Page>> {
-        let query = search::Query { text: query, cutoff, limit, sites: &sites, per_site };
+        let query = search::Query { text: query, cutoff, since, limit, sites: &sites, per_site };
         let hits = py.detach(|| self.0.search(&query))?;
         Ok(hits.into_iter().map(|h| Page::new(h.page, h.passage, h.score)).collect())
     }

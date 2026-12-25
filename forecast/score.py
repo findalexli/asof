@@ -92,7 +92,7 @@ def main() -> None:
 
     who = [w for w in ("memory", "search") if any(w in g for g in given.values())]
     rows = []
-    for q in questions.values():
+    for q in (q for q in questions.values() if q["outcome"] is not None):
         for i, x in enumerate(q["ask"]):
             g = given.get((q["id"], x["at"]), {})
             if x["market"] is not None and all(w in g for w in who):

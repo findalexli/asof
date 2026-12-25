@@ -27,6 +27,11 @@ TOOLS = [
             "type": "object",
             "properties": {
                 "query": {"type": "string"},
+                "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Only pages saved in the last so many days. Use it for the latest news.",
+                },
                 "max_results": {"type": "integer", "minimum": 1, "maximum": 20, "default": 8},
             },
             "required": ["query"],
@@ -77,8 +82,8 @@ class Tools:
         answer = await tool(context.request.scope["cutoff"], **(params.arguments or {}))
         return t.CallToolResult(content=[t.TextContent(type="text", text=answer)])
 
-    async def _search(self, cutoff, query: str, max_results: int = 8) -> str:
-        hits = await self.services.search.search(query, cutoff, max_results)
+    async def _search(self, cutoff, query: str, days: int | None = None, max_results: int = 8) -> str:
+        hits = await self.services.search.search(query, cutoff, max_results, days=days)
         found = [as_result(h, cutoff, 500, 0) for h in hits]
         return (
             "\n\n".join(

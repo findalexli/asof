@@ -2,6 +2,12 @@
 
     python forecast/questions.py --ends 2026-11-15:2026-12-24 --days 14,3 --not-before 2026-11-01 > questions/clean.jsonl
 
+With --open it picks questions that nobody can answer yet, asked as of last midnight. Later, --update looks up which
+of them have settled.
+
+    python forecast/questions.py --open --ends 2027-01-05:2027-02-28 > questions/open.jsonl
+    python forecast/questions.py --update questions/open.jsonl
+
 A market is taken if it was scheduled to end in the window, was open on the first forecast date with a price between
 5% and 95%, and settled as a clean Yes or No. Each event gives one question, the one the market was least sure about,
 and at most four questions share a topic and an end date, so that one election night does not decide the score.
@@ -18,12 +24,13 @@ import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 
 import httpx
 
 GAMMA, DATA = "https://gamma-api.polymarket.com", "https://data-api.polymarket.com/v2"
 SKIP_TAGS = re.compile(
-    r"sports|esports|games|crypto|weather|stocks|up or down|hit price|tweet|mentions|finance updown|commodities"
+    r"sports|esports|games|nfl|crypto|weather|stocks|up or down|hit price|tweet|mentions|finance updown|commodities"
     r"|box office|pre-market|token|airdrop|app store|youtube|spotify|forex|equities",
     re.I,
 )
@@ -118,26 +125,50 @@ def topic(m: dict, tags: list[str]) -> str:
     return f"{subject} {moment(m['endDate']).date()}"
 
 
+def update(file: Path) -> None:
+    rows = [json.loads(line) for line in file.read_text().splitlines()]
+    for r in rows:
+        m = get(f"{GAMMA}/markets/{r['id']}")
+        if r["outcome"] is None and m["closed"] and sorted(json.loads(m["outcomePrices"])) == ["0", "1"]:
+            settled = moment(m["closedTime"])
+            r |= {"outcome": int(json.loads(m["outcomePrices"])[0]), "settled": settled.isoformat()}
+            r["curve"] = curve(json.loads(m["clobTokenIds"])[0], settled)
+            print("yes" if r["outcome"] else "no ", r["question"])
+    file.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    print(sum(r["outcome"] is not None for r in rows), "of", len(rows), "settled")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--ends", required=True, help="first and last scheduled end, 2026-11-15:2026-12-24")
+    p.add_argument("--open", action="store_true", help="questions that have not settled")
+    p.add_argument("--update", metavar="FILE", help="fill in the outcomes of questions picked with --open")
+    p.add_argument("--ends", help="first and last scheduled end, 2026-11-15:2026-12-24")
     p.add_argument("--days", default="14,3", help="forecast this many days before the scheduled end")
     p.add_argument("--not-before", default="2000-01-01", help="no forecast date before this one")
     p.add_argument("--volume", type=int, default=50_000, help="least dollars traded")
     p.add_argument("--sample", type=int, help="keep a random so many")
     p.add_argument("--per-topic", type=int, default=4, help="most questions with the same topic and end date")
     a = p.parse_args()
+    if a.update:
+        return update(Path(a.update))
+    if not a.ends:
+        p.error("--ends is needed")
+    midnight = datetime.combine(datetime.now(UTC), datetime.min.time(), UTC)
     first, last = (date.fromisoformat(d) for d in a.ends.split(":"))
     days = [int(d) for d in a.days.split(",")]
     start = datetime.fromisoformat(a.not_before).replace(tzinfo=UTC)
 
     def dates(m: dict) -> list[datetime]:
         """Midnights, UTC, at which the question was still open."""
+        if a.open:
+            return [midnight]
         end = datetime.combine(moment(m["endDate"]), datetime.min.time(), UTC)
         asked = [end - timedelta(days=d) for d in sorted(days, reverse=True)]
         return [t for t in asked if moment(m["createdAt"]) < t < moment(m["closedTime"])]
 
     def usable(m: dict) -> bool:
+        if a.open:
+            return m["acceptingOrders"] and moment(m["createdAt"]) < midnight
         clean = sorted(json.loads(m.get("outcomePrices") or "[]")) == ["0", "1"]
         asked = clean and m.get("closedTime") and dates(m)
         first = moment(m["endDate"]).date() - timedelta(days=max(days))
@@ -145,7 +176,9 @@ def main() -> None:
 
     with ThreadPoolExecutor(6) as pool:
         window = [first + timedelta(days=i) for i in range((last - first).days + 1)]
-        found = [m for ms in pool.map(lambda d: markets(d, a.volume, True), window) for m in ms if usable(m)]
+        found = [
+            m for ms in pool.map(lambda d: markets(d, a.volume, not a.open), window) for m in ms if usable(m)
+        ]
         found = [m for m in found if not SKIP_TITLES.search(m["question"] + " " + m["events"][0]["title"])]
         events = sorted({m["events"][0]["id"] for m in found})
         details = pool.map(lambda e: get(f"{GAMMA}/events/{e}"), events)
@@ -166,7 +199,7 @@ def main() -> None:
 
         def row(m: dict) -> dict:
             token = json.loads(m["clobTokenIds"])[0]
-            settled = moment(m["closedTime"])
+            settled = None if a.open else moment(m["closedTime"])
             return {
                 "id": m["id"],
                 "question": m["question"],
@@ -176,12 +209,12 @@ def main() -> None:
                 "topic": topic(m, tags[m["events"][0]["id"]]),
                 "opened": moment(m["createdAt"]).isoformat(),
                 "ends": moment(m["endDate"]).isoformat(),
-                "settled": settled.isoformat(),
+                "settled": settled and settled.isoformat(),
                 "volume": round(m["volumeNum"]),
                 "url": f"https://polymarket.com/event/{m['events'][0]['slug']}",
-                "outcome": int(json.loads(m["outcomePrices"])[0]),
+                "outcome": None if a.open else int(json.loads(m["outcomePrices"])[0]),
                 "ask": [{"at": t.isoformat(), "market": price(token, t)} for t in dates(m)],
-                "curve": curve(token, settled),
+                "curve": curve(token, settled or midnight),
             }
 
         rows = list(pool.map(row, chosen))

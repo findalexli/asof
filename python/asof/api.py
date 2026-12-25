@@ -27,6 +27,7 @@ NO_CORPUS = "nothing to search yet: build a corpus with `asof ingest`"
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
     snapshot_as_of: str | None = None
+    days: int | None = Field(None, ge=1)
     max_results: int = Field(10, ge=1, le=50)
     search_domain_filter: list[str] = Field([], max_length=20)
     strict: bool = False
@@ -114,7 +115,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         start, cutoff = time.monotonic(), cutoff_of(q.snapshot_as_of)
         if not services.corpus:
             raise HTTPException(503, NO_CORPUS)
-        hits = await services.search.search(q.query, cutoff, q.max_results, q.search_domain_filter, q.strict)
+        hits = await services.search.search(
+            q.query, cutoff, q.max_results, q.search_domain_filter, q.strict, q.days
+        )
         return {
             "query": q.query,
             "snapshot_as_of": iso(cutoff) if q.snapshot_as_of else None,

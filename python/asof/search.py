@@ -35,11 +35,16 @@ class Search:
         max_results: int = 10,
         sites: list[str] | None = None,
         strict: bool = False,
+        days: int | None = None,
     ) -> list[Hit]:
-        """The best pages that were visible at the cutoff. `strict` leaves out those that mention later dates."""
+        """The best pages that were visible at the cutoff, or of those saved in the last `days` before it.
+
+        `strict` leaves out pages that mention later dates.
+        """
+        since = unix(cutoff) - days * 86_400 if days else 0
         limit = 60 if self.reranker else max_results
         while True:
-            found = await asyncio.to_thread(self._from_corpus, query, cutoff, limit, sites or [])
+            found = await asyncio.to_thread(self._from_corpus, query, cutoff, limit, sites or [], since)
             hits = [h for h in found if not (strict and leaks.later_dates(h.text, cutoff)["suspicious"])]
             if len(hits) >= max_results or len(found) < limit:
                 break
@@ -48,9 +53,11 @@ class Search:
             hits = await self._rerank(query, cutoff, hits)
         return hits[:max_results]
 
-    def _from_corpus(self, query: str, cutoff: datetime, limit: int, sites: list[str]) -> list[Hit]:
+    def _from_corpus(
+        self, query: str, cutoff: datetime, limit: int, sites: list[str], since: int
+    ) -> list[Hit]:
         per_site = 0 if sites else self.settings.max_per_site
-        pages = self.corpus.search(query, unix(cutoff), limit, sites, per_site)
+        pages = self.corpus.search(query, unix(cutoff), limit, sites, per_site, since)
         return [
             Hit(p.url, p.title, p.text, p.source, utc(p.saved), utc(p.published), p.score, p.passage)
             for p in pages

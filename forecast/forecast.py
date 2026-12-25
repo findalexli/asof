@@ -26,8 +26,8 @@ Read the rules closely, since they decide more questions than the headline does.
 happen in the time that is left, then adjust for what is particular to this case. Look for the strongest reason you
 could be wrong before you settle on a number. You are scored with the Brier score, so say what you believe: neither
 hedge toward 50% nor round up to certainty."""
-SEARCH = """Your tools search and read the news as it stood at that moment. Look up the current state of affairs, not
-only the background, and stop when more reading would not change your number. Do not look for or use betting odds or
+SEARCH = """Your tools search and read the news as it stood at that moment, almost all of it in English. Look up the
+current state of affairs, not only the background, and stop when more reading would not change your number. Do not look for or use betting odds or
 prediction market prices: your number will be compared with them."""
 MEMORY = "You have no tools. Work from what you know."
 ANSWER = {
