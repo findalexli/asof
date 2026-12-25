@@ -144,8 +144,8 @@ def main() -> None:
     rows, missing = collect(questions, results)
 
     first = [r for r in rows if r["date"] == 0]
-    out = {"main: first date of each question": table(first), "missing": missing}
-    out["all dates"] = table(by_question(rows))
+    out = {"main: every question, its dates averaged": table(by_question(rows)), "missing": missing}
+    out["first date"] = table(first)
     last = max(r["date"] for r in rows)
     whole = {r["id"] for r in rows if r["date"] == last}  # the same questions at every date
     for i in range(last + 1) if last else ():

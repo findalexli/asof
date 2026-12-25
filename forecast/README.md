@@ -18,12 +18,12 @@ December 25 and will be added when they do.
 
 | | |
 |---|---|
-| Main result | Brier score with search minus without, on the first date of each question, averaged over questions |
+| Main result | Brier score with search minus without: the dates of a question averaged, then the questions |
 | Second | Brier score with search minus the market's |
-| Everything else | exploratory: later dates, kinds of question, calibration, the average of model and market |
+| Everything else | exploratory: each date by itself, kinds of question, calibration, the average of model and market |
 
 **What it can show.** In the pilot, on 90 other questions, search improved the score by 0.056 (95% interval 0.005 to
-0.11). With the spread seen there, this test would detect an effect of about 0.06 four times out of five. Published effects run from nothing to 0.04, so an
+0.11), and by 0.035 (-0.02 to 0.09) on their first dates alone. With the spread seen there, this test would detect an effect of about 0.06 four times out of five. Published effects run from nothing to 0.04, so an
 interval that includes zero is quite possible, and would be reported as such. It cannot show that a model beats the
 market: the best one in [Prophet Arena](https://arxiv.org/abs/2510.17638) led by 0.003.
 
