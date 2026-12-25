@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-ingest = ["pyarrow>=17", "huggingface_hub>=0.25", "numpy>=2"]
+ingest = ["fastwarc>=0.15", "huggingface_hub>=0.25", "numpy>=2", "pyarrow>=17", "resiliparse>=0.15"]
 rerank = ["sentence-transformers>=3.0"]
 
 [dependency-groups]

@@ -4,6 +4,7 @@ import logging
 import re
 import time
 from collections.abc import Iterator
+from pathlib import Path
 
 from .._engine import PartWriter, seal
 from .dates import Dates
@@ -14,20 +15,25 @@ BATCH = 20_000
 Row = tuple[str, str, int, int | None]  # url, Markdown text, saved, published
 
 
-def ingest(settings, months: str, dataset: str, limit: int | None, level: int) -> None:
-    from . import atlantic, ccnews2024plus
+def ingest(
+    settings, months: str, dataset: str, limit: int | None, level: int, every: int = 1, replace: bool = False
+) -> None:
+    from . import atlantic, ccnews, ccnews2024plus
 
     read, suffix = {
         "atlantic-cc": (atlantic.rows, ""),
         "ccnews2024plus": (ccnews2024plus.rows, "-ccnews2024plus"),
+        "cc-news": (lambda month, ahead: ccnews.rows(month, settings.data_dir / "ccnews", every), "-cc-news"),
     }[dataset]
     corpus, text = settings.corpus_dir, settings.text_dir
     dates = Dates(settings.data_dir / "dates")
     for month in months_in(months):
         name = month + suffix
         if (corpus / f"{name}.index").exists():
-            log.info("%s: already there", name)
-            continue
+            if not replace:
+                log.info("%s: already there", name)
+                continue
+            remove(corpus, text, name)
         start = time.monotonic()
         # A sample goes by another name, so that it is not taken for the whole month later.
         sample = f"{name}-sample"
@@ -37,9 +43,13 @@ def ingest(settings, months: str, dataset: str, limit: int | None, level: int) -
         pages = writer.finish()
         log.info("%s: %s pages in %.0f s", name, f"{pages:,}", time.monotonic() - start)
         if not limit:
-            (corpus / f"{sample}.index").unlink(missing_ok=True)
-            ((text or corpus) / f"{sample}.text.zst").unlink(missing_ok=True)
+            remove(corpus, text, sample)
     log.info("%s copies replaced by a newer one", f"{seal(corpus, text):,}")
+
+
+def remove(corpus: Path, text: Path | None, name: str) -> None:
+    (corpus / f"{name}.index").unlink(missing_ok=True)
+    ((text or corpus) / f"{name}.text.zst").unlink(missing_ok=True)
 
 
 def batches(rows: Iterator[Row], limit: int | None) -> Iterator[list[Row]]:

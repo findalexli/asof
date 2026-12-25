@@ -13,7 +13,11 @@ def main() -> None:
 
     c = commands.add_parser("ingest", help="add months of news to the corpus")
     c.add_argument("months", help="2024-01, or a range such as 2016-08:2026-10")
-    c.add_argument("--from", dest="dataset", choices=["atlantic-cc", "ccnews2024plus"], default="atlantic-cc")
+    c.add_argument(
+        "--from", dest="dataset", choices=["atlantic-cc", "ccnews2024plus", "cc-news"], default="atlantic-cc"
+    )
+    c.add_argument("--every", type=int, default=1, help="cc-news only: read one in this many files")
+    c.add_argument("--replace", action="store_true", help="build months again that are already there")
     c.add_argument("--limit", type=int, help="only a sample: stop each month after this many pages")
     c.add_argument(
         "--level", type=int, default=12, help="zstd level; 19 takes 10 times as long and saves 6%% of disk"
@@ -39,7 +43,7 @@ def main() -> None:
     if a.command == "ingest":
         from .ingest import ingest
 
-        ingest(settings, a.months, a.dataset, a.limit, a.level)
+        ingest(settings, a.months, a.dataset, a.limit, a.level, a.every, a.replace)
     elif a.command == "dates":
         from .ingest.dates import build
 
