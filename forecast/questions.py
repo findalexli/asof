@@ -12,6 +12,7 @@ Claude models, because a Claude model knows its own version.
 
 import argparse
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -123,6 +124,7 @@ def main() -> None:
     p.add_argument("--days", default="14,3", help="forecast this many days before the scheduled end")
     p.add_argument("--not-before", default="2000-01-01", help="no forecast date before this one")
     p.add_argument("--volume", type=int, default=50_000, help="least dollars traded")
+    p.add_argument("--sample", type=int, help="keep a random so many")
     p.add_argument("--per-topic", type=int, default=4, help="most questions with the same topic and end date")
     a = p.parse_args()
     first, last = (date.fromisoformat(d) for d in a.ends.split(":"))
@@ -158,6 +160,10 @@ def main() -> None:
                 topics[topic(m, tags[event])] += 1
                 best[event] = m
 
+        chosen = sorted(best.values(), key=lambda m: m["id"])
+        if a.sample and a.sample < len(chosen):
+            chosen = random.Random(0).sample(chosen, a.sample)
+
         def row(m: dict) -> dict:
             token = json.loads(m["clobTokenIds"])[0]
             settled = moment(m["closedTime"])
@@ -178,7 +184,7 @@ def main() -> None:
                 "curve": curve(token, settled),
             }
 
-        rows = list(pool.map(row, best.values()))
+        rows = list(pool.map(row, chosen))
     for r in sorted(rows, key=lambda r: (r["ends"], r["id"])):
         print(json.dumps(r, ensure_ascii=False))
     print(len(rows), "questions", file=sys.stderr)
