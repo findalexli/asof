@@ -1,6 +1,6 @@
 [project]
 name = "asof"
-version = "0.2.0"
+version = "0.3.0"
 description = "Search and read the web as it was at any past instant"
 readme = "README.md"
 license = "MIT"
