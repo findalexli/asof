@@ -42,9 +42,9 @@ class Fetcher:
         self.cache = cache
         self.corpus = corpus
 
-    async def fetch(self, url: str, cutoff: datetime | None, fast: bool = False) -> Fetched:
-        """`cutoff=None` reads the live page. `fast` settles for the first archives that answer quickly
-        instead of comparing all of them."""
+    async def fetch(self, url: str, cutoff: datetime | None, fast: bool = True) -> Fetched:
+        """`cutoff=None` reads the live page. `fast` settles for the copy in the corpus, or for the first
+        archives that answer quickly, instead of comparing all of them."""
         if "://" not in url:
             url = "https://" + url
         try:

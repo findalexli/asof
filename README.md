@@ -56,9 +56,10 @@ curl localhost:8080/v1/search -H 'content-type: application/json' -d '{
 Each result has a `title`, `url`, `snippet`, `date` (published, if known), `capture_time` (when this copy was
 saved), `archive` and `leak_signals` (dates after the cutoff found in the text).
 
-`POST /v1/fetch` takes up to 20 `urls` and a `snapshot_as_of`, and returns each page's last copy at that time
-from your corpus, Common Crawl, the Wayback Machine, Arquivo.pt or Wikipedia's history. `"freshness": "fast"`
-settles for the first archive that has one.
+`POST /v1/fetch` takes up to 20 `urls` and a `snapshot_as_of`, and returns each page as it was saved by that time.
+Pages in your corpus come from there. For others it asks Common Crawl, the Wayback Machine, Arquivo.pt or
+Wikipedia's history. `"freshness": "best"` asks all of them every time and returns the newest copy, which takes
+seconds.
 
 Set `ASOF_API_KEYS` and send `Authorization: Bearer <key>`. Settings are listed in
 [config.py](python/asof/config.py).

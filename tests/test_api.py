@@ -55,9 +55,16 @@ def test_long_headlines_are_cut(tmp_path):
     assert len(result["title"]) == 300 and result["snippet"].startswith("rates")
 
 
-def test_fetch_reads_the_corpus(api):
-    body = {"urls": ["a.com/fed"], "snapshot_as_of": "2024-09-11T00:00:00Z", "freshness": "fast"}
+def test_fetch_reads_the_corpus_before_asking_anyone(api, monkeypatch):
+    asked = []
+
+    async def lookup(self, archive, *_):
+        asked.append(archive.name)
+
+    monkeypatch.setattr("asof.fetch.Fetcher._lookup", lookup)
+    body = {"urls": ["a.com/fed"], "snapshot_as_of": "2024-09-11T00:00:00Z"}
     page = api.post("/v1/fetch", json=body).json()["results"][0]
+    assert "commoncrawl" not in asked and "wayback" not in asked
     assert page["status"] == "ok" and page["title"] == "Fed weighs rate cut"
     assert page["content"].endswith("may cut rates.") and page["capture_time"] == "2024-09-01T00:00:00Z"
 

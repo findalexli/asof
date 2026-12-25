@@ -36,7 +36,7 @@ class SearchRequest(BaseModel):
 class FetchRequest(BaseModel):
     urls: list[str] = Field(min_length=1, max_length=20)
     snapshot_as_of: str | None = None
-    freshness: Literal["best", "fast"] = "best"
+    freshness: Literal["fast", "best"] = "fast"
 
 
 class Services:

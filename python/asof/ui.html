@@ -62,7 +62,7 @@ form.onsubmit = async e => {
 async function read(url) {
   $('page').textContent = 'Loading…';
   try {
-    const page = (await post('/v1/fetch', {urls: [url], freshness: 'fast'})).results[0];
+    const page = (await post('/v1/fetch', {urls: [url]})).results[0];
     $('page').textContent = page.content ?? page.error;
   } catch (error) {
     $('page').textContent = error.message;
