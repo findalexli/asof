@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .archives.commoncrawl import CommonCrawl
 from .archives.pywb import Arquivo, Wayback
@@ -24,7 +24,12 @@ from .times import CutoffError, iso, parse_cutoff
 NO_CORPUS = "nothing to search yet: build a corpus with `asof ingest`"
 
 
-class SearchRequest(BaseModel):
+class Body(BaseModel):
+    # A misspelled snapshot_as_of must not quietly search the present.
+    model_config = ConfigDict(extra="forbid")
+
+
+class SearchRequest(Body):
     query: str = Field(min_length=1, max_length=2000)
     snapshot_as_of: str | None = None
     days: int | None = Field(None, ge=1)
@@ -35,7 +40,7 @@ class SearchRequest(BaseModel):
     max_content_chars: int = Field(0, ge=0, le=200_000)
 
 
-class FetchRequest(BaseModel):
+class FetchRequest(Body):
     urls: list[str] = Field(min_length=1, max_length=20)
     snapshot_as_of: str | None = None
     freshness: Literal["fast", "best"] = "fast"

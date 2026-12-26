@@ -74,6 +74,12 @@ def test_bad_cutoffs_are_rejected(api, cutoff):
     assert api.post("/v1/search", json={"query": "x", "snapshot_as_of": cutoff}).status_code == 400
 
 
+def test_a_misspelled_date_is_an_error_and_not_a_search_of_today(api):
+    late = {"as_of": "2024-09-11T00:00:00Z"}
+    assert api.post("/v1/search", json={"query": "x"} | late).status_code == 422
+    assert api.post("/v1/fetch", json={"urls": ["a.com/fed"]} | late).status_code == 422
+
+
 def test_keys_and_rate_limit(api):
     assert api.get("/v1/stats", headers={"authorization": "Bearer wrong"}).status_code == 401
     assert api.get("/healthz", headers={"authorization": ""}).status_code == 200
