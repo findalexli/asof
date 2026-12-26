@@ -2,7 +2,7 @@
 
     python eval/site_data.py data/corpus --api http://localhost:8080
 
-The page's searches run here against the corpus. The Fed question also runs through the API, with and
+The page's searches run here against the corpus. The example question also runs through the API, with and
 without a cutoff. Everything else is read from results/.
 """
 
@@ -23,7 +23,11 @@ TOPICS = [  # label, query, first cutoff, last cutoff, days between cutoffs, cut
     ("COVID vaccine", "coronavirus vaccine", "2020-01-05", "2021-01-03", 7, "2020-01-19"),
     ("US election 2024", "2024 presidential election", "2024-01-07", "2024-11-17", 7, "2024-11-03"),
 ]
-FED = {"query": "Will the Federal Reserve cut interest rates in September 2024?", "decided": "2024-09-18"}
+EXAMPLE = {
+    "query": "Will Joe Biden drop out of the 2024 presidential race?",
+    "decided": "2024-07-21",
+    "cutoff": "2024-07-14",
+}
 
 
 def topic(corpus, label, query, first, last, step, start) -> dict:
@@ -60,7 +64,7 @@ def main():
     corpus = Corpus(a.corpus, a.text)
 
     def ask(cutoff):
-        body = {"query": FED["query"], "snapshot_as_of": cutoff, "max_results": 15}
+        body = {"query": EXAMPLE["query"], "snapshot_as_of": cutoff, "max_results": 5}
         r = httpx.post(
             f"{a.api}/v1/search",
             json=body,
@@ -68,10 +72,7 @@ def main():
             timeout=120,
         )
         keep = ("title", "url", "date", "capture_time")
-        found = {}  # one copy of a story is enough
-        for x in r.raise_for_status().json()["results"]:
-            found.setdefault(re.sub(r"\W", "", x["title"].lower()), {k: x[k] for k in keep})
-        return list(found.values())[:5]
+        return [{k: x[k] for k in keep} for x in r.raise_for_status().json()["results"]]
 
     months: dict[str, int] = {}
     for name, pages, _, _ in corpus.parts:
@@ -83,8 +84,9 @@ def main():
     leaks = ("markets", "headlines", "markets_no_cutoff")
     out = {
         "topics": [topic(corpus, *t) for t in TOPICS],
-        "fed": FED
-        | {"asked": date.today().isoformat(), "ordinary": ask(None), "asof": ask("2024-09-11T00:00:00Z")},
+        "example": EXAMPLE
+        | {"asked": date.today().isoformat(), "ordinary": ask(None)}
+        | {"asof": ask(f"{EXAMPLE['cutoff']}T00:00:00Z")},
         "leaks": {name: result(f"leaks_{name}")["summary"] for name in leaks},
         "speed": result("speed"),
         "disk": {

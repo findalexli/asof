@@ -1,13 +1,18 @@
 """Search the corpus as of a time."""
 
 import asyncio
+import re
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from . import leaks
-from ._engine import recency
+from ._engine import recency, site
 from .rerank import Reranker
 from .times import iso
+
+# Pages with one headline are the same story if they were saved this close together. A headline that only starts the
+# same, or that one site uses again, soon belongs to another story.
+SAME_HEADLINE, SAME_START = timedelta(days=7), timedelta(days=1)
 
 
 @dataclass
@@ -49,10 +54,10 @@ class Search:
             return not (strict and leaks.later_dates(h.text, cutoff)["suspicious"])
 
         since = unix(cutoff) - days * 86_400 if days else 0
-        limit = 60 if self.reranker else max_results
+        limit = 60 if self.reranker else max_results + 5
         while True:
             found = await asyncio.to_thread(self._from_corpus, query, cutoff, limit, sites or [], since)
-            hits = [h for h in found if wanted(h)]
+            hits = one_copy_each([h for h in found if wanted(h)])
             if len(hits) >= max_results or len(found) < limit:
                 break
             limit *= 4
@@ -77,6 +82,27 @@ class Search:
         for h, s in zip(hits, scores, strict=True):
             h.score = s * recency(unix(h.saved), unix(cutoff))
         return sorted((h for h in hits if h.score >= 0.05), key=lambda h: h.score, reverse=True)
+
+
+def headline(title: str) -> str:
+    """Without the name of the site at the end."""
+    return re.split(r"\s[|–—-]\s(?=[^|–—]{2,40}$)", title)[0].strip() or title
+
+
+def one_copy_each(hits: list[Hit]) -> list[Hit]:
+    """The best copy of each story. Many sites print the same agency story, and some give it two addresses."""
+    kept, seen = [], {}
+    for h in hits:
+        words = re.findall(r"\w+", headline(h.title or "").lower())
+        copies = seen.setdefault(tuple(words[:10]), []) if len(words) > 3 else []
+        for other, theirs in copies:
+            same = words == theirs and site(h.url) != site(other.url)
+            if abs(h.saved - other.saved) < (SAME_HEADLINE if same else SAME_START):
+                break
+        else:
+            copies.append((h, words))
+            kept.append(h)
+    return kept
 
 
 def mentions(text: str, words: tuple[str, ...]) -> bool:

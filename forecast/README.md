@@ -8,7 +8,7 @@ ends, and how far is it from the market?
 
 **Answer.** Reading the news helps, and the market is still better. The questions and the design below were
 [published](https://github.com/findalexli/asof/tree/3469701/forecast) before any of the test forecasts were made. You can
-[play the same questions yourself](https://lishengzhi.com/asof/forecast/).
+[play the same questions yourself](https://lishengzhi.com/asof/#forecast).
 
 | 196 settled questions, 87 stories | Brier score | 95% interval |
 |---|---|---|
@@ -16,17 +16,22 @@ ends, and how far is it from the market?
 | Opus 5.6 reading the news | 0.175 | 0.142 to 0.216 |
 | The market at the same moment | 0.142 | 0.117 to 0.177 |
 | **News minus memory** | **-0.052** | -0.091 to -0.019 |
-| **News minus market** | **+0.033** | 0.005 to 0.066 |
+| **News minus market** | **+0.033** | 0.005 to 0.065 |
 
 Lower is better, and always saying 50% scores 0.25. On some dates the answer was all but public and the market said so.
-Leaving out the dates with a price above 95% or below 5% changes little: -0.049 (-0.088 to -0.017) against memory, +0.030
-(0.002 to 0.062) against the market.
+Leaving out the dates with a price above 95% or below 5% changes little: -0.049 (-0.088 to -0.016) against memory, +0.030
+(0.001 to 0.062) against the market.
+
+The market's price is the last one before the moment Opus was asked. Does its lead hang on that moment? Averaged over the
+day before, the lead is 0.028 (-0.000 to 0.060), and over the week before 0.024 (-0.004 to 0.059). So the market looks
+better, but chance is not ruled out. We added this check after seeing the results. ForecastBench's questions come without
+past prices and keep the one price.
 
 ## What else the answers show
 
 These were not the main result, so take them as leads.
 
-- **News was worth more as the end came closer.** On the 147 questions asked 14, 7 and 3 days ahead, the gain was 0.022,
+- **News was worth more as the end came closer.** On the 147 questions asked 14, 7 and 3 days ahead, the gain was 0.021,
   0.048 and 0.066. The growth is 0.045 (0.011 to 0.090). Two weeks ahead, no gain at all is still possible.
 - **The market's lead is in the busy questions.** Where $5,000 or more was traded it led Opus by 0.073 (0.022 to 0.141,
   86 questions). On the 85 quieter ones Opus was level with it (-0.010, from -0.044 to 0.023), perhaps because their
@@ -40,7 +45,8 @@ These were not the main result, so take them as leads.
   points. The largest was 19.
 
 An answer took 7.8 searches, 2.8 opened pages and $0.27 on average. No search returned a page saved after the question's
-date; `forecast.py` stops if one does.
+date; `forecast.py` stops if one does. Search has since stopped repeating a story that several sites print, so a new run
+sees slightly different results.
 
 ## The test
 

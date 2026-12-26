@@ -14,7 +14,7 @@ import argparse
 import json
 import random
 import statistics
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 DRAWS = 4000
@@ -41,7 +41,7 @@ def interval(values: list[float], groups: list[str]) -> list[float]:
         drawn = rng.choices(pairs, k=len(pairs))
         means.append(sum(s for s, _ in drawn) / sum(n for _, n in drawn))
     means.sort()
-    return [round(means[int(DRAWS * q)], 4) for q in (0.025, 0.975)]
+    return [round(means[int(DRAWS * q)], 6) for q in (0.025, 0.975)]
 
 
 def flips(values: list[float], groups: list[str]) -> float:
@@ -55,7 +55,7 @@ def flips(values: list[float], groups: list[str]) -> float:
 
 
 def summary(values: list[float], rows: list[dict]) -> dict:
-    out = {"brier": round(mean(values), 4), "interval": interval(values, [r["topic"] for r in rows])}
+    out = {"brier": round(mean(values), 6), "interval": interval(values, [r["topic"] for r in rows])}
     return out | {"interval by day": interval(values, [r["day"] for r in rows])}
 
 
@@ -119,6 +119,21 @@ def collect(questions: list[dict], results: list[dict]) -> tuple[list[dict], dic
                     "loss": loss,
                 }
     return rows, missing
+
+
+def smoothed(questions: list[dict], days: int) -> tuple[list[dict], int]:
+    """The questions with each market price averaged over the days before, and how many prices that changed."""
+    out, changed = [], 0
+    for q in questions:
+        asked = []
+        for x in q["ask"]:
+            end = datetime.fromisoformat(x["at"]).timestamp()
+            prices = [p for t, p in q.get("curve") or [] if end - days * 86_400 <= t <= end]
+            if prices and x["market"] is not None:
+                x, changed = x | {"market": mean(prices)}, changed + 1
+            asked.append(x)
+        out.append(q | {"ask": asked})
+    return out, changed
 
 
 def by_question(rows: list[dict]) -> list[dict]:
@@ -186,6 +201,11 @@ def main() -> None:
         change = [gain(late) - gain(early) for early, late in pairs]
         starts = [early for early, _ in pairs]
         out["search minus memory, change from the first date to the last"] = summary(change, starts)
+    for days, name in ((1, "a day"), (7, "a week")):
+        # Added after the results were known: does the market's score hang on the price of one moment?
+        calmer, changed = smoothed(questions, days)
+        scores = table(by_question(collect(calmer, results)[0]))
+        out[f"market price averaged over {name}"] = {"prices averaged": changed} | scores
     near = lambda low, high: [r for r in first if low <= r["said"]["market"][0] <= high]  # noqa: E731
     out["first date, market between 20% and 80%"] = table(near(0.2, 0.8))
     out["first date, opened before November 2026"] = table([r for r in first if r["opened"] < "2026-11-01"])

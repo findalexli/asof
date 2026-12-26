@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "forecast"))
 import questions
 import score
 import site_data
+from asof.search import headline
 
 import forecast
 
@@ -159,4 +160,40 @@ def test_reasons_that_repeat_their_source_are_found(tmp_path):
 
 
 def test_headlines_lose_the_name_of_the_site():
-    assert site_data.headline("Fed raises rates | Example News") == "Fed raises rates"
+    assert headline("Fed raises rates | Example News") == "Fed raises rates"
+
+
+def test_a_smoothed_price_uses_only_the_days_before():
+    day = 86_400
+    asked = {"at": "1970-01-11T00:00:00+00:00", "market": 0.9}
+    curve = [[7 * day, 0.0], [9.5 * day, 0.4], [10 * day, 0.6], [10.5 * day, 1.0]]
+    questions = [{"id": "1", "curve": curve, "ask": [asked]}, {"id": "2", "ask": [asked]}]
+    (one, two), changed = score.smoothed(questions, 1)
+    assert one["ask"][0]["market"] == 0.5 and two["ask"][0]["market"] == 0.9 and changed == 1
+    assert asked["market"] == 0.9
+
+
+def test_the_published_numbers_are_the_measured_ones():
+    scores = {name: site_data.score(name) for name in ("test", "dates", "remembered")}
+
+    def find(name, start):
+        return next(v for k, v in scores[name].items() if k.startswith(start))
+
+    def written(*summaries):
+        return [f"{abs(x):.3f}" for s in summaries for x in (s["brier"], *s["interval"])]
+
+    main, week = find("test", "main"), find("test", "market price averaged over a week")
+    news = written(main["search minus memory"])
+    each = written(main["memory"], main["search"], main["market"])
+    rest = written(main["search minus market"])
+    rest += [written(find("dates", f"date {i},")["search minus memory"])[0] for i in (1, 2, 3)]
+    rest += [written(s)[0] for s in (week["search minus market"], main["memory"], main["search"])]
+    rest += [written(find("remembered", "first date")[who])[0] for who in ("memory", "market")]
+    pages = {
+        "docs/index.html": news + rest,
+        "README.md": news + each,
+        "forecast/README.md": news + each + rest,
+    }
+    for page, numbers in pages.items():
+        text = (Path(__file__).parent.parent / page).read_text()
+        assert not [n for n in numbers if n not in text], page

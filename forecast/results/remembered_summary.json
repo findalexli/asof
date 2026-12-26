@@ -3,36 +3,36 @@
   "questions": 107,
   "stories": 65,
   "memory": {
-   "brier": 0.0909,
+   "brier": 0.090944,
    "interval": [
-    0.0606,
-    0.1257
+    0.060582,
+    0.12574
    ],
    "interval by day": [
-    0.0614,
-    0.1155
+    0.061446,
+    0.11545
    ]
   },
   "market": {
-   "brier": 0.1738,
+   "brier": 0.173848,
    "interval": [
-    0.1364,
-    0.2126
+    0.136433,
+    0.212562
    ],
    "interval by day": [
-    0.1277,
-    0.2348
+    0.127696,
+    0.234811
    ]
   },
   "memory minus market": {
-   "brier": -0.0829,
+   "brier": -0.082904,
    "interval": [
-    -0.1257,
-    -0.0406
+    -0.125705,
+    -0.040597
    ],
    "interval by day": [
-    -0.1408,
-    -0.0386
+    -0.140786,
+    -0.038608
    ],
    "chance": 0.0005
   }
@@ -46,36 +46,36 @@
   "questions": 107,
   "stories": 65,
   "memory": {
-   "brier": 0.0909,
+   "brier": 0.090944,
    "interval": [
-    0.0606,
-    0.1257
+    0.060582,
+    0.12574
    ],
    "interval by day": [
-    0.0614,
-    0.1155
+    0.061446,
+    0.11545
    ]
   },
   "market": {
-   "brier": 0.1738,
+   "brier": 0.173848,
    "interval": [
-    0.1364,
-    0.2126
+    0.136433,
+    0.212562
    ],
    "interval by day": [
-    0.1277,
-    0.2348
+    0.127696,
+    0.234811
    ]
   },
   "memory minus market": {
-   "brier": -0.0829,
+   "brier": -0.082904,
    "interval": [
-    -0.1257,
-    -0.0406
+    -0.125705,
+    -0.040597
    ],
    "interval by day": [
-    -0.1408,
-    -0.0386
+    -0.140786,
+    -0.038608
    ],
    "chance": 0.0005
   }
@@ -87,36 +87,36 @@
   "questions": 107,
   "stories": 65,
   "memory": {
-   "brier": 0.0909,
+   "brier": 0.090944,
    "interval": [
-    0.0606,
-    0.1257
+    0.060582,
+    0.12574
    ],
    "interval by day": [
-    0.0614,
-    0.1155
+    0.061446,
+    0.11545
    ]
   },
   "market": {
-   "brier": 0.1738,
+   "brier": 0.173848,
    "interval": [
-    0.1364,
-    0.2126
+    0.136433,
+    0.212562
    ],
    "interval by day": [
-    0.1277,
-    0.2348
+    0.127696,
+    0.234811
    ]
   },
   "memory minus market": {
-   "brier": -0.0829,
+   "brier": -0.082904,
    "interval": [
-    -0.1257,
-    -0.0406
+    -0.125705,
+    -0.040597
    ],
    "interval by day": [
-    -0.1408,
-    -0.0386
+    -0.140786,
+    -0.038608
    ],
    "chance": 0.0005
   }
@@ -125,74 +125,152 @@
   "questions": 107,
   "stories": 65,
   "memory": {
-   "brier": 0.0909,
+   "brier": 0.090944,
    "interval": [
-    0.0606,
-    0.1257
+    0.060582,
+    0.12574
    ],
    "interval by day": [
-    0.0614,
-    0.1155
+    0.061446,
+    0.11545
    ]
   },
   "market": {
-   "brier": 0.1738,
+   "brier": 0.173848,
    "interval": [
-    0.1364,
-    0.2126
+    0.136433,
+    0.212562
    ],
    "interval by day": [
-    0.1277,
-    0.2348
+    0.127696,
+    0.234811
    ]
   },
   "memory minus market": {
-   "brier": -0.0829,
+   "brier": -0.082904,
    "interval": [
-    -0.1257,
-    -0.0406
+    -0.125705,
+    -0.040597
    ],
    "interval by day": [
-    -0.1408,
-    -0.0386
+    -0.140786,
+    -0.038608
    ],
    "chance": 0.0005
+  }
+ },
+ "market price averaged over a day": {
+  "prices averaged": 107,
+  "questions": 107,
+  "stories": 65,
+  "memory": {
+   "brier": 0.090944,
+   "interval": [
+    0.060582,
+    0.12574
+   ],
+   "interval by day": [
+    0.061446,
+    0.11545
+   ]
+  },
+  "market": {
+   "brier": 0.169259,
+   "interval": [
+    0.132899,
+    0.207871
+   ],
+   "interval by day": [
+    0.123552,
+    0.229888
+   ]
+  },
+  "memory minus market": {
+   "brier": -0.078315,
+   "interval": [
+    -0.11906,
+    -0.037078
+   ],
+   "interval by day": [
+    -0.135026,
+    -0.034551
+   ],
+   "chance": 0.0002
+  }
+ },
+ "market price averaged over a week": {
+  "prices averaged": 107,
+  "questions": 107,
+  "stories": 65,
+  "memory": {
+   "brier": 0.090944,
+   "interval": [
+    0.060582,
+    0.12574
+   ],
+   "interval by day": [
+    0.061446,
+    0.11545
+   ]
+  },
+  "market": {
+   "brier": 0.172732,
+   "interval": [
+    0.139073,
+    0.208247
+   ],
+   "interval by day": [
+    0.134058,
+    0.223845
+   ]
+  },
+  "memory minus market": {
+   "brier": -0.081788,
+   "interval": [
+    -0.120936,
+    -0.040986
+   ],
+   "interval by day": [
+    -0.133404,
+    -0.043054
+   ],
+   "chance": 0.0002
   }
  },
  "first date, market between 20% and 80%": {
   "questions": 62,
   "stories": 41,
   "memory": {
-   "brier": 0.1264,
+   "brier": 0.126375,
    "interval": [
-    0.0847,
-    0.175
+    0.084708,
+    0.174959
    ],
    "interval by day": [
-    0.0841,
-    0.1635
+    0.084147,
+    0.163451
    ]
   },
   "market": {
-   "brier": 0.2224,
+   "brier": 0.222439,
    "interval": [
-    0.1916,
-    0.2561
+    0.191608,
+    0.25607
    ],
    "interval by day": [
-    0.1894,
-    0.2574
+    0.18941,
+    0.257384
    ]
   },
   "memory minus market": {
-   "brier": -0.0961,
+   "brier": -0.096064,
    "interval": [
-    -0.1445,
-    -0.0437
+    -0.144457,
+    -0.04372
    ],
    "interval by day": [
-    -0.1431,
-    -0.0612
+    -0.143121,
+    -0.061206
    ],
    "chance": 0.0007
   }
@@ -201,36 +279,36 @@
   "questions": 107,
   "stories": 65,
   "memory": {
-   "brier": 0.0909,
+   "brier": 0.090944,
    "interval": [
-    0.0606,
-    0.1257
+    0.060582,
+    0.12574
    ],
    "interval by day": [
-    0.0614,
-    0.1155
+    0.061446,
+    0.11545
    ]
   },
   "market": {
-   "brier": 0.1738,
+   "brier": 0.173848,
    "interval": [
-    0.1364,
-    0.2126
+    0.136433,
+    0.212562
    ],
    "interval by day": [
-    0.1277,
-    0.2348
+    0.127696,
+    0.234811
    ]
   },
   "memory minus market": {
-   "brier": -0.0829,
+   "brier": -0.082904,
    "interval": [
-    -0.1257,
-    -0.0406
+    -0.125705,
+    -0.040597
    ],
    "interval by day": [
-    -0.1408,
-    -0.0386
+    -0.140786,
+    -0.038608
    ],
    "chance": 0.0005
   }

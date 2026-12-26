@@ -3,15 +3,31 @@
 Time travel for web search. Pick a past date and search the news as it stood that day: every result is a copy
 of the page that had been saved by then.
 
-Use it to test a forecasting agent on questions that are already settled, without it reading the answer.
-[Try it in your browser](https://lishengzhi.com/asof/), or see
-[how it compares](https://lishengzhi.com/asof/#others) with Perplexity Time Machine, Exa Snapshot,
-Parallel Lookback, General Reasoning BackSearch and Epochal Time Portal.
+It is for testing how well an AI predicts events, without waiting for them. Ask it a question whose answer is known by
+now, as of a day when nobody knew it, and it gets only the news from before. [Try it in your
+browser](https://lishengzhi.com/asof/).
 
 [![A list of headlines about OpenAI. A red line marks November 17, 2023, and every headline saved after it is blacked out.](docs/og.png)](https://lishengzhi.com/asof/)
 
 It covers ten years of news and runs on one desktop PC: 211 million pages in 261 GB, full text and search index
-together. Finding the ten best takes the engine about 40 ms.
+together. Finding the ten best takes the engine about 40 ms. Five companies sell something similar as a hosted API;
+[here is how they compare](https://lishengzhi.com/asof/#others).
+
+## What it is for
+
+We gave Claude Opus 5.6 questions about November and December 2026, after its training data ends. It answered each one
+on up to three dates, once from memory and once with asof's search. Lower is better, and always saying 50% scores 0.25.
+
+| 196 settled questions | Brier score | 95% interval |
+|---|---|---|
+| From memory | 0.227 | 0.181 to 0.283 |
+| Reading the news of the day | 0.175 | 0.142 to 0.216 |
+| The prediction market at that moment | 0.142 | 0.117 to 0.177 |
+
+Reading the news helped by 0.052 (0.019 to 0.091), and the market was still better.
+[Play against it](https://lishengzhi.com/asof/#forecast), or read [how the test was built](forecast). Its questions and
+rules were public before the first answer. The same scripts test any Claude model, and any other agent can use the
+search.
 
 ## Quick start
 
@@ -55,7 +71,8 @@ curl localhost:8080/v1/search -H 'content-type: application/json' -d '{
 | `max_snippet_chars`, `max_content_chars` | 600, 0 | set the second to get page text with each result |
 
 Each result has a `title`, `url`, `snippet`, `date` (published, if known), `capture_time` (when this copy was
-saved), `archive` and `leak_signals` (dates after the cutoff found in the text).
+saved), `archive` and `leak_signals` (dates after the cutoff found in the text). A story that many sites print is
+returned once.
 
 `POST /v1/fetch` takes up to 20 `urls` and a `snapshot_as_of`, and returns each page as it was saved by that time.
 Pages in your corpus come from there. For others it asks Common Crawl, the Wayback Machine, Arquivo.pt or
@@ -71,9 +88,6 @@ claude mcp add --transport http news http://localhost:8080/mcp/2024-09-11T00:00:
 ```
 
 The date is in the address, which you set. The tools have no date to fill in, so an agent can't look past it.
-
-[forecast/](forecast) uses this to test how well a model predicts events it can't know about. You can
-[play against it](https://lishengzhi.com/asof/forecast/).
 
 ### Keys and settings
 
@@ -151,7 +165,7 @@ The one flagged page is a typo. It was saved in January 2019 and says "late 2019
 from that February.
 
 The last two rows were measured with version 0.2, which also asked a live search engine. They count only the pages
-that came from the corpus.
+that came from the corpus. All three were measured before search began to show each story once.
 
 Every search and verdict is in [eval/results](eval/results).
 

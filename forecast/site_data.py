@@ -1,4 +1,4 @@
-"""Write docs/forecast/data.json, which the web page draws, from the questions and results.
+"""Write docs/forecast.json, which the web page draws, from the questions and results.
 
     python forecast/site_data.py
 
@@ -8,9 +8,12 @@ twelve words in a row from anything it read.
 
 import json
 import re
+from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from asof.search import headline
 
 HERE = Path(__file__).parent
 TRANSCRIPTS = Path("data/forecasts")
@@ -36,11 +39,6 @@ def copied(why: str, transcripts: list[Path], run: int = 12) -> str | None:
     return next((r for r in runs if f" {r} " in text), None)
 
 
-def headline(title: str) -> str:
-    """Without the name of the site at the end."""
-    return re.split(r"\s[|–—-]\s(?=[^|–—]{2,40}$)", title)[0].strip() or title
-
-
 def pages(result: dict, after: str = "") -> list[list[str]]:
     """[title, address, saved] of what the searches showed, pages that were opened first, each story once."""
     seen, found = set(), []
@@ -58,6 +56,16 @@ def pages(result: dict, after: str = "") -> list[list[str]]:
         seen.add(key)
         found.append([title[:140], p["url"], p["saved"]])
     return found
+
+
+def closest(question: dict, found: list[list[str]], common: Counter, n: int) -> list[list[str]]:
+    """The pages whose headlines share the rarest words with the question, by date. Others are left out."""
+    about = {
+        w for w in words(question["question"] + " " + question["event"]) if common[w] < common.total() / 2000
+    }
+    shared = {p[1]: sum(1 / common[w] for w in about & set(words(p[0]))) for p in found}
+    best = sorted((p for p in found if shared[p[1]]), key=lambda p: -shared[p[1]])
+    return sorted(best[:n], key=lambda p: p[2])
 
 
 def day(t: int) -> str:
@@ -87,6 +95,8 @@ def main() -> None:
     results = {}
     for r in lines(HERE / "results/test.jsonl"):
         results.setdefault((r["id"], r["at"], r["search"]), r)  # the first run
+    titles = {p["title"] for r in results.values() if r["search"] for s in r["searches"] for p in s["pages"]}
+    common = Counter(w for title in titles for w in set(words(title)))
     out = []
     for q in questions:
         asked = []
@@ -116,14 +126,14 @@ def main() -> None:
         recent = [p for p in first["pages"] if p[2] >= q["opened"][:10]] or first["pages"]
         later = pages(results[q["id"], q["ask"][1]["at"], True], first["at"]) if len(asked) > 1 else []
         first["pages"], asked[1:] = (
-            sorted(recent[:6], key=lambda p: p[2]),
+            closest(q, recent if len(recent) > 9 else first["pages"], common, 6),
             [a | {"pages": []} for a in asked[1:]],
         )
         start = first["at"]
         out.append(
             {k: q[k] for k in ("id", "question", "event", "outcome", "url")}
             | {"ends": q["ends"][:10], "settled": q["settled"][:10], "asked": asked}
-            | {"later": sorted(later[:3], key=lambda p: p[2])}
+            | {"later": closest(q, later, common, 3)}
             | {"curve": [[t, round(p, 3)] for t, p in q["curve"] if day(t) >= earlier(start, 21)]}
         )
     scores = {n: score(n) for n in ("test", "dates", "remembered")}
@@ -138,7 +148,7 @@ def main() -> None:
         if q["id"] in opened
     ]
     data = {"questions": out, "scores": scores, "sealed": sealed}
-    target = HERE.parent / "docs/forecast/data.json"
+    target = HERE.parent / "docs/forecast.json"
     target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     hosts = {urlsplit(p[1]).netloc for q in out for p in q["asked"][0]["pages"]}
     print(

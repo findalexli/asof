@@ -39,6 +39,32 @@ def test_search(api):
     assert len(before) == 3  # one from a.com, and at most two of the five from b.com
 
 
+def test_each_story_is_shown_once(tmp_path):
+    def page(url, headline, *day):
+        return f"https://{url}", f"# {headline}\n\nThe Fed cut rates.", at(2024, *day), None
+
+    story, column = "Fed cuts rates by half a point", "Fed rates today: what to know"
+    long = "Fed cuts rates for the first time in four years, by half"  # only its first ten words are compared
+    pages = [
+        *(page(f"{s}.com/fed", f"{story} | {s}", 9, 18) for s in ("wabc", "wdef", "wghi")),
+        page("wabc.com/again", f"{story} | wabc", 9, 18),  # a second address
+        page("late.com/fed", story, 10, 18),  # a month later it is another story
+        page("daily.com/1", column, 9, 1),
+        page("daily.com/2", column, 9, 2),
+        page("npr.com/long", long, 9, 19),
+        page("station.com/long", f"{long} | WXYZ, Public Radio for the Whole of Northern Michigan", 9, 19),
+        page("other.com/long", f"{long}: what economists say now", 9, 24),
+    ]
+    w = PartWriter(tmp_path / "corpus", "2024", "test")
+    w.add(pages)
+    w.finish()
+    seal(tmp_path / "corpus")
+    with TestClient(create_app(Settings(_env_file=None, data_dir=tmp_path, allow_anonymous=True))) as api:
+        results = api.post("/v1/search", json={"query": "Fed cuts rates today"}).json()["results"]
+    urls = {r["url"].removeprefix("https://") for r in results}
+    assert len(results) == 6 and {"late.com/fed", "daily.com/1", "daily.com/2", "other.com/long"} < urls
+
+
 def test_searching_without_a_corpus_says_so(tmp_path):
     with TestClient(create_app(Settings(_env_file=None, data_dir=tmp_path, allow_anonymous=True))) as api:
         reply = api.post("/v1/search", json={"query": "rates"})
