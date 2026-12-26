@@ -120,7 +120,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 @media(prefers-reduced-motion:reduce){.page span,#cutoff{transition:none!important}}
 </style>
 
-<header><span>asof</span><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">Source on GitHub</a></header>
+<header><span>asof</span><a href="forecast/">Forecast against Opus</a><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">Source on GitHub</a></header>
 
 <main>
 <h1>Time travel for web search</h1>
@@ -151,7 +151,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <table id="compare">
 <thead><tr><th scope="col"></th><th scope="col">How far back</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th><th scope="col">Its own leak check</th></tr></thead>
 <tbody>
-<tr class="us"><th scope="row">asof</th><td data-l="How far back">August 2016</td><td data-l="Searches">207 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.15% of pages, 200 queries</td></tr>
+<tr class="us"><th scope="row">asof</th><td data-l="How far back">August 2016</td><td data-l="Searches">211 million news pages. Fetch reads any page the public archives hold</td><td data-l="1,000 searches">Free, on your own PC</td><td data-l="Leak check">0 to 0.15% of pages, 200 queries</td></tr>
 <tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back">365 days</td><td data-l="Searches">Its web index</td><td data-l="1,000 searches">$5</td><td data-l="Leak check"><a href="https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine">0.21 to 0.44% of pages</a>, 3,000 queries</td></tr>
 <tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back">5 months; more on enterprise plans</td><td data-l="Searches">400 billion stored page versions</td><td data-l="1,000 searches">Not published; 100 trial requests</td><td data-l="Leak check">None published</td></tr>
 <tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back">Not stated</td><td data-l="Searches">200 billion web pages</td><td data-l="1,000 searches">$1, access through sales</td><td data-l="Leak check"><a href="https://parallel.ai/blog/parallel-for-model-labs">None confirmed</a> in 224,550 results</td></tr>
@@ -172,7 +172,7 @@ pre{max-width:46em;margin:18px 0;padding:18px 20px;overflow-x:auto;background:#f
 <div id="revision" role="status"></div>
 
 <h2>What it searches</h2>
-<p><span id="total"></span> news pages saved by Common Crawl between August 2016 and October 2026, on one desktop PC.</p>
+<p><span id="total"></span> news pages saved by Common Crawl between August 2016 and December 2026, on one desktop PC.</p>
 <svg id="corpus" role="img" aria-label="Pages saved per month"></svg>
 <p id="month" class="note"></p>
 
@@ -356,7 +356,7 @@ function leakRates({markets, headlines, markets_no_cutoff}) {
 
 function size({speed, disk}) {
   const gb = b => Math.round(b / 1e9), per = b => Math.round(b / speed.pages), ms = run => Math.round(speed[run].median_ms);
-  $('size').textContent = `${(speed.pages / 1e6).toFixed(1)} million pages take ${gb(disk.index + disk.text)} GB: ${per(disk.text)} bytes a page for the text and ${per(disk.index)} for everything needed to search it. The engine finds and reads the ten best results among all of them in ${ms('second run')} ms, or ${ms('first run')} ms when the files have to come from disk.`;
+  $('size').textContent = `${(speed.pages / 1e6).toFixed(1)} million pages take ${gb(disk.index + disk.text)} GB: ${per(disk.text)} bytes a page for the text and ${per(disk.index)} for everything needed to search it. The engine finds and reads the ten best results among all of them in ${ms('second run')} ms, or ${ms('first run')} ms the first time a search is made.`;
 }
 
 function wikipedia() {

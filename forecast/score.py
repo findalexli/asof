@@ -13,6 +13,7 @@ together. Drawing the days on which questions settled is the check on that, and 
 import argparse
 import json
 import random
+import statistics
 from datetime import date
 from pathlib import Path
 
@@ -93,6 +94,7 @@ def collect(questions: list[dict], results: list[dict]) -> tuple[list[dict], dic
     rows, missing = [], {"not settled": 0, "no market price": 0, "not answered": 0}
     for q in questions:
         for i, x in enumerate(q["ask"]):
+            assert not q["settled"] or x["at"] < q["settled"], f"asked after the answer: {q['id']}"
             answers = given.get((q["id"], x["at"]), {})
             if q["outcome"] is None:
                 missing["not settled"] += 1
@@ -109,7 +111,13 @@ def collect(questions: list[dict], results: list[dict]) -> tuple[list[dict], dic
                 rows.append(
                     {"id": q["id"], "topic": q["topic"], "day": q["settled"][:10], "date": i, "ahead": ahead}
                 )
-                rows[-1] |= {"opened": q["opened"][:10], "outcome": q["outcome"], "said": said, "loss": loss}
+                rows[-1] |= {
+                    "volume": q.get("volume"),
+                    "opened": q["opened"][:10],
+                    "outcome": q["outcome"],
+                    "said": said,
+                    "loss": loss,
+                }
     return rows, missing
 
 
@@ -133,6 +141,21 @@ def after_the_end(questions: list[dict], results: list[dict]) -> dict | None:
     )
 
 
+def effort(rows: list[dict], results: list[dict]) -> dict:
+    """What an answer with search took on average, and how far repeated answers lie apart."""
+    found = [r for r in results if r["search"]]
+    spreads = [statistics.stdev(r["said"]["search"]) for r in rows if len(r["said"]["search"]) > 1]
+    return {
+        "answers": len(found),
+        "searches": round(mean(len(r["searches"]) for r in found), 1),
+        "pages opened": round(mean(len(r["opened"]) for r in found), 1),
+        "dollars": round(mean(r["dollars"] for r in found), 2),
+        "asked again": len(spreads),
+        "standard deviation, median": spreads and round(statistics.median(spreads), 3),
+        "standard deviation, largest": spreads and round(max(spreads), 3),
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("questions", type=Path, nargs="+")
@@ -145,6 +168,11 @@ def main() -> None:
 
     first = [r for r in rows if r["date"] == 0]
     out = {"main: every question, its dates averaged": table(by_question(rows)), "missing": missing}
+    known = [r for r in rows if r["volume"] is not None]
+    out["traded for $5,000 or more"] = table(by_question([r for r in known if r["volume"] >= 5000]))
+    out["traded for less"] = table(by_question([r for r in known if r["volume"] < 5000]))
+    unsure = [r for r in rows if 0.05 <= r["said"]["market"][0] <= 0.95]
+    out["dates with the market between 5% and 95%"] = table(by_question(unsure))
     out["first date"] = table(first)
     last = max(r["date"] for r in rows)
     whole = {r["id"] for r in rows if r["date"] == last}  # the same questions at every date
@@ -152,6 +180,12 @@ def main() -> None:
         out[f"date {i + 1}, questions open at every date"] = table(
             [r for r in rows if r["date"] == i and r["id"] in whole]
         )
+    if last and "search" in rows[0]["loss"]:
+        pairs = [[r for r in rows if r["id"] == i and r["date"] in (0, last)] for i in sorted(whole)]
+        gain = lambda r: r["loss"]["search"] - r["loss"]["memory"]  # noqa: E731
+        change = [gain(late) - gain(early) for early, late in pairs]
+        starts = [early for early, _ in pairs]
+        out["search minus memory, change from the first date to the last"] = summary(change, starts)
     near = lambda low, high: [r for r in first if low <= r["said"]["market"][0] <= high]  # noqa: E731
     out["first date, market between 20% and 80%"] = table(near(0.2, 0.8))
     out["first date, opened before November 2026"] = table([r for r in first if r["opened"] < "2026-11-01"])
@@ -160,6 +194,8 @@ def main() -> None:
     out["calibration, all dates"] = {
         w: calibration([(p, r["outcome"]) for r in rows for p in r["said"][w]]) for w in rows[0]["said"]
     }
+    if "search" in rows[0]["said"]:
+        out["an answer with search"] = effort(rows, results)
     if after := after_the_end(questions, results):
         out["memory, asked after the end"] = after
     text = json.dumps(out, indent=1)

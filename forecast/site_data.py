@@ -8,7 +8,6 @@ twelve words in a row from anything it read.
 
 import json
 import re
-import subprocess
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -127,11 +126,10 @@ def main() -> None:
             | {"later": sorted(later[:3], key=lambda p: p[2])}
             | {"curve": [[t, round(p, 3)] for t, p in q["curve"] if day(t) >= earlier(start, 21)]}
         )
-    commit = subprocess.run(
-        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
-    ).stdout.strip()
     scores = {n: score(n) for n in ("test", "dates", "remembered")}
     opened = {r["id"]: r for r in lines(HERE / "results/open.jsonl")}
+    for i, r in opened.items():
+        assert not copied(r["why"], list(TRANSCRIPTS.glob(f"{i}-{r['at'][:10]}-search*.jsonl"))), r["why"]
     sealed = [
         {k: q[k] for k in ("question", "url", "outcome")}
         | {"ends": q["ends"][:10], "at": q["ask"][0]["at"][:10], "market": q["ask"][0]["market"]}
@@ -139,7 +137,7 @@ def main() -> None:
         for q in lines(HERE / "questions/open.jsonl")
         if q["id"] in opened
     ]
-    data = {"commit": commit, "questions": out, "scores": scores, "sealed": sealed}
+    data = {"questions": out, "scores": scores, "sealed": sealed}
     target = HERE.parent / "docs/forecast/data.json"
     target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     hosts = {urlsplit(p[1]).netloc for q in out for p in q["asked"][0]["pages"]}

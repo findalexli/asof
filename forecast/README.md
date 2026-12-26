@@ -6,7 +6,41 @@ that ends on that day. Its odds are scored against what happened and against the
 **The question.** Does news make Claude Opus 5.6 (medium effort) a better forecaster of events after its training data
 ends, and how far is it from the market?
 
-**Results: pending.** This page and the questions were published before any of the test forecasts were made.
+**Answer.** Reading the news helps, and the market is still better. The questions and the design below were
+[published](https://github.com/findalexli/asof/tree/3469701/forecast) before any of the test forecasts were made. You can
+[play the same questions yourself](https://lishengzhi.com/asof/forecast/).
+
+| 196 settled questions, 87 stories | Brier score | 95% interval |
+|---|---|---|
+| Opus 5.6 from memory | 0.227 | 0.181 to 0.283 |
+| Opus 5.6 reading the news | 0.175 | 0.142 to 0.216 |
+| The market at the same moment | 0.142 | 0.117 to 0.177 |
+| **News minus memory** | **-0.052** | -0.091 to -0.019 |
+| **News minus market** | **+0.033** | 0.005 to 0.066 |
+
+Lower is better, and always saying 50% scores 0.25. On some dates the answer was all but public and the market said so.
+Leaving out the dates with a price above 95% or below 5% changes little: -0.049 (-0.088 to -0.017) against memory, +0.030
+(0.002 to 0.062) against the market.
+
+## What else the answers show
+
+These were not the main result, so take them as leads.
+
+- **News was worth more as the end came closer.** On the 147 questions asked 14, 7 and 3 days ahead, the gain was 0.022,
+  0.048 and 0.066. The growth is 0.045 (0.011 to 0.090). Two weeks ahead, no gain at all is still possible.
+- **The market's lead is in the busy questions.** Where $5,000 or more was traded it led Opus by 0.073 (0.022 to 0.141,
+  86 questions). On the 85 quieter ones Opus was level with it (-0.010, from -0.044 to 0.023), perhaps because their
+  prices are poor. We set the $5,000 after seeing the volumes, which are today's and not those of the day of asking.
+- **Averaging Opus with the market gained nothing**: 0.145, against 0.142 for the market alone.
+- **After reading, Opus was too sure of "probably".** Of the 65 answers it put between 60% and 80%, 49% came true. The
+  worst misses were next steps in a busy story, such as another strike or another attack within two weeks.
+- **It did not know the outcomes.** Asked again as of December 25 without search, it scored 0.245. On questions from
+  May 2026, inside its training data, it scored 0.091, against 0.174 for the market.
+- **Asking again usually gives the same odds.** Over three runs of 39 questions the median standard deviation was 1.5
+  points. The largest was 19.
+
+An answer took 7.8 searches, 2.8 opened pages and $0.27 on average. No search returned a page saved after the question's
+date; `forecast.py` stops if one does.
 
 ## The test
 
@@ -14,7 +48,7 @@ ends, and how far is it from the market?
 [ForecastBench](https://www.forecastbench.org), whose authors drew them before anybody knew the answers, and 178 from
 Polymarket, picked by [a rule](questions.py) that looks only at what was known on the day of asking. They fall into
 91 stories, such as the Spanish election, whose questions are right or wrong together. Ten had not settled on
-December 25 and will be added when they do.
+December 25 and are left out of the scores for now.
 
 | | |
 |---|---|
@@ -23,7 +57,8 @@ December 25 and will be added when they do.
 | Everything else | exploratory: each date by itself, kinds of question, calibration, the average of model and market |
 
 **What it can show.** In the pilot, on 90 other questions, search improved the score by 0.056 (95% interval 0.005 to
-0.11), and by 0.035 (-0.02 to 0.09) on their first dates alone. With the spread seen there, this test would detect an effect of about 0.06 four times out of five. Published effects run from nothing to 0.04, so an
+0.11), and by 0.035 (-0.02 to 0.09) on their first dates alone. With the spread seen there, this test would detect an
+effect of about 0.06 four times out of five. Published effects run from nothing to 0.04, so an
 interval that includes zero is quite possible, and would be reported as such. It cannot show that a model beats the
 market: the best one in [Prophet Arena](https://arxiv.org/abs/2510.17638) led by 0.003.
 
@@ -75,4 +110,6 @@ Any agent that speaks MCP can use the same tools, at `http://localhost:8080/mcp/
 | `questions/clean.jsonl` | the pilot: 107 questions from the same weeks |
 | `questions/remembered.jsonl` | 107 questions from May 2026, which the model's training data covers |
 | `questions/open.jsonl` | 25 questions that nobody could answer when they were asked |
+| `results/index.json` | what the search index held during the test, and the commit the server ran from |
+| `results/*_summary.json` | the scores, as `score.py` wrote them |
 | `results/*.jsonl` | every forecast: odds, reason, searches, pages shown, tokens, and the commit it ran from |

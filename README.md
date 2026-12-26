@@ -10,8 +10,8 @@ Parallel Lookback, General Reasoning BackSearch and Epochal Time Portal.
 
 [![A list of headlines about OpenAI. A red line marks November 17, 2023, and every headline saved after it is blacked out.](docs/og.png)](https://lishengzhi.com/asof/)
 
-It covers ten years of news and runs on one desktop PC: 207 million pages in 256 GB, full text and search index
-together. Finding the ten best takes the engine about 55 ms.
+It covers ten years of news and runs on one desktop PC: 211 million pages in 261 GB, full text and search index
+together. Finding the ten best takes the engine about 40 ms.
 
 ## Quick start
 
@@ -48,6 +48,7 @@ curl localhost:8080/v1/search -H 'content-type: application/json' -d '{
 |---|---|---|
 | `query` | | |
 | `snapshot_as_of` | now | RFC 3339 time with a time zone |
+| `days` | | only pages saved in the last so many days before that time |
 | `max_results` | 10 | up to 50 |
 | `search_domain_filter` | | list of sites, subdomains included |
 | `strict` | `false` | drop results that mention later dates |
@@ -60,6 +61,21 @@ saved), `archive` and `leak_signals` (dates after the cutoff found in the text).
 Pages in your corpus come from there. For others it asks Common Crawl, the Wayback Machine, Arquivo.pt or
 Wikipedia's history. `"freshness": "best"` asks all of them every time and returns the newest copy, which takes
 seconds.
+
+### For agents
+
+`/mcp/<date>` serves the same two things as [MCP](https://modelcontextprotocol.io) tools, `search` and `read`:
+
+```bash
+claude mcp add --transport http news http://localhost:8080/mcp/2024-09-11T00:00:00Z
+```
+
+The date is in the address, which you set. The tools have no date to fill in, so an agent can't look past it.
+
+[forecast/](forecast) uses this to test how well a model predicts events it can't know about. You can
+[play against it](https://lishengzhi.com/asof/forecast/).
+
+### Keys and settings
 
 Set `ASOF_API_KEYS` and send `Authorization: Bearer <key>`. Settings are listed in
 [config.py](python/asof/config.py).
@@ -88,10 +104,9 @@ data/corpus/
   lifespans           which months belong, and when copies were replaced
 ```
 
-The full corpus is 206.6 million pages, August 2016 to October 2026. The engine finds and
-reads the ten best results in 55 ms (90% finish within 98 ms), or 222 ms (441 ms) when the files have to come from disk. That is the
-median of 100 searches, each with its own cutoff, on a 16-core PC that was busy with other work
-([eval/speed.py](eval/speed.py)).
+The full corpus is 211 million pages, August 2016 to December 2026. The engine finds and reads the ten best results in
+38 ms (90% finish within 88 ms), or 132 ms (246 ms) the first time a search is made. That is the median of 100
+searches, each with its own cutoff, on a 16-core PC ([eval/speed.py](eval/speed.py)).
 
 Through the API, with page text in the reply and several searches at a time, the median was 0.37 s (`median_ms` in
 [eval/results](eval/results/leaks_markets.json)).
@@ -146,7 +161,13 @@ Every search and verdict is in [eval/results](eval/results).
 uv run asof dates                       # optional: publication dates for more pages
 uv run asof ingest 2016-08:2026-10
 uv run asof ingest 2025-09:2026-08 --from ccnews2024plus
+uv run asof ingest 2026-10 --from cc-news --since 2026-10-14
+uv run asof ingest 2026-11:2026-12 --from cc-news
 ```
+
+The first two sources are text that others have extracted, and they stop some months ago. `cc-news` reads Common
+Crawl's raw files, which are a few hours old at most. A month is about 340 files of 1 GB; `--every 4` reads one in
+four, and `--replace` builds an unfinished month again, reading only the files that are new.
 
 The text comes from [Atlantic-CC](https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0), which holds
 every Common Crawl news crawl as plain text, and

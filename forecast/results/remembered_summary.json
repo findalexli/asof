@@ -42,6 +42,85 @@
   "no market price": 0,
   "not answered": 0
  },
+ "traded for $5,000 or more": {
+  "questions": 107,
+  "stories": 65,
+  "memory": {
+   "brier": 0.0909,
+   "interval": [
+    0.0606,
+    0.1257
+   ],
+   "interval by day": [
+    0.0614,
+    0.1155
+   ]
+  },
+  "market": {
+   "brier": 0.1738,
+   "interval": [
+    0.1364,
+    0.2126
+   ],
+   "interval by day": [
+    0.1277,
+    0.2348
+   ]
+  },
+  "memory minus market": {
+   "brier": -0.0829,
+   "interval": [
+    -0.1257,
+    -0.0406
+   ],
+   "interval by day": [
+    -0.1408,
+    -0.0386
+   ],
+   "chance": 0.0005
+  }
+ },
+ "traded for less": {
+  "questions": 0
+ },
+ "dates with the market between 5% and 95%": {
+  "questions": 107,
+  "stories": 65,
+  "memory": {
+   "brier": 0.0909,
+   "interval": [
+    0.0606,
+    0.1257
+   ],
+   "interval by day": [
+    0.0614,
+    0.1155
+   ]
+  },
+  "market": {
+   "brier": 0.1738,
+   "interval": [
+    0.1364,
+    0.2126
+   ],
+   "interval by day": [
+    0.1277,
+    0.2348
+   ]
+  },
+  "memory minus market": {
+   "brier": -0.0829,
+   "interval": [
+    -0.1257,
+    -0.0406
+   ],
+   "interval by day": [
+    -0.1408,
+    -0.0386
+   ],
+   "chance": 0.0005
+  }
+ },
  "first date": {
   "questions": 107,
   "stories": 65,

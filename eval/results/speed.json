@@ -1,14 +1,14 @@
 {
- "pages": 206641547,
- "open_ms": 3714,
+ "pages": 211041265,
+ "open_ms": 532,
  "first run": {
-  "median_ms": 221.6,
-  "p90_ms": 441.1,
+  "median_ms": 132.0,
+  "p90_ms": 246.2,
   "queries": 100
  },
  "second run": {
-  "median_ms": 55.0,
-  "p90_ms": 98.0,
+  "median_ms": 37.7,
+  "p90_ms": 88.0,
   "queries": 100
  }
 }
