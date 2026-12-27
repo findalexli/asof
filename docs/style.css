@@ -11,15 +11,15 @@ a{color:var(--read);text-decoration-thickness:1px;text-underline-offset:3px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,h4{text-wrap:balance}
-h1{display:flex;align-items:baseline;gap:.22em;margin:38px 0 14px;font-size:clamp(54px,7.6vw,94px);line-height:1.1;font-weight:700;letter-spacing:-.035em}
+h1{display:flex;align-items:baseline;gap:.22em;margin:38px 0 14px;font-size:clamp(44px,4.6vw,56px);line-height:1.15;font-weight:700;letter-spacing:-.035em}
 h1 mark{padding:0 .16em;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.tagline{margin:0 0 12px;font-size:clamp(24px,2.8vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.012em}
+.tagline{margin:0 0 10px;font-size:clamp(20px,2vw,24px);line-height:1.2;font-weight:700;letter-spacing:-.012em}
 h2{max-width:24em;margin:88px 0 16px;font-size:clamp(28px,3.2vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.012em}
 h3{margin:0 0 10px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.005em}
 .finding{max-width:26em;margin:56px 0 12px;font-size:26px;line-height:1.2;letter-spacing:-.012em}
 p,ul{max-width:36em;margin:0 0 1em}
 p,dd,li,td{text-wrap:pretty}
-.lead{max-width:38em;font-size:clamp(19px,1.8vw,22px);line-height:1.45}
+.lead{max-width:38em;font-size:clamp(18px,1.7vw,20px);line-height:1.5}
 .note{color:var(--soft);font-size:15px;line-height:1.5}
 .note a{color:inherit}
 .wide{overflow-x:auto}
@@ -175,8 +175,7 @@ footer .note{margin-top:22px}
   .steps>:nth-child(even){padding-top:14px;border:0}
 }
 @media(max-width:700px){
-  h1{display:block;margin-top:28px;font-size:min(14.4vw,60px)}
-  h1 mark{display:block;width:max-content;margin-top:.06em}
+  h1{margin-top:28px;font-size:min(10.6vw,44px)}
   #archive{height:290px;margin-top:32px}
   #months{gap:1px}
   #months [data-year]::after{font-size:13px}
