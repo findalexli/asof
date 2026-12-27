@@ -17,30 +17,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?2afc2a51">
+<link rel="stylesheet" href="style.css?4af872ff">
 
 <header><b>asof</b><a href="#built" class="extra">How we built it</a><a href="#use">How to use it</a><a href="#forecast">Use case</a><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">GitHub</a></header>
 
 <main>
-<div class="hero">
-<div>
 <h1>Time travel for web search</h1>
-<p class="lead">asof is an open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended.</p>
-<p class="lead">It covers 211 million pages from the last ten years and runs on one desktop PC.</p>
-<p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof">Code on GitHub</a></p>
+<div class="opening">
+  <p class="lead">asof is an open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended.</p>
+  <p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof">Code on GitHub</a></p>
 </div>
-<pre id="request"><b>POST /v1/search</b>
-{
-<span>"query": "Will Joe Biden drop out of the 2024 presidential race?",</span><span>"snapshot_as_of": <em>"<mark>2024-07-14</mark>T00:00:00Z"</em></span>}
-
-<b>The first result, saved nine days before he quit</b>
-{
-<span>"title": "No, US President Joe Biden Has Not Dropped Out of 2024 Presidential Race",</span><span>"capture_time": <em>"2024-07-12T12:53:29Z",</em></span><span>…</span>}</pre>
-</div>
+<figure id="archive">
+  <div id="unseen"></div>
+  <div id="months"></div>
+  <p id="seen"><b>211 million</b> news pages, 2016 to 2026</p>
+  <p id="hidden"></p>
+  <input type="range" id="month" min="1" aria-label="As of">
+  <output id="flag" for="month"></output>
+</figure>
+<p class="note">Each bar is a month of saved news. Move the date, and everything after it is out of reach of the search. It all runs on one desktop PC.</p>
 
 <h2 id="why-a-date">Why search needs a date</h2>
 <p>Today’s web knows how everything turned out. Ask an agent about something that is already over, and its first search is likely to find the result. You can’t tell whether it reasoned well or looked up the answer.</p>
-<p>With a date on the request, search returns only what had been saved by then. Here is the question above, asked both ways. Joe Biden left the race on July&nbsp;21,&nbsp;2024.</p>
+<p>With a date on the request, search returns only what had been saved by then. Here is one question asked both ways: “Will Joe Biden drop out of the 2024 presidential race?” He did, on July&nbsp;21.</p>
 <div id="example" class="split"></div>
 <p>That makes the past usable as a test. You can score an agent’s forecasts on questions that have since been settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.</p>
 
@@ -78,9 +77,15 @@ uv sync --extra ingest
 uv run asof ingest 2024-01 --limit 20000
 uv run asof search "Federal Reserve" \
   --as-of <mark>2024-01-10</mark>T00:00:00Z</pre>
-<h3 id="agent">Connect Claude Code</h3>
-<p>Start the server, then connect Claude Code from another terminal. The date in the server address limits every search on that connection. Your own code can use the <a href="https://github.com/findalexli/asof#api">HTTP API</a>.</p>
+<h3>Call it from your code</h3>
+<p>Start the server, then send a question and a date. The <a href="https://github.com/findalexli/asof#api">README</a> lists every option.</p>
 <pre>ASOF_ALLOW_ANONYMOUS=true uv run asof serve</pre>
+<pre>curl localhost:8080/v1/search \
+  -H 'content-type: application/json' \
+  -d '{"query": "Federal Reserve",
+       "snapshot_as_of": "<mark>2024-01-10</mark>T00:00:00Z"}'</pre>
+<h3 id="agent">Connect Claude Code</h3>
+<p>With the server running, connect Claude Code from another terminal. The date in the server address limits every search on that connection.</p>
 <pre>claude mcp add --transport http news \
   http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre>
 <h3>Read an earlier version of a page</h3>
@@ -153,5 +158,5 @@ uv run asof search "Federal Reserve" \
 <p class="note">Polymarket supplied the questions, prices and outcomes. This project is not affiliated with Polymarket or Anthropic, and nothing here is betting advice.</p>
 </footer>
 
-<script type="module" src="page.js?762377f3"></script>
+<script type="module" src="page.js?a378f5e6"></script>
 </html>

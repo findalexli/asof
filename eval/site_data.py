@@ -9,6 +9,7 @@ without a cutoff. Everything else is read from results/.
 import argparse
 import json
 import re
+from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -95,6 +96,14 @@ def topic(corpus, label, query, first, last, step, start, hint) -> dict:
     }
 
 
+def months(corpus) -> dict:
+    """How many pages were saved in each month, from the first month to the last."""
+    saved = Counter()
+    for name, pages, *_ in corpus.parts:
+        saved[name[:7]] += pages
+    return {"from": min(saved), "pages": [saved[m] for m in sorted(saved)]}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("corpus", type=Path)
@@ -116,6 +125,7 @@ def main():
         return [{k: x[k] for k in keep} for x in r.raise_for_status().json()["results"]]
 
     out = {
+        "months": months(corpus),
         "topics": [topic(corpus, *t) for t in TOPICS],
         "example": EXAMPLE
         | {"asked": date.today().isoformat(), "ordinary": ask(None)}

@@ -10,7 +10,7 @@ settled, check a trading idea against the news of the day, or give every run of 
 It covers ten years and 211 million pages, and it runs on one desktop PC. [Try it in your
 browser](https://lishengzhi.com/asof/).
 
-[![A list of headlines about OpenAI. A red line marks November 17, 2023, and every headline saved after it is blacked out.](docs/og.png)](https://lishengzhi.com/asof/)
+[![A bar for each month of saved news since 2016. A red line marks July 1, 2024: 171 million pages were saved by then, and the 40 million saved later are blacked out.](docs/og.png)](https://lishengzhi.com/asof/)
 
 ## How we built it
 

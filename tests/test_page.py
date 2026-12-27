@@ -26,17 +26,15 @@ def test_the_leaks_it_reports_are_the_measured_ones():
         assert found or name == "markets"
 
 
-def test_the_request_at_the_top_returned_what_it_says():
-    text = re.sub("</?mark>", "", (DOCS / "index.html").read_text())
-    example = json.loads((DOCS / "data.json").read_text())["example"]
-    first = example["asof"][0]
-    for shown in (
-        example["query"],
-        f'"{example["cutoff"]}T00:00:00Z"',
-        first["title"],
-        first["capture_time"],
-    ):
-        assert shown in text
+def test_the_readme_describes_the_picture_it_shows():
+    months = json.loads((DOCS / "data.json").read_text())["months"]
+    until_july_2024 = (2024 - 2016) * 12 + 7 - 8
+    assert months["from"] == "2016-08"
+    seen, everything = sum(months["pages"][:until_july_2024]), sum(months["pages"])
+    readme = (DOCS.parent / "README.md").read_text()
+    assert f"{seen / 1e6:.0f} million pages were saved by then" in readme
+    assert f"the {(everything - seen) / 1e6:.0f} million saved later" in readme
+    assert f"{everything / 1e6:.0f} million" in readme
 
 
 def test_every_id_is_used_once():

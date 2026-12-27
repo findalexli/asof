@@ -25,6 +25,7 @@ const NAME = {you: 'You', news: 'Opus reading the news', memory: 'Opus from memo
 
 const later = load('forecast.json');
 const data = await load('data.json');
+archive(data.months);
 searchList(data.topics);
 exampleQuestion(data.example);
 reach();
@@ -50,6 +51,56 @@ function cover(row, covered) {
   row.classList.toggle('later', covered);
   row.querySelector('a').tabIndex = covered ? -1 : 0;
   row.querySelector('a').ariaHidden = covered;
+}
+
+/* The whole archive, a bar for each month. What was saved after the date is blacked out. */
+function archive({from, pages}) {
+  const [year, month] = from.split('-').map(Number), first = i => Date.UTC(year, month - 1 + i, 1);
+  const millions = n => Math.round(n / 1e6), all = millions(pages.reduce((a, b) => a + b)), most = Math.max(...pages);
+  const figure = $('archive'), slider = $('month');
+  const bars = pages.map((n, i) => {
+    const bar = el('i');
+    bar.style.height = 100 * n / most + '%';
+    if (new Date(first(i)).getUTCMonth() === 0) bar.dataset.year = new Date(first(i)).getUTCFullYear();
+    return bar;
+  });
+  $('months').append(...bars);
+  slider.max = pages.length;
+
+  function show(at) {
+    const i = Math.round(at), wide = figure.clientWidth, x = wide * at / pages.length, seen = millions(pages.slice(0, i).reduce((a, b) => a + b, 0));
+    figure.style.setProperty('--at', at / pages.length);
+    bars.forEach((bar, n) => {
+      bar.classList.toggle('later', n >= at);
+      bar.classList.toggle('cut', n < at && x - wide * n / pages.length < 40); // the line runs through its year
+    });
+    $('seen').replaceChildren(el('b', {textContent: `${seen} million`}), ' pages saved by then');
+    $('hidden').replaceChildren(el('b', {textContent: `${all - seen} million`}), ' saved later');
+    $('seen').style.opacity = +(x > $('seen').offsetWidth + 10);
+    $('hidden').style.opacity = +($('hidden').scrollWidth <= $('hidden').clientWidth);
+    $('flag').textContent = slider.ariaValueText = i < pages.length ? `As of ${long(first(i))}` : 'As of today';
+  }
+
+  // It opens on today and travels back to the summer of the example below.
+  const start = pages.length, end = 95, began = performance.now();
+  let moving = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  slider.value = end;
+  const go = i => { moving = false; slider.value = i; show(slider.valueAsNumber) };
+  const point = e => go(Math.round((e.clientX - figure.getBoundingClientRect().left) / figure.clientWidth * pages.length));
+  slider.oninput = () => go(slider.value);
+  figure.onclick = point;
+  let down; // where a drag began: a swipe up or down scrolls the page and leaves the date alone
+  figure.onpointerdown = e => { down = e; figure.setPointerCapture(e.pointerId) };
+  figure.onpointermove = e => { if (e.buttons && Math.abs(e.clientX - down.clientX) > Math.abs(e.clientY - down.clientY)) point(e) };
+  new ResizeObserver(() => { if (!moving) show(slider.valueAsNumber) }).observe(figure);
+  show(moving ? start : end);
+  if (moving) requestAnimationFrame(function travel(now) {
+    if (!moving) return;
+    const t = Math.min(1, Math.max(0, now - began - 300) / 1400);
+    show(end + (start - end) * (1 - t) ** 4);
+    if (t < 1) requestAnimationFrame(travel);
+    else moving = false;
+  });
 }
 
 function searchList(topics) {
