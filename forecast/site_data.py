@@ -19,7 +19,7 @@ from asof.search import headline
 HERE = Path(__file__).parent
 TRANSCRIPTS = Path("data/forecasts")
 FIRST = {
-    "6328808": "Will Meta release its Muse Charm pendant by November 15, 2026?"
+    "7179200": "Will “Dune: Part Three” score at least 87% on Rotten Tomatoes?"
 }  # shown first, in plain words
 
 

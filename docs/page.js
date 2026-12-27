@@ -20,7 +20,7 @@ const host = url => new URL(url).hostname.replace(/^www\./, '');
 const percent = p => Math.round(100 * p) + '%';
 const load = file => fetch(file).then(r => r.json());
 
-const COLOR = {you: '#fff', news: '#1434cb', memory: '#b9b9b4', market: '#55534f'};
+const COLOR = {you: '#fff', news: '#1434cb', memory: '#b9b9b4', market: '#8a8a85'};
 const NAME = {you: 'You', news: 'Opus reading the news', memory: 'Opus from memory', market: 'The market that day'};
 
 const later = load('forecast.json');
@@ -44,8 +44,14 @@ if (location.hash) (document.querySelector(location.hash) ?? $('game')).scrollIn
 
 /* One page in a list: when it was saved, its headline, its site. */
 function pageRow(title, url, saved, when) {
-  const link = el('a', {href: url, title}, el('span', {textContent: title}));
+  const link = el('a', {href: url, title}, el('span', {textContent: headline(title, url)}));
   return el('li', {className: 'page'}, el('time', {dateTime: iso(saved), textContent: when(saved)}), link, el('small', {textContent: host(url)}));
+}
+// Many pages add their site's name to the headline, or give the headline twice.
+function headline(title, url) {
+  const plain = s => s.toLowerCase().replace(/\W/g, ''), site = plain(host(url).split('.')[0]);
+  const [first, ...rest] = title.split(/ [-|](?: |$)/);
+  return first.length > 20 && rest.some(s => plain(s).includes(site) || plain(s) === plain(first)) ? first : title;
 }
 function cover(row, covered) {
   row.classList.toggle('later', covered);
@@ -79,6 +85,7 @@ function archive({from, pages}) {
     $('seen').style.opacity = +(x > $('seen').offsetWidth + 10);
     $('hidden').style.opacity = +($('hidden').scrollWidth <= $('hidden').clientWidth);
     $('flag').textContent = slider.ariaValueText = i < pages.length ? `As of ${long(first(i))}` : 'As of today';
+    $('flag').classList.toggle('before', x + $('flag').offsetWidth > wide);
   }
 
   // It opens on today and travels back to the summer of the example below.
@@ -114,7 +121,7 @@ function searchList(topics) {
       b.setAttribute('aria-pressed', b.textContent === t.label);
       if (b.textContent === t.label) $('topics').scrollLeft = b.offsetLeft - $('topics').offsetLeft - 40;
     }
-    $('try').textContent = t.hint;
+    $('try').textContent = `Recorded results for “${t.query}”. ${t.hint}`;
     times = t.pages.map(p => p.saved * 1000);
     cuts = t.runs.map(([cutoff]) => cutoff * 1000);
     for (const li of [...list.children]) if (li !== line) li.remove();
@@ -141,7 +148,7 @@ function searchList(topics) {
     for (const li of rows) if (!above.includes(li) && !below.includes(li)) li.remove();
     if (!typed) date.value = iso(cuts[i]);
     const shown = above.filter(li => found.has(li.page)).length;
-    $('count').textContent = (shown < found.size ? `${shown} of ` : '') + `${found.size} results` + (date.value === iso(cuts[i]) ? '' : ` as of ${short(cuts[i])}`);
+    $('count').textContent = `${found.size} results` + (date.value === iso(cuts[i]) ? '' : ` as of ${short(cuts[i])}`) + (shown < found.size ? `, newest ${shown} shown` : '');
     $('earlier').disabled = i === 0;
     $('later').disabled = i === cuts.length - 1;
   }
@@ -165,7 +172,7 @@ function searchList(topics) {
   const place = i => times.filter(t => t <= cuts[i]).length;
   let grab = null;
   line.onpointerdown = e => {
-    if (e.target.closest('input,button')) return;
+    if (e.target.closest('input,button') || e.pointerType === 'touch') return; // a finger scrolls
     e.preventDefault();
     grab = {y: e.clientY, top: line.getBoundingClientRect().top, row: place(now), tall: (list.offsetHeight - line.offsetHeight) / (list.children.length - 1)};
     line.classList.add('held');
@@ -297,9 +304,11 @@ function results(test) {
 function exampleQuestion({decided, cutoff, ordinary, asof}) {
   const when = r => iso(r.date ?? r.capture_time);
   const tag = r => when(r) > decided ? 'after he quit' : when(r) === decided ? 'the day he quit' : '';
-  const column = (title, results, className) => el('div', {className}, el('h3', {textContent: title}),
-    el('ol', {}, ...results.map(r => el('li', {}, r.title, el('small', {}, `${host(r.url)}, ${day(when(r))} `, ...(tag(r) ? [el('b', {textContent: tag(r)})] : []))))));
-  $('example').append(column('Without a date', ordinary, ''), column(`As of ${long(cutoff)}`, asof, 'cut'));
+  const column = (title, text, results, className) => el('div', {className}, el('h3', {textContent: title}), el('p', {textContent: text}),
+    el('ol', {}, ...results.map(r => el('li', {}, el('span', {textContent: headline(r.title, r.url), title: r.title}), el('small', {}, `${host(r.url)}, ${day(when(r))} `, ...(tag(r) ? [el('b', {textContent: tag(r)})] : []))))));
+  $('example').append(
+    column('Without a date', 'The first search finds the outcome. You can’t tell whether an agent reasoned well or looked it up.', ordinary, ''),
+    column(`As of ${long(cutoff)}`, 'Search returns only what had been saved by then. The agent has to work it out.', asof, 'cut'));
 }
 
 /* The part of the last ten years that each service covers. */

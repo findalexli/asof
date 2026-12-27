@@ -17,16 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?4af872ff">
+<link rel="stylesheet" href="style.css?fba7b7e5">
 
 <header><b>asof</b><a href="#built" class="extra">How we built it</a><a href="#use">How to use it</a><a href="#forecast">Use case</a><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">GitHub</a></header>
 
 <main>
 <h1>Time travel for web search</h1>
-<div class="opening">
-  <p class="lead">asof is an open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended.</p>
-  <p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof">Code on GitHub</a></p>
-</div>
+<p class="lead">asof is an open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended. It searches 211 million pages on one desktop PC.</p>
+<p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof">Code on GitHub</a></p>
 <figure id="archive">
   <div id="unseen"></div>
   <div id="months"></div>
@@ -35,13 +33,12 @@
   <input type="range" id="month" min="1" aria-label="As of">
   <output id="flag" for="month"></output>
 </figure>
-<p class="note">Each bar is a month of saved news. Move the date, and everything after it is out of reach of the search. It all runs on one desktop PC.</p>
+<p class="note">Each bar is a month of saved news. Move the date, and everything after it is out of reach of the search.</p>
 
 <h2 id="why-a-date">Why search needs a date</h2>
-<p>Today’s web knows how everything turned out. Ask an agent about something that is already over, and its first search is likely to find the result. You can’t tell whether it reasoned well or looked up the answer.</p>
-<p>With a date on the request, search returns only what had been saved by then. Here is one question asked both ways: “Will Joe Biden drop out of the 2024 presidential race?” He did, on July&nbsp;21.</p>
+<p>Take a question that is already settled: “Will Joe Biden drop out of the 2024 presidential race?” He did, on July&nbsp;21 of that year. Here are the top results when you ask it both ways.</p>
 <div id="example" class="split"></div>
-<p>That makes the past usable as a test. You can score an agent’s forecasts on questions that have since been settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.</p>
+<p>With a date, you can score an agent’s forecasts on questions that are already settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.</p>
 
 <h2 id="try-it">Try it</h2>
 <p id="try"></p>
@@ -53,53 +50,66 @@
     <button id="earlier">Earlier</button><button id="later">Later</button>
   </li>
 </ol>
-<p id="key" class="note"><span class="blue">Blue</span> pages are search results, grey ones were saved but ranked lower, and blacked-out ones were saved later. Links open the publisher’s site today.</p>
+<p id="key" class="note"><span class="blue">Blue</span> pages are search results, grey ones were saved but ranked lower, and blacked-out ones were saved later. The date means 00:00 UTC, so that day’s own pages are blacked out too. Links open the publisher’s site today.</p>
 
 <h2 id="built">How we built it</h2>
-<dl class="steps">
-  <dt>The archive</dt>
-  <dd>Common Crawl has collected news pages since 2016. Most of our text comes from <a href="https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0">Atlantic-CC</a>. When the exact capture time is missing, we use a later estimate.</dd>
-  <dt>Storage</dt>
-  <dd>Our Rust search engine stores the articles and their index in <span id="gb"></span> GB, in <a href="https://github.com/findalexli/asof#how-it-is-stored">two files per month</a>.</dd>
-  <dt>The cutoff</dt>
-  <dd>Each search uses the latest copy of each page saved by your date. Pages saved later have no effect on the results or their ranking.</dd>
-  <dt>The check</dt>
-  <dd>We searched for prediction-market questions that have since been settled, with the date set a week before each market closed. A language model found later information in none of 1,000 pages. Without a date, it flagged 135 of 155 pages. The two tests used <a href="https://github.com/findalexli/asof#does-it-leak">different samples and versions</a> of the search engine.</dd>
-  <dt>Speed</dt>
-  <dd>Across 100 test queries, the median time to find ten results was <span id="first"></span> milliseconds on the first run and <span id="ms"></span> on the second.</dd>
-</dl>
+<p>Common Crawl has collected news pages since 2016, and most of our text comes from <a href="https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0">Atlantic-CC</a>. Our Rust search engine stores the articles and their index in <span id="gb"></span>&nbsp;GB, in <a href="https://github.com/findalexli/asof#how-it-is-stored">two files per month</a>. Across 100 test queries, the median time to find ten results was <span id="first"></span> milliseconds on the first run and <span id="ms"></span> on the second.</p>
+<div class="split">
+  <div>
+    <h3>The cutoff</h3>
+    <p>Each search uses the latest copy of each page saved by your date. Pages saved later have no effect on the results or their ranking. When the exact capture time is missing, we use a later estimate.</p>
+  </div>
+  <div>
+    <h3>The check</h3>
+    <p>We searched for settled prediction markets as of a week before they closed. A language model found later information in none of 1,000 pages. In a second test, on news headlines, it flagged 1&nbsp;of 660 pages. Without a date, it flagged 135 of 155 pages. The tests used <a href="https://github.com/findalexli/asof#does-it-leak">different samples and versions</a> of the search engine.</p>
+  </div>
+</div>
 
 <h2 id="use">How to use it</h2>
-<p>Install <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">Rust</a>. These commands index 20,000 articles from January 2024, then search for “Federal Reserve” as of January 10. The <a href="https://github.com/findalexli/asof#build-the-full-corpus">README</a> explains how to build the full index.</p>
-<pre>git clone https://github.com/findalexli/asof
+<div class="steps">
+  <div>
+    <h3>Install it and search</h3>
+    <p>You need <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">Rust</a>. These commands index 20,000 articles from January 2024, then search for “Federal Reserve” as of January 10. The <a href="https://github.com/findalexli/asof#build-the-full-corpus">README</a> explains how to build the full index.</p>
+  </div>
+  <div><pre>git clone https://github.com/findalexli/asof
 cd asof
 uv sync --extra ingest
 uv run asof ingest 2024-01 --limit 20000
 uv run asof search "Federal Reserve" \
-  --as-of <mark>2024-01-10</mark>T00:00:00Z</pre>
-<h3>Call it from your code</h3>
-<p>Start the server, then send a question and a date. The <a href="https://github.com/findalexli/asof#api">README</a> lists every option.</p>
-<pre>ASOF_ALLOW_ANONYMOUS=true uv run asof serve</pre>
-<pre>curl localhost:8080/v1/search \
+  --as-of <mark>2024-01-10</mark>T00:00:00Z</pre></div>
+  <div>
+    <h3>Call it from your code</h3>
+    <p>Start the server, then send a question and a date from another terminal. The <a href="https://github.com/findalexli/asof#api">README</a> lists every option.</p>
+  </div>
+  <div>
+    <pre>ASOF_ALLOW_ANONYMOUS=true uv run asof serve</pre>
+    <pre>curl localhost:8080/v1/search \
   -H 'content-type: application/json' \
   -d '{"query": "Federal Reserve",
-       "snapshot_as_of": "<mark>2024-01-10</mark>T00:00:00Z"}'</pre>
-<h3 id="agent">Connect Claude Code</h3>
-<p>With the server running, connect Claude Code from another terminal. The date in the server address limits every search on that connection.</p>
-<pre>claude mcp add --transport http news \
-  http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre>
-<h3>Read an earlier version of a page</h3>
-<p>asof can retrieve saved news articles, archived web pages and earlier Wikipedia revisions. Try the Wikipedia article on ChatGPT <span id="examples"></span>.</p>
-<form id="fetch">
-  <label>Wikipedia article <input id="article" value="ChatGPT" required size="18"></label>
-  <label class="date">As of (UTC) <input id="instant" type="datetime-local" value="2022-12-08T00:00" required></label>
-  <button class="button">Read</button>
-</form>
-<div id="revision" role="status"></div>
+  "snapshot_as_of": "<mark>2024-01-10</mark>T00:00:00Z"}'</pre>
+  </div>
+  <div>
+    <h3 id="agent">Connect Claude Code</h3>
+    <p>Leave the server running. The date in the address limits every search on that connection.</p>
+  </div>
+  <div><pre>claude mcp add --transport http news \
+http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
+  <div>
+    <h3>Read an earlier version of a page</h3>
+    <p>asof can retrieve saved news articles, archived web pages and earlier Wikipedia revisions. Try the Wikipedia article on ChatGPT <span id="examples"></span>. This demo asks Wikipedia directly.</p>
+  </div>
+  <div>
+    <form id="fetch">
+      <label>Wikipedia article <input id="article" value="ChatGPT" required size="18"></label>
+      <label class="date">As of (UTC) <input id="instant" type="datetime-local" value="2022-12-08T00:00" required></label>
+      <button class="button">Read</button>
+    </form>
+    <div id="revision" role="status"></div>
+  </div>
+</div>
 
 <h2 id="forecast">Use case: how well can an AI predict the news?</h2>
-<p>You could ask it about the future and wait months to find out. Or you could ask about the past, and let it search only up to a date.</p>
-<p>We did that with Claude Opus 5.6, on events that happened after its training cutoff.</p>
+<p>We asked Claude Opus 5.6 about events after its training cutoff, and let it search only up to a date.</p>
 
 <h3 class="finding">Can you beat Opus 5.6?</h3>
 <p>Read a few of the headlines it saw. What chance would you give each outcome?</p>
@@ -126,11 +136,12 @@ uv run asof search "Federal Reserve" \
   <button id="skip" class="as-link" hidden>Skip this one</button>
 </section>
 
-<h3 id="results" class="finding">Opus did better with the news. The market did better still.</h3>
-<p>We tested 196 questions whose outcomes are known. A perfect forecast loses no points. Giving every outcome a 50% chance loses 25 points per question. Lower scores are better.</p>
+<h3 id="results" class="finding">The news helped Opus, but the market beat it</h3>
+<p>We tested 196 questions whose outcomes are known. A perfect forecast loses no points. Giving every outcome a 50% chance loses 25 points per question.</p>
+<p class="caption">Points lost per question (lower is better)</p>
 <div id="scores" class="bars marked"></div>
 <p class="note">Points are 100 times the Brier score. The thin lines are 95% intervals: how far chance could move each average.</p>
-<p>The news saved Opus 5.2 points a question (95% interval 1.9 to 9.1). The market did 3.3 better still (0.5 to 6.5). Judged by its average price over the week before, its lead is 2.4, and that could be chance.</p>
+<p>Reading the news cut Opus’s loss by 5.2 points a question (95% interval 1.9 to 9.1). The market did 3.3 better still (0.5 to 6.5). Judged by its average price over the week before, its lead is 2.4, and that could be chance.</p>
 <p>The questions and rules were public before Opus answered. <a href="https://github.com/findalexli/asof/tree/main/forecast">Read how the test was built</a>, what else it showed, and how to <a href="https://github.com/findalexli/asof/tree/main/forecast#run-it">run it</a> on another Claude model.</p>
 
 <h2 id="others">How it compares</h2>
@@ -138,12 +149,12 @@ uv run asof search "Federal Reserve" \
 <table id="compare">
 <thead><tr><th scope="col"></th><th scope="col">How far back, on a scale from August 2016 to today</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th></tr></thead>
 <tbody>
-<tr class="us"><th scope="row">asof</th><td data-from="2016-08">10 years</td><td>211 million news pages</td><td data-l="1,000 searches:">Free, on your own PC</td></tr>
-<tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-from="2025-12">365 days</td><td>Its web index</td><td data-l="1,000 searches:">$5</td></tr>
-<tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-from="2026-07">5 months; more on enterprise plans</td><td>400 billion stored page versions</td><td data-l="1,000 searches:">Not published</td></tr>
-<tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td>Not stated</td><td>200 billion web pages</td><td data-l="1,000 searches:">$1, access through sales</td></tr>
-<tr><th scope="row"><a href="https://www.gr.inc/backsearch">General Reasoning BackSearch</a></th><td data-from="2025-06">Web from June 2025, news from December 2025; also news from the 1990s and 2006 to 2010</td><td>200 million web pages, news, SEC filings, arXiv, Wikipedia</td><td data-l="1,000 searches:">$10</td></tr>
-<tr><th scope="row"><a href="https://docs.epochal.com/docs/time-portal/how-the-instant-works">Epochal Time Portal</a></th><td>Accepts dates from 1970; coverage not stated</td><td>Web, news, filings, law, papers</td><td data-l="1,000 searches:">$10</td></tr>
+<tr class="us"><th scope="row">asof</th><td data-l="How far back:" data-from="2016-08">10 years</td><td data-l="What it searches:">211 million news pages</td><td data-l="1,000 searches:">Free, on your own PC</td></tr>
+<tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back:" data-from="2025-12">365 days</td><td data-l="What it searches:">Its web index</td><td data-l="1,000 searches:">$5</td></tr>
+<tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back:" data-from="2026-07">5 months; more on enterprise plans</td><td data-l="What it searches:">400 billion stored page versions</td><td data-l="1,000 searches:">Not published</td></tr>
+<tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back:">Not stated</td><td data-l="What it searches:">200 billion web pages</td><td data-l="1,000 searches:">$1, access through sales</td></tr>
+<tr><th scope="row"><a href="https://www.gr.inc/backsearch">General Reasoning BackSearch</a></th><td data-l="How far back:" data-from="2025-06">Web from June 2025, news from December 2025; also news from the 1990s and 2006 to 2010</td><td data-l="What it searches:">200 million web pages, news, SEC filings, arXiv, Wikipedia</td><td data-l="1,000 searches:">$10</td></tr>
+<tr><th scope="row"><a href="https://docs.epochal.com/docs/time-portal/how-the-instant-works">Epochal Time Portal</a></th><td data-l="How far back:">Accepts dates from 1970; coverage not stated</td><td data-l="What it searches:">Web, news, filings, law, papers</td><td data-l="1,000 searches:">$10</td></tr>
 </tbody>
 </table>
 <p>The hosted services cover more of the web. Choose asof if you need ten years of news, want to run searches locally or need to inspect the search engine.</p>
@@ -158,5 +169,5 @@ uv run asof search "Federal Reserve" \
 <p class="note">Polymarket supplied the questions, prices and outcomes. This project is not affiliated with Polymarket or Anthropic, and nothing here is betting advice.</p>
 </footer>
 
-<script type="module" src="page.js?a378f5e6"></script>
+<script type="module" src="page.js?19c2ba5a"></script>
 </html>

@@ -11,28 +11,27 @@ a{color:var(--read);text-decoration-thickness:1px;text-underline-offset:3px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,h4{text-wrap:balance}
-h1{margin:52px 0 20px;font-size:clamp(40px,6vw,70px);line-height:1.02;font-weight:700;letter-spacing:-.035em}
-h2{max-width:24em;margin:88px 0 16px;font-size:clamp(28px,3.2vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
-h3{margin:0 0 10px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-.finding{max-width:26em;margin:56px 0 12px;font-size:26px;line-height:1.2;letter-spacing:-.018em}
-p,ul{max-width:36em;margin:0 0 1em;text-wrap:pretty}
+h1{margin:52px 0 20px;font-size:clamp(40px,6vw,70px);line-height:1.02;font-weight:700;letter-spacing:-.025em}
+h2{max-width:24em;margin:88px 0 16px;font-size:clamp(28px,3.2vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.012em}
+h3{margin:0 0 10px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.005em}
+.finding{max-width:26em;margin:56px 0 12px;font-size:26px;line-height:1.2;letter-spacing:-.012em}
+p,ul{max-width:36em;margin:0 0 1em}
+p,dd,li,td{text-wrap:pretty}
 .lead{max-width:33em;font-size:clamp(19px,1.8vw,22px);line-height:1.45}
 .note{color:var(--soft);font-size:15px;line-height:1.5}
 .note a{color:inherit}
 .wide{overflow-x:auto}
 header{display:flex;align-items:center;gap:28px;padding-top:20px;font-size:16px}
-header a{color:inherit;text-decoration:none}
+header a{color:inherit;text-decoration:none;white-space:nowrap}
 header a:hover{text-decoration:underline}
 header b{margin-right:auto;font-size:20px;font-weight:700;letter-spacing:-.02em}
-.start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin:0}
+.start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin:24px 0 0}
 a.button{display:inline-flex;align-items:center;text-decoration:none}
 .button{min-height:50px;padding:0 24px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
 .button:hover{background:#f3f3f1}
 .as-link{padding:0;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* The archive, cut by a date */
-.opening{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 40px}
-.opening .lead{margin:0}
 #archive{--x:calc(100%*var(--at,1));position:relative;height:350px;margin:40px 0 14px;cursor:ew-resize;touch-action:pan-y;user-select:none}
 #months{position:absolute;inset:104px 0 34px;display:flex;align-items:end;gap:2px}
 #months i{position:relative;flex:1;background:var(--read)}
@@ -45,7 +44,8 @@ a.button{display:inline-flex;align-items:center;text-decoration:none}
 #archive b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #seen{left:0}
 #hidden{left:calc(var(--x) + 22px);right:calc(50% - 50vw);overflow:hidden;color:#fff}
-#flag{position:absolute;top:0;left:clamp(0px,var(--x),100% - 12em);height:40px;padding:0 16px;background:var(--date);color:#fff;font-size:18px;font-weight:700;line-height:40px;white-space:nowrap;pointer-events:none}
+#flag{position:absolute;top:0;left:var(--x);height:40px;padding:0 16px;background:var(--date);color:#fff;font-size:18px;font-weight:700;line-height:40px;white-space:nowrap;pointer-events:none}
+#flag.before{left:auto;right:calc(100% - var(--x) - 5px)}
 #month{position:absolute;opacity:0;pointer-events:none}
 #month:focus-visible+#flag{outline:3px solid var(--ink);outline-offset:2px}
 
@@ -72,7 +72,7 @@ mark{padding:1px 4px;white-space:nowrap;background:var(--date);color:#fff}
 #topics{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 8px}
 #topics button{flex:none;min-height:44px}
 #topics [aria-pressed=true]{font-weight:700;text-decoration:none}
-#cutoff{position:relative;z-index:1;cursor:grab;touch-action:none;user-select:none}
+#cutoff{position:relative;z-index:1;cursor:grab;user-select:none}
 #cutoff:not(.held){transition:transform .18s}
 #cutoff.held{cursor:grabbing}
 #cutoff small{margin-left:0}
@@ -84,7 +84,7 @@ mark{padding:1px 4px;white-space:nowrap;background:var(--date);color:#fff}
 
 /* The game */
 #game{margin-top:30px;scroll-margin-top:16px}
-#game h4{max-width:26em;margin:0 0 6px;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+#game h4{margin:0 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.012em}
 #news{margin-top:18px}
 #news .page a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
 #ask{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 24px;max-width:860px;margin:28px 0 6px}
@@ -94,7 +94,7 @@ mark{padding:1px 4px;white-space:nowrap;background:var(--date);color:#fff}
 #skip{min-height:44px}
 #answer{margin-top:34px}
 #verdict{margin:0 0 16px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px;align-items:start}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;align-items:start;margin:28px 0 32px}
 .tally{display:grid;grid-template-columns:minmax(0,1fr) 3.2em 6.4em;max-width:36em;margin:0 0 18px;font-variant-numeric:tabular-nums}
 .tally>*{padding:9px 0;border-bottom:1px solid var(--line)}
 .tally>:nth-child(3n+1)::before{content:"";display:inline-block;width:13px;height:13px;margin-right:10px;border-radius:50%;background:var(--who);vertical-align:-1px}
@@ -115,12 +115,13 @@ svg .strong{fill:var(--ink);font-weight:700}
 /* Bars with their number in front */
 .bars{position:relative;display:grid;gap:22px;margin:34px 0 18px}
 .bars.marked{padding-top:34px}
-.bars>div{display:grid;grid-template-columns:8.2rem minmax(0,1fr);align-items:end}
-.bars b{font-size:clamp(34px,4.6vw,52px);line-height:.86;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bars>div{display:grid;grid-template-columns:5.4rem minmax(0,1fr);align-items:end}
+.caption{margin:30px 0 -20px;font-weight:700}
+.bars b{font-size:28px;line-height:1;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .bars span{display:block;margin-bottom:6px;font-weight:600;line-height:1.3}
 .bars i{display:block;height:26px;background:var(--who)}
-.bars i+i{height:3px;margin-top:4px;opacity:.5}
-.bars .mark{position:absolute;inset:0 0 0 8.2rem;display:block;pointer-events:none}
+.bars i+i{height:2px;margin-top:4px;background:var(--soft)}
+.bars .mark{position:absolute;inset:0 0 0 5.4rem;display:block;pointer-events:none}
 .bars .mark em{position:absolute;top:0;bottom:0;border-left:2px dashed var(--soft);font-style:normal}
 .bars .mark em span{position:absolute;right:10px;top:-4px;color:var(--soft);font-size:15px;font-weight:400;white-space:nowrap}
 
@@ -130,12 +131,14 @@ th,td{padding:11px 28px 11px 0;border-bottom:1px solid var(--line);text-align:le
 thead th{border-bottom:3px solid var(--ink);font-size:15px;font-weight:600}
 
 /* One question, searched with and without a date */
-#example{gap:28px 40px;margin:28px 0 32px}
 #example h3{margin:0;padding:11px 0;border-bottom:3px solid var(--ink);font-size:18px}
 #example .cut h3{padding-inline:14px;border-color:var(--date);background:var(--date);color:#fff}
+#example p{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+#example .cut p{padding-inline:14px}
 #example ol{margin:0;padding:0;list-style:none}
 #example li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
 #example .cut li{padding-inline:14px}
+#example span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #example small{display:block;margin-top:3px;color:var(--soft);font-size:15px}
 #example small b{white-space:nowrap;padding:1px 6px;background:var(--ink);color:#fff;font-weight:600}
 
@@ -146,23 +149,30 @@ thead th{border-bottom:3px solid var(--ink);font-size:15px;font-weight:600}
 .reach{display:block;height:14px;margin:4px 0 5px;background:#ededea}
 .reach i{display:block;height:100%;margin-left:auto;background:var(--read)}
 
-pre{max-width:44rem;margin:18px 0 28px;padding:20px 22px;overflow-x:auto;background:#f3f3f1;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-#fetch{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:22px 0 24px;font-weight:700}
+/* What it is on the left, how on the right */
+.steps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:30px 0 0}
+.steps>*{margin:0;padding:20px 0}
+.steps>:nth-child(odd){padding-right:56px}
+.steps>:nth-child(n+3){border-top:1px solid var(--line)}
+.steps p:last-child{margin:0}
+pre{margin:0;padding:20px 22px;overflow-x:auto;background:#f3f3f1;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre+pre{margin-top:12px}
+#fetch{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0;font-weight:700}
 #fetch label{display:flex;align-items:center;gap:10px}
 #article{height:44px;padding:0 4px;border:0;border-bottom:2px solid var(--ink);border-radius:0;font-weight:700}
 #fetch .date{gap:12px;min-height:50px;margin:0;padding:0 14px;font-size:inherit}
-#revision{max-width:36em}
-pre+h3{margin-top:44px}
-.steps{display:grid;grid-template-columns:13.5rem minmax(0,36em);margin:30px 0 0}
-.steps>*{margin:0;padding:16px 0}
-.steps dt{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
-.steps>:nth-child(n+3){border-top:1px solid var(--line)}
+#revision:not(:empty){margin-top:22px}
 
 footer{margin-top:88px;padding-bottom:64px;border-top:1px solid var(--line)}
 footer .finding{margin-top:28px}
 footer p{margin-bottom:.5em}
 footer .note{margin-top:22px}
 
+@media(max-width:960px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps>:nth-child(odd){padding:20px 0 0}
+  .steps>:nth-child(even){padding-top:14px;border:0}
+}
 @media(max-width:700px){
   h1{margin-top:36px}
   #archive{height:290px;margin-top:32px}
@@ -174,12 +184,9 @@ footer .note{margin-top:22px}
   #hidden{left:calc(var(--x) + 11px)}
   #flag{font-size:16px;padding:0 12px}
   body{padding-inline:16px;font-size:17px}
-  h2{margin-top:64px}
+  h2{margin-top:64px;font-size:min(7.2vw,28px)}
   .finding{margin-top:44px;font-size:23px}
   header{gap:16px;font-size:15px}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .steps dt{padding-bottom:0}
-  .steps dd{padding-top:4px;border:0!important}
   header .extra{display:none}
   .page{grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:7px 0;line-height:1.35}
   .page a{grid-column:1/-1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:18px;white-space:normal}
@@ -197,14 +204,19 @@ footer .note{margin-top:22px}
   #ask{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
   #ask button{grid-column:1/-1}
   .split{grid-template-columns:minmax(0,1fr)}
-  pre{padding:14px;font-size:14px}
-  .bars>div{grid-template-columns:5.4rem minmax(0,1fr)}
-  .bars .mark{left:5.4rem}
-  #compare thead,.reach{display:none}
+  pre{margin-inline:-16px;padding:14px 16px;font-size:12.5px}
+  pre mark{padding-inline:0}
+  #game h4{font-size:23px}
+  #example span{-webkit-line-clamp:none}
+  #example li:nth-child(n+4){display:none}
+  #example .cut :is(p,li){padding-inline:0}
+  #compare thead{display:none}
+  #compare td:has(.reach){position:relative;padding-top:26px}
+  .reach{position:absolute;inset:6px 0 auto;margin:0}
   #compare :is(tbody,tr,th,td){display:block;width:auto!important;padding:2px 0;border:0;white-space:normal!important}
   #compare tr{padding:14px 0;border-bottom:1px solid var(--line)}
   #compare td[data-l]::before{content:attr(data-l) " ";color:var(--soft);font-weight:400}
-  #fetch label{width:100%}
-  #fetch input{flex:1}
+  #fetch label{flex-direction:column;align-items:stretch;gap:2px;width:100%}
+  #fetch .date{padding-block:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
