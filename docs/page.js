@@ -84,7 +84,9 @@ function archive({from, pages}) {
     $('hidden').replaceChildren(el('b', {textContent: `${all - seen} million`}), ' saved later');
     $('seen').style.opacity = +(x > $('seen').offsetWidth + 10);
     $('hidden').style.opacity = +($('hidden').scrollWidth <= $('hidden').clientWidth);
-    $('flag').textContent = slider.ariaValueText = i < pages.length ? `As of ${long(first(i))}` : 'As of today';
+    const name = write => i < pages.length ? write(first(i)) : 'today';
+    $('when').textContent = name(wide < 700 ? day : long);
+    $('flag').textContent = slider.ariaValueText = `As of ${name(long)}`;
     $('flag').classList.toggle('before', x + $('flag').offsetWidth > wide);
   }
 
