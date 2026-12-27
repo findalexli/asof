@@ -30,15 +30,12 @@ def test_the_leaks_it_reports_are_the_measured_ones():
         assert found or name == "markets"
 
 
-def test_the_readme_describes_the_picture_it_shows():
+def test_the_size_of_the_archive_is_the_same_everywhere():
     months = json.loads((DOCS / "data.json").read_text())["months"]
-    until_july_2024 = (2024 - 2016) * 12 + 7 - 8
     assert months["from"] == "2016-08"
-    seen, everything = sum(months["pages"][:until_july_2024]), sum(months["pages"])
-    readme = (DOCS.parent / "README.md").read_text()
-    assert f"{seen / 1e6:.0f} million pages were saved by then" in readme
-    assert f"the {(everything - seen) / 1e6:.0f} million saved later" in readme
-    assert f"{everything / 1e6:.0f} million" in readme
+    size = f"{sum(months['pages']) / 1e6:.0f} million"
+    for file in (DOCS / "index.html", DOCS.parent / "README.md"):
+        assert f"{size} pages" in file.read_text()
 
 
 def test_every_id_is_used_once():

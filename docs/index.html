@@ -13,19 +13,45 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 2h14v3H1zM1 11h9v3H1z' fill='%23111'/><path d='M0 6.5h16v3H0z' fill='%23d9230f'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 2h14v3H1zM1 11h9v3H1z' fill='%2317776c'/><path d='M0 6.5h16v3H0z' fill='%23ffcc4d'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?5d4b9380">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?4ef2acb2">
 
-<header><a href="#built" class="extra">How we built it</a><a href="#use">How to use it</a><a href="#forecast">Use case</a><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">GitHub</a></header>
+<header><a class="logo" href="#">asof</a><a href="#built" class="extra">How we built it</a><a href="#use">How to use it</a><a href="#forecast" class="extra">Use case</a><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">GitHub</a></header>
 
 <main>
-<h1>asof <mark id="when" aria-hidden="true">today</mark></h1>
-<p class="tagline">Time travel for web search</p>
-<p class="lead">An open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended. It searches 211 million pages on one desktop PC.</p>
-<p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof">Code on GitHub</a></p>
+<h1>Search the news <mark>as of <span id="when">November 17, 2023</span></mark></h1>
+<p class="lead">asof is an open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended. It searches 211 million pages on one desktop PC.</p>
+<p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof" class="button plain">Code on GitHub</a></p>
+
+<section class="card" id="try-it" aria-label="Try it">
+  <div id="topics" role="group" aria-label="Query"></div>
+  <div class="query">
+    <span id="query"></span>
+    <div class="when">
+      <button id="earlier" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <label for="date">As of</label><input type="date" id="date" required>
+      <button id="later" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div id="strip"><div id="track"></div><input type="range" id="move" min="0" aria-label="As of"><span id="knob"></span><small id="from"></small><small id="to"></small></div>
+  <p id="hint"></p>
+  <div class="sides">
+    <div><p class="side">What the search returned <span id="count" role="status"></span></p><ol id="list" class="pages"></ol></div>
+    <div><p class="side">Saved later, so not returned</p><ol id="after" class="pages"></ol></div>
+  </div>
+</section>
+<p class="note">These searches were recorded. Each date starts at 00:00 UTC, so pages saved during that day count as later. Links open the publisher’s site today.</p>
+
+<h2 id="why-a-date">Why search needs a date</h2>
+<p>Take a question that is already settled: “Will Joe Biden drop out of the 2024 presidential race?” He did, on July&nbsp;21 of that year. Here are the top results when you ask it both ways.</p>
+<div id="example" class="split"></div>
+<p>With a date, you can score an agent’s forecasts on questions that are already settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.</p>
+
+<h2 id="built">How we built it</h2>
+<p>Common Crawl has collected news pages since 2016, and most of our text comes from <a href="https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0">Atlantic-CC</a>. Our Rust search engine stores the articles and their index in <span id="gb"></span>&nbsp;GB, in <a href="https://github.com/findalexli/asof#how-it-is-stored">two files per month</a>. Across 100 test queries, the median time to find ten results was <span id="first"></span> milliseconds on the first run and <span id="ms"></span> on the second.</p>
 <figure id="archive">
   <div id="unseen"></div>
   <div id="months"></div>
@@ -34,27 +60,7 @@
   <input type="range" id="month" min="1" aria-label="As of">
   <output id="flag" for="month"></output>
 </figure>
-<p class="note">Each bar is a month of saved news. Move the date, and everything after it is out of reach of the search.</p>
-
-<h2 id="why-a-date">Why search needs a date</h2>
-<p>Take a question that is already settled: “Will Joe Biden drop out of the 2024 presidential race?” He did, on July&nbsp;21 of that year. Here are the top results when you ask it both ways.</p>
-<div id="example" class="split"></div>
-<p>With a date, you can score an agent’s forecasts on questions that are already settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.</p>
-
-<h2 id="try-it">Try it</h2>
-<p id="try"></p>
-<div id="topics" role="group" aria-label="Query"></div>
-<ol id="list" class="pages">
-  <li id="cutoff" class="date">
-    <label for="date">As of</label> <input type="date" id="date" required> <small>00:00 UTC</small>
-    <small id="count" role="status"></small>
-    <button id="earlier">Earlier</button><button id="later">Later</button>
-  </li>
-</ol>
-<p id="key" class="note"><span class="blue">Blue</span> pages are search results, grey ones were saved but ranked lower, and blacked-out ones were saved later. The date means 00:00 UTC, so that day’s own pages are blacked out too. Links open the publisher’s site today.</p>
-
-<h2 id="built">How we built it</h2>
-<p>Common Crawl has collected news pages since 2016, and most of our text comes from <a href="https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0">Atlantic-CC</a>. Our Rust search engine stores the articles and their index in <span id="gb"></span>&nbsp;GB, in <a href="https://github.com/findalexli/asof#how-it-is-stored">two files per month</a>. Across 100 test queries, the median time to find ten results was <span id="first"></span> milliseconds on the first run and <span id="ms"></span> on the second.</p>
+<p class="note">Each bar is a month of saved news, 211 million pages in all. Move the date to see how much a search can reach.</p>
 <div class="split">
   <div>
     <h3>The cutoff</h3>
@@ -67,46 +73,48 @@
 </div>
 
 <h2 id="use">How to use it</h2>
-<div class="steps">
-  <div>
-    <h3>Install it and search</h3>
-    <p>You need <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">Rust</a>. These commands index 20,000 articles from January 2024, then search for “Federal Reserve” as of January 10. The <a href="https://github.com/findalexli/asof#build-the-full-corpus">README</a> explains how to build the full index.</p>
-  </div>
-  <div><pre>git clone https://github.com/findalexli/asof
+<div class="use">
+<div role="tablist" aria-label="Ways to use it">
+  <button role="tab" id="tab-0" aria-controls="how-0">Command line</button>
+  <button role="tab" id="tab-1" aria-controls="how-1">HTTP</button>
+  <button role="tab" id="tab-2" aria-controls="how-2">Claude Code</button>
+</div>
+<div role="tabpanel" id="how-0" aria-labelledby="tab-0">
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">Rust</a>. These commands index 20,000 articles from January 2024, then search for “Federal Reserve” as of January 10. The <a href="https://github.com/findalexli/asof#build-the-full-corpus">README</a> explains how to build the full index.</p>
+<div><div class="code"><pre>git clone https://github.com/findalexli/asof
 cd asof
 uv sync --extra ingest
 uv run asof ingest 2024-01 --limit 20000
 uv run asof search "Federal Reserve" \
-  --as-of <mark>2024-01-10</mark>T00:00:00Z</pre></div>
-  <div>
-    <h3>Call it from your code</h3>
-    <p>Start the server, then send a question and a date from another terminal. The <a href="https://github.com/findalexli/asof#api">README</a> lists every option.</p>
-  </div>
-  <div>
-    <pre>ASOF_ALLOW_ANONYMOUS=true uv run asof serve</pre>
-    <pre>curl localhost:8080/v1/search \
+  --as-of <mark>2024-01-10</mark>T00:00:00Z</pre></div></div>
+</div>
+<div role="tabpanel" id="how-1" aria-labelledby="tab-1" hidden>
+<p>After the command line steps, start the server. Then send a question and a date from another terminal. The <a href="https://github.com/findalexli/asof#api">README</a> lists every option.</p>
+<div><div class="code"><pre>ASOF_ALLOW_ANONYMOUS=true uv run asof serve</pre></div>
+<div class="code"><pre>curl localhost:8080/v1/search \
   -H 'content-type: application/json' \
   -d '{"query": "Federal Reserve",
-  "snapshot_as_of": "<mark>2024-01-10</mark>T00:00:00Z"}'</pre>
-  </div>
-  <div>
-    <h3 id="agent">Connect Claude Code</h3>
-    <p>Leave the server running. The date in the address limits every search on that connection.</p>
-  </div>
-  <div><pre>claude mcp add --transport http news \
-http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
-  <div>
-    <h3>Read an earlier version of a page</h3>
-    <p>asof can retrieve saved news articles, archived web pages and earlier Wikipedia revisions. Try the Wikipedia article on ChatGPT <span id="examples"></span>. This demo asks Wikipedia directly.</p>
-  </div>
-  <div>
-    <form id="fetch">
-      <label>Wikipedia article <input id="article" value="ChatGPT" required size="18"></label>
-      <label class="date">As of (UTC) <input id="instant" type="datetime-local" value="2022-12-08T00:00" required></label>
-      <button class="button">Read</button>
-    </form>
-    <div id="revision" role="status"></div>
-  </div>
+  "snapshot_as_of": "<mark>2024-01-10</mark>T00:00:00Z"}'</pre></div></div>
+</div>
+<div role="tabpanel" id="how-2" aria-labelledby="tab-2" hidden>
+<p>First start the server from the HTTP tab, and leave it running. The date in the address limits every search on that connection.</p>
+<div><div class="code"><pre>claude mcp add --transport http news \
+http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div></div>
+</div>
+</div>
+<div class="earlier">
+<div>
+<h3>Read an earlier version of a page</h3>
+<p>asof can retrieve saved news articles, archived web pages and earlier Wikipedia revisions. Try the Wikipedia article on ChatGPT <span id="examples"></span>. This demo asks Wikipedia directly.</p>
+</div>
+<div>
+<form id="fetch">
+  <label>Wikipedia article <input id="article" value="ChatGPT" required></label>
+  <label class="when">As of (UTC) <input id="instant" type="datetime-local" value="2022-12-08T00:00" required></label>
+  <button class="button">Read</button>
+</form>
+<div id="revision" role="status"></div>
+</div>
 </div>
 
 <h2 id="forecast">Use case: how well can an AI predict the news?</h2>
@@ -114,10 +122,13 @@ http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
 
 <h3 class="finding">Can you beat Opus 5.6?</h3>
 <p>Read a few of the headlines it saw. What chance would you give each outcome?</p>
-<section id="game" aria-live="polite">
+<section id="game" class="card" aria-live="polite">
   <h4 id="game-question">Loading the questions</h4>
   <p id="about" class="note"></p>
-  <ol id="news" class="pages"></ol>
+  <div class="sides">
+    <div><p class="side"><mark id="game-date"></mark> <span id="game-count"></span></p><ol id="news" class="pages"></ol></div>
+    <div><p class="side">Saved later</p><ol id="news-later" class="pages"></ol></div>
+  </div>
   <form id="ask" hidden>
     <label for="odds">How likely is it that this happens?</label>
     <input type="range" id="odds" min="0" max="100" value="50">
@@ -126,12 +137,12 @@ http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
   </form>
   <div id="answer" hidden>
     <p id="verdict"></p>
-    <div id="odds-said" class="tally"></div>
+    <table id="odds-said"></table>
+    <p class="note">0 is a perfect forecast. Always saying 50% loses 25.</p>
     <details id="how"><summary>How Opus reached its forecast</summary>
       <p id="why"></p>
-      <figure><figcaption>The market’s price until the end, with the odds you and Opus gave</figcaption><svg id="curve" role="img" aria-label="Market price over time"></svg></figure>
+      <figure><figcaption>The market’s price until the end, with the odds you and Opus gave. Later dots are Opus asked again.</figcaption><svg id="curve" role="img" aria-label="Market price over time"></svg></figure>
     </details>
-    <div id="score" class="tally" hidden></div>
     <button id="next" class="button">Next question</button>
   </div>
   <button id="skip" class="as-link" hidden>Skip this one</button>
@@ -142,20 +153,20 @@ http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
 <p class="caption">Points lost per question (lower is better)</p>
 <div id="scores" class="bars marked"></div>
 <p class="note">Points are 100 times the Brier score. The thin lines are 95% intervals: how far chance could move each average.</p>
-<p>Reading the news cut Opus’s loss by 5.2 points a question (95% interval 1.9 to 9.1). The market did 3.3 better still (0.5 to 6.5). Judged by its average price over the week before, its lead is 2.4, and that could be chance.</p>
+<p>Reading the news cut Opus’s loss by 5.2 points a question (95% interval 1.9 to 9.1). The market did 3.3 better still (0.5 to 6.5). Against the market’s average price over the week before, its lead is 2.4, which could be chance.</p>
 <p>The questions and rules were public before Opus answered. <a href="https://github.com/findalexli/asof/tree/main/forecast">Read how the test was built</a>, what else it showed, and how to <a href="https://github.com/findalexli/asof/tree/main/forecast#run-it">run it</a> on another Claude model.</p>
 
 <h2 id="others">How it compares</h2>
 <p>We found six hosted services that support searches by date. asof is the only open-source option we found.</p>
 <table id="compare">
-<thead><tr><th scope="col"></th><th scope="col">How far back, on a scale from August 2016 to today</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">How far back</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th></tr></thead>
 <tbody>
-<tr class="us"><th scope="row">asof</th><td data-l="How far back:" data-from="2016-08">10 years</td><td data-l="What it searches:">211 million news pages</td><td data-l="1,000 searches:">Free, on your own PC</td></tr>
-<tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back:" data-from="2025-12">365 days</td><td data-l="What it searches:">Its web index</td><td data-l="1,000 searches:">$5</td></tr>
-<tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back:" data-from="2026-07">5 months; more on enterprise plans</td><td data-l="What it searches:">400 billion stored page versions</td><td data-l="1,000 searches:">Not published</td></tr>
+<tr class="us"><th scope="row">asof</th><td data-l="How far back:">10 years</td><td data-l="What it searches:">211 million news pages</td><td data-l="1,000 searches:">Free, on your own PC</td></tr>
+<tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back:">365 days</td><td data-l="What it searches:">Its web index</td><td data-l="1,000 searches:">$5</td></tr>
+<tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back:">5 months; more on enterprise plans</td><td data-l="What it searches:">400 billion stored page versions</td><td data-l="1,000 searches:">Not published</td></tr>
 <tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back:">Not stated</td><td data-l="What it searches:">200 billion web pages</td><td data-l="1,000 searches:">$1, access through sales</td></tr>
 <tr><th scope="row"><a href="https://www.tavily.com/snapshot">Tavily Snapshot</a></th><td data-l="How far back:">Not stated</td><td data-l="What it searches:">Its web index</td><td data-l="1,000 searches:">Not published, access through sales</td></tr>
-<tr><th scope="row"><a href="https://www.gr.inc/backsearch">General Reasoning BackSearch</a></th><td data-l="How far back:" data-from="2025-06">Web from June 2025, news from December 2025; also news from the 1990s and 2006 to 2010</td><td data-l="What it searches:">200 million web pages, news, SEC filings, arXiv, Wikipedia</td><td data-l="1,000 searches:">$10</td></tr>
+<tr><th scope="row"><a href="https://www.gr.inc/backsearch">General Reasoning BackSearch</a></th><td data-l="How far back:">Web from June 2025, news from December 2025; also news from the 1990s and 2006 to 2010</td><td data-l="What it searches:">200 million web pages, news, SEC filings, arXiv, Wikipedia</td><td data-l="1,000 searches:">$10</td></tr>
 <tr><th scope="row"><a href="https://docs.epochal.com/docs/time-portal/how-the-instant-works">Epochal Time Portal</a></th><td data-l="How far back:">Accepts dates from 1970; coverage not stated</td><td data-l="What it searches:">Web, news, filings, law, papers</td><td data-l="1,000 searches:">$10</td></tr>
 </tbody>
 </table>
@@ -171,5 +182,5 @@ http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
 <p class="note">Polymarket supplied the questions, prices and outcomes. This project is not affiliated with Polymarket or Anthropic, and nothing here is betting advice.</p>
 </footer>
 
-<script type="module" src="page.js?4bbca3bb"></script>
+<script type="module" src="page.js?477abccb"></script>
 </html>

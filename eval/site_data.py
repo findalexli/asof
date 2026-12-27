@@ -25,7 +25,7 @@ TOPICS = [  # label, query, first cutoff, last cutoff, days between cutoffs, cut
         "2023-12-15",
         1,
         "2023-11-17",
-        "Move the red line forward a day to see what happened to OpenAI’s CEO.",
+        "Move the date forward a day to see what happened to OpenAI’s CEO.",
     ),
     (
         "Russia and Ukraine",
@@ -34,7 +34,7 @@ TOPICS = [  # label, query, first cutoff, last cutoff, days between cutoffs, cut
         "2022-03-15",
         1,
         "2022-02-22",
-        "Move the red line forward three days to see the invasion begin.",
+        "Move the date forward three days to see the invasion begin.",
     ),
     (
         "Fed rate cut",
@@ -43,7 +43,7 @@ TOPICS = [  # label, query, first cutoff, last cutoff, days between cutoffs, cut
         "2024-12-29",
         7,
         "2024-09-15",
-        "Move the red line forward a week to see what the Fed decided.",
+        "Move the date forward a week to see what the Fed decided.",
     ),
     (
         "COVID vaccine",
@@ -52,7 +52,7 @@ TOPICS = [  # label, query, first cutoff, last cutoff, days between cutoffs, cut
         "2021-01-03",
         7,
         "2020-01-19",
-        "Move the red line forward a week to see the first work on a vaccine.",
+        "Move the date forward a week to see the first work on a vaccine.",
     ),
     (
         "US election 2024",
@@ -61,7 +61,7 @@ TOPICS = [  # label, query, first cutoff, last cutoff, days between cutoffs, cut
         "2024-11-17",
         7,
         "2024-11-03",
-        "Move the red line forward a week to see the first results.",
+        "Move the date forward a week to see the first results.",
     ),
 ]
 EXAMPLE = {

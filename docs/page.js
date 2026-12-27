@@ -20,7 +20,7 @@ const host = url => new URL(url).hostname.replace(/^www\./, '');
 const percent = p => Math.round(100 * p) + '%';
 const load = file => fetch(file).then(r => r.json());
 
-const COLOR = {you: '#fff', news: '#1434cb', memory: '#b9b9b4', market: '#8a8a85'};
+const COLOR = {you: '#fff', news: '#17776c', memory: '#a3afab', market: '#5c6966'};
 const NAME = {you: 'You', news: 'Opus reading the news', memory: 'Opus from memory', market: 'The market that day'};
 
 const later = load('forecast.json');
@@ -28,8 +28,9 @@ const data = await load('data.json');
 archive(data.months);
 searchList(data.topics);
 exampleQuestion(data.example);
-reach();
 wikipedia();
+tabs();
+copyButtons();
 size(data);
 try {
   const {questions, scores} = await later;
@@ -53,13 +54,16 @@ function headline(title, url) {
   const [first, ...rest] = title.split(/ [-|](?: |$)/);
   return first.length > 20 && rest.some(s => plain(s).includes(site) || plain(s) === plain(first)) ? first : title;
 }
+function orNone(rows) {
+  return rows.length ? rows : [el('li', {className: 'note', textContent: 'No later pages were recorded.'})];
+}
 function cover(row, covered) {
   row.classList.toggle('later', covered);
   row.querySelector('a').tabIndex = covered ? -1 : 0;
   row.querySelector('a').ariaHidden = covered;
 }
 
-/* The whole archive, a bar for each month. What was saved after the date is blacked out. */
+/* The whole archive, a bar for each month. What was saved after the date turns grey. */
 function archive({from, pages}) {
   const [year, month] = from.split('-').map(Number), first = i => Date.UTC(year, month - 1 + i, 1);
   const millions = n => Math.round(n / 1e6), all = millions(pages.reduce((a, b) => a + b)), most = Math.max(...pages);
@@ -85,9 +89,8 @@ function archive({from, pages}) {
     $('seen').style.opacity = +(x > $('seen').offsetWidth + 10);
     $('hidden').style.opacity = +($('hidden').scrollWidth <= $('hidden').clientWidth);
     const name = write => i < pages.length ? write(first(i)) : 'today';
-    $('when').textContent = name(wide < 700 ? day : long);
     $('flag').textContent = slider.ariaValueText = `As of ${name(long)}`;
-    $('flag').classList.toggle('before', x + $('flag').offsetWidth > wide);
+    $('flag').style.right = x < $('flag').offsetWidth + 12 ? `${wide - x - 12 - $('flag').offsetWidth}px` : '';
   }
 
   // It opens on today and travels back to the summer of the example below.
@@ -112,91 +115,96 @@ function archive({from, pages}) {
   });
 }
 
+/* One recorded query. Left of the date: what the search returned then. Right of it: pages saved later. */
 function searchList(topics) {
-  const list = $('list'), line = $('cutoff'), date = $('date');
-  const phone = matchMedia('(max-width:700px)');
+  const date = $('date'), slider = $('move'), strip = $('strip');
+  const SHOWN = 4;
   let topic, rows, times, cuts, now;
 
   function open(t) {
     topic = t;
-    for (const b of $('topics').children) {
-      b.setAttribute('aria-pressed', b.textContent === t.label);
-      if (b.textContent === t.label) $('topics').scrollLeft = b.offsetLeft - $('topics').offsetLeft - 40;
-    }
-    $('try').textContent = `Recorded results for “${t.query}”. ${t.hint}`;
+    for (const b of $('topics').children) b.setAttribute('aria-pressed', b.textContent === t.label);
+    $('query').textContent = `“${t.query}”`;
     times = t.pages.map(p => p.saved * 1000);
     cuts = t.runs.map(([cutoff]) => cutoff * 1000);
-    for (const li of [...list.children]) if (li !== line) li.remove();
-    rows = t.pages.map((p, n) => Object.assign(pageRow(p.title.replaceAll('*', ''), p.url, times[n], short), {page: n}));
-    date.min = iso(cuts[0]);
-    date.max = iso(cuts.at(-1));
+    rows = t.pages.map((p, n) => pageRow(p.title.replaceAll('*', ''), p.url, times[n], short));
+    const from = cuts[0], to = cuts.at(-1);
+    $('from').textContent = day(from);
+    $('to').textContent = day(to);
+    date.min = iso(from);
+    date.max = iso(to);
+    slider.max = cuts.length - 1;
     show(cuts.indexOf(Date.parse(t.start)));
+    $('hint').textContent = t.hint;
   }
 
   function show(i, typed) {
     now = i;
-    const at = times.filter(t => t <= cuts[i]).length, found = new Set(topic.runs[i][1]);
-    rows.forEach((li, n) => {
-      cover(li, n >= at);
-      li.classList.toggle('found', found.has(li.page));
-    });
-    // Above the line: the results, then the latest other pages while there is room.
-    const [most, next] = phone.matches ? [4, 3] : [6, 5], saved = rows.slice(0, at);
-    let room = most - saved.filter(li => found.has(li.page)).length;
-    const above = saved.toReversed().filter(li => found.has(li.page) || room-- > 0).slice(0, most).reverse();
-    const below = rows.slice(at, at + next);
-    line.before(...above);
-    line.after(...below);
-    for (const li of rows) if (!above.includes(li) && !below.includes(li)) li.remove();
+    const at = times.filter(t => t <= cuts[i]).length, found = topic.runs[i][1];
+    $('list').replaceChildren(...found.slice(0, SHOWN).map(n => rows[n]));
+    $('after').replaceChildren(...orNone(rows.slice(at, at + SHOWN)));
+    $('hint').textContent = '';
+    strip.style.setProperty('--at', (cuts[i] - cuts[0]) / (cuts.at(-1) - cuts[0]));
+    slider.value = i;
     if (!typed) date.value = iso(cuts[i]);
-    const shown = above.filter(li => found.has(li.page)).length;
-    $('count').textContent = `${found.size} results` + (date.value === iso(cuts[i]) ? '' : ` as of ${short(cuts[i])}`) + (shown < found.size ? `, newest ${shown} shown` : '');
+    $('when').textContent = slider.ariaValueText = long(cuts[i]);
+    $('count').textContent = `top ${Math.min(SHOWN, found.length)} of ${found.length}`;
     $('earlier').disabled = i === 0;
     $('later').disabled = i === cuts.length - 1;
   }
 
-  // Step to the next date that changes the list, and keep the line still while the list moves past it.
+  // Step to the next date that changes the results.
   function step(by) {
     const same = i => topic.runs[i][1].join() === topic.runs[now][1].join();
     let i = now + by;
     while (cuts[i + by] && same(i)) i += by;
-    if (!cuts[i]) return;
-    const before = line.getBoundingClientRect().top;
-    show(i);
-    scrollBy({top: line.getBoundingClientRect().top - before, behavior: 'instant'});
+    if (cuts[i]) show(i);
   }
   $('earlier').onclick = () => step(-1);
   $('later').onclick = () => step(1);
+  slider.oninput = () => show(slider.valueAsNumber);
   date.oninput = () => { if (date.value) show(Math.max(0, cuts.findLastIndex(c => c <= date.valueAsNumber)), true) };
   date.onblur = () => { date.value = iso(cuts[now]) };
-
-  // Dragging moves the line with the pointer, and the date by how many rows it has crossed.
-  const place = i => times.filter(t => t <= cuts[i]).length;
-  let grab = null;
-  line.onpointerdown = e => {
-    if (e.target.closest('input,button') || e.pointerType === 'touch') return; // a finger scrolls
-    e.preventDefault();
-    grab = {y: e.clientY, top: line.getBoundingClientRect().top, row: place(now), tall: (list.offsetHeight - line.offsetHeight) / (list.children.length - 1)};
-    line.classList.add('held');
+  const point = e => {
+    const box = strip.getBoundingClientRect(), at = cuts[0] + (e.clientX - box.left) / box.width * (cuts.at(-1) - cuts[0]);
+    show(cuts.reduce((best, c, i) => Math.abs(c - at) < Math.abs(cuts[best] - at) ? i : best, 0));
   };
-  addEventListener('pointermove', e => {
-    if (!grab) return;
-    const row = grab.row + (e.clientY - grab.y) / grab.tall;
-    const off = i => Math.abs(place(i) - row);
-    const near = cuts.reduce((best, _, i) => off(i) < off(best) ? i : best, now);
-    if (near !== now) show(near);
-    line.style.transform = '';
-    line.style.transform = `translateY(${grab.top + e.clientY - grab.y - line.getBoundingClientRect().top}px)`;
-  });
-  for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => {
-    grab = null;
-    line.classList.remove('held');
-    line.style.transform = '';
-  });
+  let down; // a swipe up or down scrolls the page and leaves the date alone
+  strip.onclick = point;
+  strip.onpointerdown = e => { down = e; strip.setPointerCapture(e.pointerId) };
+  strip.onpointermove = e => { if (e.buttons && Math.abs(e.clientX - down.clientX) > Math.abs(e.clientY - down.clientY)) point(e) };
 
-  phone.onchange = () => show(now);
-  for (const t of topics) $('topics').append(el('button', {className: 'as-link', textContent: t.label, onclick: () => open(t)}));
+  for (const t of topics) $('topics').append(el('button', {textContent: t.label, onclick: () => open(t)}));
   open(topics[0]);
+}
+
+/* A button on each block of commands */
+function copyButtons() {
+  for (const code of document.querySelectorAll('.code')) {
+    const button = el('button', {textContent: 'Copy', onclick: async () => {
+      await navigator.clipboard.writeText(code.querySelector('pre').textContent);
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy' }, 1500);
+    }});
+    code.append(button);
+  }
+}
+
+function tabs() {
+  const all = [...document.querySelectorAll('[role=tab]')];
+  const pick = tab => all.forEach(t => {
+    t.ariaSelected = t === tab;
+    t.tabIndex = t === tab ? 0 : -1;
+    $(t.getAttribute('aria-controls')).hidden = t !== tab;
+  });
+  all.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => {
+      const next = all[i + {ArrowRight: 1, ArrowLeft: -1}[e.key]];
+      if (next) { pick(next); next.focus() }
+    };
+  });
+  pick(all[0]);
 }
 
 function game(questions) {
@@ -215,34 +223,38 @@ function game(questions) {
     unknown.forEach(li => { li.classList.add('found'); cover(li, true) });
     $('game-question').textContent = q.question;
     $('about').replaceChildren(`To be settled by ${long(q.ends)}. `, el('a', {href: q.url, textContent: 'Rules on Polymarket'}), ' (that page shows the answer)');
-    $('news').replaceChildren(...known, el('li', {className: 'date'}, `As of ${long(first.at)}`, el('small', {textContent: `${known.length} of the ${first.shown} pages Opus was shown`})), ...unknown);
+    $('news').replaceChildren(...known);
+    $('news-later').replaceChildren(...orNone(unknown));
+    $('game-date').textContent = `As of ${long(first.at)}`;
+    $('game-count').textContent = `${known.length} of the ${first.shown} pages Opus was shown`;
     $('odds').value = 50;
     $('said').textContent = '50%';
     $('ask').hidden = $('skip').hidden = false;
     $('answer').hidden = true;
   }
 
-  function tally(target, titles, numbers) {
-    target.replaceChildren(...titles.map(t => el('span', {textContent: t})), ...who.flatMap(k => {
-      const name = el('span', {textContent: NAME[k], className: k});
+  // A row for each forecaster: its odds, the points it lost, and its average once there are two questions.
+  function tally(odds, points) {
+    const titles = ['', 'Odds', 'Points lost', ...(played > 1 ? [`Average of ${played}`] : [])];
+    $('odds-said').replaceChildren(el('tr', {}, ...titles.map(t => el('th', {textContent: t, scope: 'col'}))), ...who.map(k => {
+      const name = el('th', {textContent: NAME[k], className: k, scope: 'row'});
       name.style.setProperty('--who', COLOR[k]);
-      return [name, ...numbers(k).map(n => el('b', {textContent: n}))];
+      const numbers = [percent(odds[k]), Math.round(points(odds[k])), Math.round(lost[k] / played)];
+      return el('tr', {}, name, ...numbers.slice(0, titles.length - 1).map(n => el('td', {textContent: n})));
     }));
   }
 
   function reveal(you) {
     const q = order[at % order.length], first = q.asked[0], odds = {you, news: first.news, memory: first.memory, market: first.market};
     const points = p => 100 * (p - q.outcome) ** 2;
-    for (const li of $('news').querySelectorAll('.later')) cover(li, false);
+    for (const li of $('news-later').querySelectorAll('.later')) cover(li, false);
     $('ask').hidden = $('skip').hidden = true;
     $('answer').hidden = false;
     $('verdict').textContent = `${q.outcome ? 'Yes, it happened.' : 'No, it did not happen.'}`;
-    tally($('odds-said'), ['', 'Odds', 'Points lost'], k => [percent(odds[k]), Math.round(points(odds[k]))]);
     $('why').textContent = first.why ? `Opus’s reason: ${first.why}` : '';
     played++;
     for (const k of who) lost[k] += points(odds[k]);
-    $('score').hidden = played < 2;
-    tally($('score'), [`After ${played} questions`, '', 'Average lost'], k => ['', Math.round(lost[k] / played)]);
+    tally(odds, points);
     $('how').open = false;
     $('how').ontoggle = () => $('how').open && curve(q, you);
   }
@@ -267,7 +279,7 @@ function curve(q, you) {
   svg.replaceChildren(
     ...[0, .5, 1].flatMap(p => [draw('line', {x1: 0, x2: W - R, y1: y(p), y2: y(p), stroke: '#dcdcd8'}), draw('text', {x: W - R + 8, y: y(p) + 5}, percent(p))]),
     draw('polyline', {points: q.curve.map(([t, p]) => `${x(t)},${y(p)}`).join(' '), fill: 'none', stroke: COLOR.market, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}),
-    draw('line', {x1: cut, x2: cut, y1: T - 8, y2: H - B, stroke: '#d9230f', 'stroke-width': 4}),
+    draw('line', {x1: cut, x2: cut, y1: T - 8, y2: H - B, stroke: '#ffcc4d', 'stroke-width': 4}),
     ...q.asked.map(a => dot(time(a.at), a.news, 'news')), dot(time(asked), you, 'you'),
     draw('text', {x: cut, y: H - 6, 'text-anchor': 'middle'}, short(asked)));
   if (W - R - cut > 110) svg.append(draw('text', {x: W - R, y: H - 6, 'text-anchor': 'end'}, short(q.settled)));
@@ -311,16 +323,6 @@ function exampleQuestion({decided, cutoff, ordinary, asof}) {
   $('example').append(
     column('Without a date', 'The first search finds the outcome. You can’t tell whether an agent reasoned well or looked it up.', ordinary, ''),
     column(`As of ${long(cutoff)}`, 'Search returns only what had been saved by then. The agent has to work it out.', asof, 'cut'));
-}
-
-/* The part of the last ten years that each service covers. */
-function reach() {
-  const start = Date.parse('2016-08-01'), end = Date.parse('2026-12-25');
-  for (const td of document.querySelectorAll('[data-from]')) {
-    const bar = el('i');
-    bar.style.width = 100 * (end - Date.parse(td.dataset.from + '-01')) / (end - start) + '%';
-    td.prepend(el('span', {className: 'reach'}, bar));
-  }
 }
 
 function size({speed, disk}) {
