@@ -5,7 +5,8 @@ were saved by then, so an AI agent can work on a past question without seeing ho
 
 Today's web knows how everything turned out. Ask an agent about something that is already over, and its first search is
 likely to find the result. With a date on the request, you can score its forecasts on questions that have since been
-settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.
+settled, check a trading idea against the news of the day, give every run of an evaluation the same pages to search, or
+compare what a page said on two dates.
 
 It covers ten years and 211 million pages, and it runs on one desktop PC. [Try it in your
 browser](https://lishengzhi.com/asof/).
@@ -22,8 +23,9 @@ browser](https://lishengzhi.com/asof/).
 4. We checked. A language model read 1,000 search results for past dates and found
    [nothing from after the date](#does-it-leak) in any of them.
 
-Finding the ten best pages takes the engine about 40 ms. Six companies sell something similar as a hosted API, and
-other open projects search dated news too; [here is how they compare](https://lishengzhi.com/asof/#others).
+Finding the ten best pages takes the engine about 40 ms. Other open projects search dated news too, and six companies
+sell something similar as a hosted API. See [related work](#related-work), or [compare them in one
+table](https://lishengzhi.com/asof/#others).
 
 ## How to use it
 
@@ -233,6 +235,28 @@ To put the API on the internet from the same machine, see [scripts/serve-public.
   here.
 - Nearly all pages are in English. Only English is stemmed; other languages are indexed word for word.
 - The Wayback Machine allows about two requests a second, so fetching many old URLs is slow.
+
+## Related work
+
+asof is built on two open datasets. If you use the corpus, please cite them too:
+
+- Atlantic-CC: Ryan et al., [Generative Curation Yields Bigger and Better Data for Pretraining
+  LLMs](https://arxiv.org/abs/2612.02061), 2026.
+- CCNews-Plus (`ccnews2024plus`): Fesenko et al., [Forecasting Cybersecurity Incidents Using Geopolitical Data and Large
+  Language Models](https://arxiv.org/abs/2610.04798), 2026.
+
+Four other open projects start from the same Common Crawl news. Like asof, they search the text of each page, not its
+HTML.
+
+| | What it is for | Articles you can search |
+|---|---|---|
+| [Infini-News](https://infini-news.uni-graz.at/) ([paper](https://arxiv.org/abs/2605.18337)) | Media research: how often a phrase appears, where it came from, how a story spreads between countries | 1.37 billion in many languages, repeats included, by exact phrase |
+| [FutureSim](https://openforecaster.github.io/futuresim/) ([paper](https://arxiv.org/abs/2605.15188)) | An agent lives through three months of news a day at a time and keeps its forecasts up to date | 7.9 million |
+| [FABench](https://github.com/decision-points/fabench) | 287 questions asked as of July 1, 2026, scored against the outcome and, for some, the market price | 20 million, and 684 Wikipedia pages |
+| [Forecast-Dojo](https://github.com/Forecast-Dojo/Forecast-Dojo) ([paper](https://arxiv.org/abs/2609.28876)) | Testing and training forecasters on 1,568 settled Polymarket events | 18.8 million, which you index yourself |
+
+FutureSim's authors ran their latest results on Exa's hosted search instead. They say it covers more than Common Crawl's
+news.
 
 ## Data
 
