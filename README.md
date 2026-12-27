@@ -22,8 +22,8 @@ browser](https://lishengzhi.com/asof/).
 4. We checked. A language model read 1,000 search results for past dates and found
    [nothing from after the date](#does-it-leak) in any of them.
 
-Finding the ten best pages takes the engine about 40 ms. Six companies sell something similar as a hosted API;
-[here is how they compare](https://lishengzhi.com/asof/#others).
+Finding the ten best pages takes the engine about 40 ms. Six companies sell something similar as a hosted API, and
+other open projects search dated news too; [here is how they compare](https://lishengzhi.com/asof/#others).
 
 ## How to use it
 
