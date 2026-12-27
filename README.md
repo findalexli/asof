@@ -211,8 +211,8 @@ The first two sources are text that others have extracted, and they stop some mo
 Crawl's raw files, which are a few hours old at most. A month is about 340 files of 1 GB; `--every 4` reads one in
 four, and `--replace` builds an unfinished month again, reading only the files that are new.
 
-The text comes from [Atlantic-CC](https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0), which holds
-every Common Crawl news crawl as plain text, and
+The text comes from [Atlantic-CC](https://huggingface.co/datasets/commoncrawl/atlantic-cc-v1.0), which has the
+plain text of the news pages its classifiers judged useful, and
 [ccnews2024plus](https://huggingface.co/datasets/AbedGarra/ccnews2024plus) for recent months. An interrupted run
 starts again at the month it was on. Over the last year, a month of news took 1.7 GB on average.
 
@@ -229,8 +229,9 @@ To put the API on the internet from the same machine, see [scripts/serve-public.
 - About 12% of the pages it returns have no publication date. All have a save time, which is what the cutoff uses.
 - Archive timestamps are trusted. A page stamped too early gets through. `strict` catches it if its text mentions a
   later date.
-- The datasets left out near-duplicates, so some copies of a page that existed are not here.
-- Only English is stemmed. Other languages are indexed word for word.
+- The datasets left out near-duplicates and pages their filters judged poor, so not every page Common Crawl saved is
+  here.
+- Nearly all pages are in English. Only English is stemmed; other languages are indexed word for word.
 - The Wayback Machine allows about two requests a second, so fetching many old URLs is slow.
 
 ## Data
