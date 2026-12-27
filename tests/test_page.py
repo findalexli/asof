@@ -41,3 +41,11 @@ def test_the_size_of_the_archive_is_the_same_everywhere():
 def test_every_id_is_used_once():
     ids = re.findall(r'\bid="([^"]+)"', (DOCS / "index.html").read_text())
     assert len(ids) == len(set(ids))
+
+
+def test_the_text_stays_small():
+    """Large text came back three times. A size that is not listed here is refused."""
+    declared = re.findall(r"font(?:-size)?:([^;}]*)", (DOCS / "style.css").read_text())
+    sizes = {float(n) for value in declared for n in re.findall(r"([\d.]+)px", value)}
+    assert sizes == {12, 13, 14, 16, 20, 24, 30}
+    assert not re.search(r"font-size:[\d.]+(em|rem|vw|%)", " ".join(declared))
