@@ -136,6 +136,7 @@ function searchList(topics) {
     slider.max = cuts.length - 1;
     show(cuts.indexOf(Date.parse(t.start)));
     $('hint').textContent = t.hint;
+    $('hint').style.visibility = '';
   }
 
   function show(i, typed) {
@@ -143,7 +144,7 @@ function searchList(topics) {
     const at = times.filter(t => t <= cuts[i]).length, found = topic.runs[i][1];
     $('list').replaceChildren(...found.slice(0, SHOWN).map(n => rows[n]));
     $('after').replaceChildren(...orNone(rows.slice(at, at + SHOWN)));
-    $('hint').textContent = '';
+    $('hint').style.visibility = 'hidden'; // it keeps its place, so the results do not jump
     strip.style.setProperty('--at', (cuts[i] - cuts[0]) / (cuts.at(-1) - cuts[0]));
     slider.value = i;
     if (!typed) date.value = iso(cuts[i]);
