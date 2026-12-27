@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>asof: time travel for web search</title>
-<meta name="description" content="An open-source search engine for the news as it stood on any past day. Ten years, 211 million pages, on one desktop PC. Every result is a copy of the page saved by then.">
+<meta name="description" content="An open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended.">
 <link rel="canonical" href="https://lishengzhi.com/asof/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lishengzhi.com/asof/">
 <meta property="og:title" content="Time travel for web search, open source">
-<meta property="og:description" content="An open-source search engine for the news as it stood on any past day. Ten years, 211 million pages, on one desktop PC. Every result is a copy of the page saved by then.">
+<meta property="og:description" content="An open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended.">
 <meta property="og:image" content="https://lishengzhi.com/asof/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,17 +17,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?4beb0722">
+<link rel="stylesheet" href="style.css?2afc2a51">
 
 <header><b>asof</b><a href="#built" class="extra">How we built it</a><a href="#use">How to use it</a><a href="#forecast">Use case</a><a href="#others" class="extra">How it compares</a><a href="https://github.com/findalexli/asof">GitHub</a></header>
 
 <main>
+<div class="hero">
+<div>
 <h1>Time travel for web search</h1>
-<p class="lead">We built asof, an open-source search engine for old news. Pick a date and it searches only the pages saved by then, before any later edits. It covers 211 million pages over ten years and runs on one desktop PC.</p>
-<p id="try" class="lead"></p>
+<p class="lead">asof is an open-source search API that takes a date. It finds and reads news pages as they were saved by then, so an AI agent can work on a past question without seeing how it ended.</p>
+<p class="lead">It covers 211 million pages from the last ten years and runs on one desktop PC.</p>
+<p class="start"><a href="#use" class="button">Install it</a> <a href="https://github.com/findalexli/asof">Code on GitHub</a></p>
+</div>
+<pre id="request"><b>POST /v1/search</b>
+{
+<span>"query": "Will Joe Biden drop out of the 2024 presidential race?",</span><span>"snapshot_as_of": <em>"<mark>2024-07-14</mark>T00:00:00Z"</em></span>}
 
+<b>The first result, saved nine days before he quit</b>
+{
+<span>"title": "No, US President Joe Biden Has Not Dropped Out of 2024 Presidential Race",</span><span>"capture_time": <em>"2024-07-12T12:53:29Z",</em></span><span>…</span>}</pre>
+</div>
+
+<h2 id="why-a-date">Why search needs a date</h2>
+<p>Today’s web knows how everything turned out. Ask an agent about something that is already over, and its first search is likely to find the result. You can’t tell whether it reasoned well or looked up the answer.</p>
+<p>With a date on the request, search returns only what had been saved by then. Here is the question above, asked both ways. Joe Biden left the race on July&nbsp;21,&nbsp;2024.</p>
+<div id="example" class="split"></div>
+<p>That makes the past usable as a test. You can score an agent’s forecasts on questions that have since been settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.</p>
+
+<h2 id="try-it">Try it</h2>
+<p id="try"></p>
 <div id="topics" role="group" aria-label="Query"></div>
-<p id="key" class="note"><span><b class="blue">Blue</b> search results</span><span><b>Grey</b> saved, but ranked lower</span><span><b class="ink">Black</b> saved later</span><span>Headlines are from the archive. Links open the publisher’s site today.</span></p>
 <ol id="list" class="pages">
   <li id="cutoff" class="date">
     <label for="date">As of</label> <input type="date" id="date" required> <small>00:00 UTC</small>
@@ -35,6 +54,7 @@
     <button id="earlier">Earlier</button><button id="later">Later</button>
   </li>
 </ol>
+<p id="key" class="note"><span class="blue">Blue</span> pages are search results, grey ones were saved but ranked lower, and blacked-out ones were saved later. Links open the publisher’s site today.</p>
 
 <h2 id="built">How we built it</h2>
 <dl class="steps">
@@ -44,6 +64,8 @@
   <dd>Our Rust search engine stores the articles and their index in <span id="gb"></span> GB, in <a href="https://github.com/findalexli/asof#how-it-is-stored">two files per month</a>.</dd>
   <dt>The cutoff</dt>
   <dd>Each search uses the latest copy of each page saved by your date. Pages saved later have no effect on the results or their ranking.</dd>
+  <dt>The check</dt>
+  <dd>We searched for prediction-market questions that have since been settled, with the date set a week before each market closed. A language model found later information in none of 1,000 pages. Without a date, it flagged 135 of 155 pages. The two tests used <a href="https://github.com/findalexli/asof#does-it-leak">different samples and versions</a> of the search engine.</dd>
   <dt>Speed</dt>
   <dd>Across 100 test queries, the median time to find ten results was <span id="first"></span> milliseconds on the first run and <span id="ms"></span> on the second.</dd>
 </dl>
@@ -71,15 +93,10 @@ uv run asof search "Federal Reserve" \
 <div id="revision" role="status"></div>
 
 <h2 id="forecast">Use case: how well can an AI predict the news?</h2>
-<p>You could ask it about the future and wait months to find out. Or you could ask about the past, as long as its search can’t give the answer away.</p>
-
-<h3 id="leaks" class="finding">Without a date, search gives the answer away</h3>
-<p>We searched for “<span id="question"></span>” twice: once the usual way, and once as of a week before he did.</p>
-<div id="example" class="split"></div>
-<p>We repeated this with prediction markets that have since been settled. Without a date limit, a language model flagged 135 of 155 pages as revealing later information. With a cutoff one week before each market closed, it flagged none of 1,000. The two tests used <a href="https://github.com/findalexli/asof#does-it-leak">different samples and versions</a> of the search engine.</p>
+<p>You could ask it about the future and wait months to find out. Or you could ask about the past, and let it search only up to a date.</p>
+<p>We did that with Claude Opus 5.6, on events that happened after its training cutoff.</p>
 
 <h3 class="finding">Can you beat Opus 5.6?</h3>
-<p>We asked Claude Opus 5.6 to predict events using only the news available on a particular day. The events happened after its training cutoff.</p>
 <p>Read a few of the headlines it saw. What chance would you give each outcome?</p>
 <section id="game" aria-live="polite">
   <h4 id="game-question">Loading the questions</h4>
@@ -136,5 +153,5 @@ uv run asof search "Federal Reserve" \
 <p class="note">Polymarket supplied the questions, prices and outcomes. This project is not affiliated with Polymarket or Anthropic, and nothing here is betting advice.</p>
 </footer>
 
-<script type="module" src="page.js?c153f5d7"></script>
+<script type="module" src="page.js?762377f3"></script>
 </html>

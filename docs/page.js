@@ -81,7 +81,7 @@ function searchList(topics) {
       li.classList.toggle('found', found.has(li.page));
     });
     // Above the line: the results, then the latest other pages while there is room.
-    const [most, next] = phone.matches ? [4, 3] : [8, 6], saved = rows.slice(0, at);
+    const [most, next] = phone.matches ? [4, 3] : [6, 5], saved = rows.slice(0, at);
     let room = most - saved.filter(li => found.has(li.page)).length;
     const above = saved.toReversed().filter(li => found.has(li.page) || room-- > 0).slice(0, most).reverse();
     const below = rows.slice(at, at + next);
@@ -89,7 +89,8 @@ function searchList(topics) {
     line.after(...below);
     for (const li of rows) if (!above.includes(li) && !below.includes(li)) li.remove();
     if (!typed) date.value = iso(cuts[i]);
-    $('count').textContent = `${found.size} results` + (date.value === iso(cuts[i]) ? '' : ` as of ${short(cuts[i])}`);
+    const shown = above.filter(li => found.has(li.page)).length;
+    $('count').textContent = (shown < found.size ? `${shown} of ` : '') + `${found.size} results` + (date.value === iso(cuts[i]) ? '' : ` as of ${short(cuts[i])}`);
     $('earlier').disabled = i === 0;
     $('later').disabled = i === cuts.length - 1;
   }
@@ -241,13 +242,13 @@ function results(test) {
   bars($('scores'), [row('memory', main.memory), row('news', main.search), row('market', main.market)], [.25 / MOST, 'Always saying 50%: 25']);
 }
 
-function exampleQuestion({query, decided, cutoff, ordinary, asof}) {
-  $('question').textContent = query;
+/* One question, searched with and without a date. */
+function exampleQuestion({decided, cutoff, ordinary, asof}) {
   const when = r => iso(r.date ?? r.capture_time);
   const tag = r => when(r) > decided ? 'after he quit' : when(r) === decided ? 'the day he quit' : '';
-  const column = (title, results, className) => el('div', {className}, el('h4', {textContent: title}),
+  const column = (title, results, className) => el('div', {className}, el('h3', {textContent: title}),
     el('ol', {}, ...results.map(r => el('li', {}, r.title, el('small', {}, `${host(r.url)}, ${day(when(r))} `, ...(tag(r) ? [el('b', {textContent: tag(r)})] : []))))));
-  $('example').append(column('No date', ordinary, ''), column(`As of ${long(cutoff)}`, asof, 'cut'));
+  $('example').append(column('Without a date', ordinary, ''), column(`As of ${long(cutoff)}`, asof, 'cut'));
 }
 
 /* The part of the last ten years that each service covers. */

@@ -1,7 +1,11 @@
 # asof
 
-Time travel for web search. asof is an open-source search engine for the news as it stood on any past day. Every result
-is a copy of the page that had been saved by then.
+Time travel for web search. asof is an open-source search API that takes a date. It finds and reads news pages as they
+were saved by then, so an AI agent can work on a past question without seeing how it ended.
+
+Today's web knows how everything turned out. Ask an agent about something that is already over, and its first search is
+likely to find the result. With a date on the request, you can score its forecasts on questions that have since been
+settled, check a trading idea against the news of the day, or give every run of an evaluation the same pages to search.
 
 It covers ten years and 211 million pages, and it runs on one desktop PC. [Try it in your
 browser](https://lishengzhi.com/asof/).

@@ -10,18 +10,26 @@ a{color:var(--read);text-decoration-thickness:1px;text-underline-offset:3px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,h4{text-wrap:balance}
-h1{margin:44px 0 20px;font-size:clamp(46px,7.9vw,88px);line-height:.96;font-weight:800;letter-spacing:-.045em}
-h2{max-width:17em;margin:80px 0 18px;font-size:clamp(33px,4.6vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
-h3{margin:0 0 10px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
-.finding{max-width:24em;margin:64px 0 12px;font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+h1{margin:0 0 24px;font-size:clamp(40px,5.6vw,62px);line-height:1.02;font-weight:700;letter-spacing:-.035em}
+h2{max-width:24em;margin:88px 0 16px;font-size:clamp(28px,3.2vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
+h3{margin:0 0 10px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.finding{max-width:26em;margin:56px 0 12px;font-size:26px;line-height:1.2;letter-spacing:-.018em}
 p,ul{max-width:36em;margin:0 0 1em;text-wrap:pretty}
 .lead{max-width:33em;font-size:clamp(19px,1.8vw,22px);line-height:1.45}
 .note{color:var(--soft);font-size:15px;line-height:1.5}
 .note a{color:inherit}
 .wide{overflow-x:auto}
-header{display:flex;align-items:center;gap:28px;padding-top:20px;font-size:16px;font-weight:600}
-header a{color:inherit}
-header b{margin-right:auto;font-size:20px;font-weight:800;letter-spacing:-.02em}
+header{display:flex;align-items:center;gap:28px;padding-top:20px;font-size:16px}
+header a{color:inherit;text-decoration:none}
+header a:hover{text-decoration:underline}
+header b{margin-right:auto;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:32px 60px;margin:64px 0 0}
+#request{margin:0;font-size:14px;white-space:pre-wrap}
+#request b{font:15px/1.7 "Libre Franklin",Arial,sans-serif;color:var(--soft)}
+#request span{display:block;padding-left:6ch;text-indent:-4ch}
+#request em{font-style:normal;white-space:nowrap}
+.start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin:28px 0 0}
+a.button{display:inline-flex;align-items:center;text-decoration:none}
 .button{min-height:50px;padding:0 24px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
 .button:hover{background:#f3f3f1}
 .as-link{padding:0;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -46,7 +54,7 @@ header b{margin-right:auto;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .date button:disabled{opacity:.45;cursor:default}
 mark{padding:1px 4px;white-space:nowrap;background:var(--date);color:#fff}
 
-#topics{display:flex;flex-wrap:wrap;gap:0 22px;margin:14px 0 0}
+#topics{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 8px}
 #topics button{flex:none;min-height:44px}
 #topics [aria-pressed=true]{font-weight:700;text-decoration:none}
 #cutoff{position:relative;z-index:1;cursor:grab;touch-action:none;user-select:none}
@@ -55,10 +63,8 @@ mark{padding:1px 4px;white-space:nowrap;background:var(--date);color:#fff}
 #cutoff small{margin-left:0}
 #cutoff #count{margin-left:auto}
 #cutoff small+button{margin-left:4px}
-#try{margin-top:-6px;font-weight:700}
-#key{display:flex;flex-wrap:wrap;gap:0 22px;max-width:none;margin:0 0 8px}
+#key{margin-top:16px}
 #key .blue{color:var(--read)}
-#key .ink{padding:0 5px 1px;background:var(--ink);color:#fff}
 .black{color:transparent}
 
 /* The game */
@@ -108,12 +114,12 @@ table{width:100%;border-collapse:collapse;margin:18px 0 14px;font-size:17px;font
 th,td{padding:11px 28px 11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.35}
 thead th{border-bottom:3px solid var(--ink);font-size:15px;font-weight:600}
 
-/* One question, searched twice */
-#example{align-items:stretch;gap:28px 40px;margin:24px 0 28px}
-#example h4{margin:0;padding:12px 0;border-bottom:3px solid var(--ink);font-size:19px;line-height:1.2}
-#example .cut h4{padding-inline:14px;border-color:var(--date);background:var(--date);color:#fff}
+/* One question, searched with and without a date */
+#example{gap:28px 40px;margin:28px 0 32px}
+#example h3{margin:0;padding:11px 0;border-bottom:3px solid var(--ink);font-size:18px}
+#example .cut h3{padding-inline:14px;border-color:var(--date);background:var(--date);color:#fff}
 #example ol{margin:0;padding:0;list-style:none}
-#example li{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.35}
+#example li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
 #example .cut li{padding-inline:14px}
 #example small{display:block;margin-top:3px;color:var(--soft);font-size:15px}
 #example small b{white-space:nowrap;padding:1px 6px;background:var(--ink);color:#fff;font-weight:600}
@@ -134,7 +140,7 @@ pre{max-width:44rem;margin:18px 0 28px;padding:20px 22px;overflow-x:auto;backgro
 pre+h3{margin-top:44px}
 .steps{display:grid;grid-template-columns:13.5rem minmax(0,36em);margin:30px 0 0}
 .steps>*{margin:0;padding:16px 0}
-.steps dt{font-size:23px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.steps dt{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
 .steps>:nth-child(n+3){border-top:1px solid var(--line)}
 
 footer{margin-top:80px;padding-bottom:64px;border-top:1px solid var(--line)}
@@ -142,11 +148,11 @@ footer .finding{margin-top:28px}
 footer p{margin-bottom:.5em}
 footer .note{margin-top:22px}
 
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);margin-top:40px}}
 @media(max-width:700px){
   body{padding-inline:16px;font-size:17px}
-  h1{margin-top:30px}
-  h2{margin-top:60px}
-  .finding{margin-top:48px;font-size:25px}
+  h2{margin-top:64px}
+  .finding{margin-top:44px;font-size:23px}
   header{gap:16px;font-size:15px}
   .steps{grid-template-columns:minmax(0,1fr)}
   .steps dt{padding-bottom:0}
@@ -165,7 +171,6 @@ footer .note{margin-top:22px}
   #cutoff #earlier{margin-left:auto}
   #news .date{flex-wrap:wrap;padding-block:10px}
   #news .date small{width:100%;margin:0;font-size:14px}
-  #key{gap:0 16px;font-size:14px}
   #ask{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
   #ask button{grid-column:1/-1}
   .split{grid-template-columns:minmax(0,1fr)}

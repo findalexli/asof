@@ -24,3 +24,21 @@ def test_the_leaks_it_reports_are_the_measured_ones():
         found = round(pages["percent"] * pages["of"] / 100)
         assert says.format(found=found, of=pages["of"]) in text
         assert found or name == "markets"
+
+
+def test_the_request_at_the_top_returned_what_it_says():
+    text = re.sub("</?mark>", "", (DOCS / "index.html").read_text())
+    example = json.loads((DOCS / "data.json").read_text())["example"]
+    first = example["asof"][0]
+    for shown in (
+        example["query"],
+        f'"{example["cutoff"]}T00:00:00Z"',
+        first["title"],
+        first["capture_time"],
+    ):
+        assert shown in text
+
+
+def test_every_id_is_used_once():
+    ids = re.findall(r'\bid="([^"]+)"', (DOCS / "index.html").read_text())
+    assert len(ids) == len(set(ids))
