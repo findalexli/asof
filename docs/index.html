@@ -146,7 +146,7 @@ http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
 <p>The questions and rules were public before Opus answered. <a href="https://github.com/findalexli/asof/tree/main/forecast">Read how the test was built</a>, what else it showed, and how to <a href="https://github.com/findalexli/asof/tree/main/forecast#run-it">run it</a> on another Claude model.</p>
 
 <h2 id="others">How it compares</h2>
-<p>We found five hosted services that support searches by date. asof is the only open-source option we found.</p>
+<p>We found six hosted services that support searches by date. asof is the only open-source option we found.</p>
 <table id="compare">
 <thead><tr><th scope="col"></th><th scope="col">How far back, on a scale from August 2016 to today</th><th scope="col">What it searches</th><th scope="col">1,000 searches</th></tr></thead>
 <tbody>
@@ -154,12 +154,13 @@ http://localhost:8080/mcp/<mark>2024-01-10</mark>T00:00:00Z</pre></div>
 <tr><th scope="row"><a href="https://docs.perplexity.ai/docs/search/time-machine">Perplexity Time Machine</a></th><td data-l="How far back:" data-from="2025-12">365 days</td><td data-l="What it searches:">Its web index</td><td data-l="1,000 searches:">$5</td></tr>
 <tr><th scope="row"><a href="https://exa.ai/docs/search/snapshot">Exa Snapshot</a></th><td data-l="How far back:" data-from="2026-07">5 months; more on enterprise plans</td><td data-l="What it searches:">400 billion stored page versions</td><td data-l="1,000 searches:">Not published</td></tr>
 <tr><th scope="row"><a href="https://docs.parallel.ai/search/lookback">Parallel Lookback</a></th><td data-l="How far back:">Not stated</td><td data-l="What it searches:">200 billion web pages</td><td data-l="1,000 searches:">$1, access through sales</td></tr>
+<tr><th scope="row"><a href="https://www.tavily.com/snapshot">Tavily Snapshot</a></th><td data-l="How far back:">Not stated</td><td data-l="What it searches:">Its web index</td><td data-l="1,000 searches:">Not published, access through sales</td></tr>
 <tr><th scope="row"><a href="https://www.gr.inc/backsearch">General Reasoning BackSearch</a></th><td data-l="How far back:" data-from="2025-06">Web from June 2025, news from December 2025; also news from the 1990s and 2006 to 2010</td><td data-l="What it searches:">200 million web pages, news, SEC filings, arXiv, Wikipedia</td><td data-l="1,000 searches:">$10</td></tr>
 <tr><th scope="row"><a href="https://docs.epochal.com/docs/time-portal/how-the-instant-works">Epochal Time Portal</a></th><td data-l="How far back:">Accepts dates from 1970; coverage not stated</td><td data-l="What it searches:">Web, news, filings, law, papers</td><td data-l="1,000 searches:">$10</td></tr>
 </tbody>
 </table>
 <p>The hosted services cover more of the web. Choose asof if you need ten years of news, want to run searches locally or need to inspect the search engine.</p>
-<p class="note">From each company’s documentation, read on December 21, 2026. Three publish leak checks of their own: Perplexity found leaks in <a href="https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine">0.21 to 0.44% of pages</a>, Parallel <a href="https://parallel.ai/blog/parallel-for-model-labs">confirmed none</a> in 224,550 results, and General Reasoning found no page dated after the cutoff in 600 searches. Each used its own questions and judge, so they can’t be ranked. This project is not affiliated with any of them.</p>
+<p class="note">From each company’s documentation, read on December 21, 2026 (Tavily on December 27). Four publish leak checks of their own: Perplexity found leaks in <a href="https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine">0.21 to 0.44% of pages</a>, Parallel <a href="https://parallel.ai/blog/parallel-for-model-labs">confirmed none</a> in 224,550 results, General Reasoning found no page dated after the cutoff in 600 searches, and Tavily <a href="https://www.tavily.com/blog/introducing-tavily-snapshot-freeze-the-web-in-time">surfaced the later answer</a> to none of 206 questions. Each used its own questions and judge, so they can’t be ranked. This project is not affiliated with any of them.</p>
 </main>
 
 <footer>
